@@ -668,6 +668,83 @@ html.dark .nav-dot.is-answered {
   color: var(--color-accent);
 }
 
+.retry-banner.is-review {
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  border-left-color: var(--color-primary);
+}
+
+.retry-banner.is-review .retry-banner-text strong {
+  color: var(--color-primary-text);
+}
+
+.retry-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Thanh loc cau hoi khi xem lai ket qua */
+.review-filter-bar {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.filter-pill:hover {
+  border-color: var(--color-primary);
+  color: var(--color-text);
+}
+
+.filter-pill.is-active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+html.dark .filter-pill.is-active {
+  color: #0b1120;
+}
+
+.filter-pill.is-wrong.is-active {
+  background-color: var(--color-danger);
+  border-color: var(--color-danger);
+  color: #ffffff;
+}
+
+.filter-pill.is-correct.is-active {
+  background-color: var(--color-success);
+  border-color: var(--color-success);
+  color: #ffffff;
+}
+
+.review-empty {
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
 /* Bang tong ket diem */
 .score-banner {
   margin-bottom: 1.25rem;
@@ -1620,6 +1697,7 @@ table.data-table tr:nth-child(even) td {
   border-top: 1px solid var(--color-border-subtle);
 }
 
+.history-actions .btn-primary,
 .history-actions .btn-secondary,
 .history-actions .btn-accent,
 .history-actions .btn-danger-outline {

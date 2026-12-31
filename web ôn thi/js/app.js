@@ -17,6 +17,11 @@ const state = {
   activeTab: 'mcq',        // 'mcq' | 'essay'
   isRetryMode: false,
   retryLabel: '',
+  isReviewMode: false,
+  reviewLabel: '',
+  reviewingAttemptId: null,
+  lastSubmittedAttemptId: null,
+  reviewFilter: 'all',     // 'all' | 'wrong' | 'unanswered' | 'correct'
   currentMcqs: [],         // 30 câu đã hợp nhất từ 4 bank (hoặc câu sai khi làm lại)
   currentEssays: [],       // 5 câu tự luận đã hợp nhất từ 4 bank (1 câu/nhóm)
   lastExamMcqIds: new Set(),
@@ -149,7 +154,7 @@ function renderMathInElementSafe(el) {
       throwOnError: false,
       strict: false
     });
-  } catch (e) {}
+  } catch (e) { }
 }
 
 function canUseLatexQuestions() {
@@ -216,6 +221,7 @@ function updateTimerUI() {
 }
 
 function toggleTimer() {
+  if (state.isReviewMode) return;
   if (state.timerRunning) {
     clearInterval(state.timerInterval);
     state.timerRunning = false;
@@ -269,7 +275,7 @@ function toggleTheme() {
   const isDark = document.documentElement.classList.toggle('dark');
   try {
     localStorage.setItem('mat1052_theme', isDark ? 'dark' : 'light');
-  } catch (e) {}
+  } catch (e) { }
   updateThemeUI();
 }
 
@@ -320,7 +326,7 @@ function persistLastExamIds() {
       mcqIds: [...state.lastExamMcqIds],
       essayIds: [...state.lastExamEssayIds]
     }));
-  } catch (e) {}
+  } catch (e) { }
 }
 
 function pickWithoutImmediateRepeat(pool, count, prevIdsSet) {
@@ -404,6 +410,11 @@ function generateNewExam() {
 
   state.isRetryMode = false;
   state.retryLabel = '';
+  state.isReviewMode = false;
+  state.reviewLabel = '';
+  state.reviewingAttemptId = null;
+  state.lastSubmittedAttemptId = null;
+  state.reviewFilter = 'all';
   state.currentMcqs = shuffleArray(pickedMcqs).map(hydrateMcqFromBanks);
 
   // Rút 1 câu tự luận từ mỗi nhóm (5 nhóm, tổng 5 câu), ưu tiên câu khác đề trước
@@ -440,6 +451,11 @@ function startRetrySession(mcqItems, sourceLabel) {
 
   state.isRetryMode = true;
   state.retryLabel = sourceLabel;
+  state.isReviewMode = false;
+  state.reviewLabel = '';
+  state.reviewingAttemptId = null;
+  state.lastSubmittedAttemptId = null;
+  state.reviewFilter = 'all';
   state.activeTab = 'mcq';
   state.currentMcqs = shuffleArray(mcqItems).map(shuffleMcqOptions);
   state.userAnswers = {};
@@ -486,6 +502,129 @@ function startRetryFromHistory(attemptId) {
   const bankById = new Map(MCQ_BANK.map(q => [q.id, q]));
   const rawList = wrongIds.map(id => bankById.get(id)).filter(Boolean);
   startRetrySession(rawList, `Làm lại ${rawList.length} câu sai từ lần lưu ${formatDateTime(attempt.savedAt)}`);
+}
+
+function reconstructMcqForReview(saved, bankQ) {
+  const qLatexMap = typeof QUESTIONS_LATEX !== 'undefined' ? QUESTIONS_LATEX : {};
+  const expLatexMap = typeof LATEX_EXPLANATIONS !== 'undefined' ? LATEX_EXPLANATIONS : {};
+  const qLatex = qLatexMap[bankQ.id] || null;
+  const hasValidLatexOpts = Boolean(
+    qLatex && Array.isArray(qLatex.options) && qLatex.options.length === bankQ.options.length
+  );
+
+  let optionOrder = null;
+  if (Array.isArray(saved.shuffledOptionOrder) && saved.shuffledOptionOrder.length === bankQ.options.length) {
+    optionOrder = saved.shuffledOptionOrder;
+  } else if (Array.isArray(saved.shuffledOptions) && saved.shuffledOptions.length === bankQ.options.length) {
+    const used = new Set();
+    const mapped = saved.shuffledOptions.map(optText => {
+      const idx = bankQ.options.findIndex((origText, i) => !used.has(i) && origText === optText);
+      if (idx >= 0) {
+        used.add(idx);
+        return idx;
+      }
+      return -1;
+    });
+    if (mapped.every(idx => idx >= 0)) optionOrder = mapped;
+  }
+
+  if (optionOrder) {
+    const correctIndex = optionOrder.findIndex(origIdx => origIdx === bankQ.answer);
+    return {
+      ...bankQ,
+      weekBlock: getMcqWeekBlock(bankQ),
+      latexQuestion: qLatex && qLatex.question ? qLatex.question : null,
+      latexExplanation: expLatexMap[bankQ.id] || null,
+      shuffledOptions: optionOrder.map(i => bankQ.options[i]),
+      shuffledLatexOptions: optionOrder.map(i => (hasValidLatexOpts ? qLatex.options[i] : null)),
+      shuffledOptionOrder: optionOrder,
+      correctIndex: correctIndex >= 0 ? correctIndex : saved.correctIndex
+    };
+  }
+
+  const fallbackOpts = Array.isArray(saved.shuffledOptions) ? saved.shuffledOptions : bankQ.options;
+  return {
+    ...bankQ,
+    weekBlock: getMcqWeekBlock(bankQ),
+    latexQuestion: qLatex && qLatex.question ? qLatex.question : null,
+    latexExplanation: expLatexMap[bankQ.id] || null,
+    shuffledOptions: fallbackOpts,
+    shuffledLatexOptions: fallbackOpts.map(() => null),
+    shuffledOptionOrder: null,
+    correctIndex: Number.isInteger(saved.correctIndex) ? saved.correctIndex : bankQ.answer
+  };
+}
+
+function openReviewAttempt(attemptId) {
+  const attempt = state.history.find(item => item.id === attemptId);
+  if (!attempt) return;
+
+  const bankById = new Map(MCQ_BANK.map(q => [q.id, q]));
+  const essayById = new Map(ESSAY_BANK.map(e => [e.id, e]));
+
+  const restoredMcqs = [];
+  const restoredAnswers = {};
+  (attempt.mcqs || []).forEach(saved => {
+    const bankQ = bankById.get(saved.id);
+    if (!bankQ) return;
+    restoredMcqs.push(reconstructMcqForReview(saved, bankQ));
+    if (saved.chosenIndex !== null && saved.chosenIndex !== undefined) {
+      restoredAnswers[bankQ.id] = saved.chosenIndex;
+    }
+  });
+
+  if (restoredMcqs.length === 0) {
+    showToast('Không khôi phục được câu hỏi nào từ bản ghi này.', 'error');
+    return;
+  }
+
+  const restoredEssays = [];
+  const restoredEssayScores = {};
+  const revealedEssays = new Set();
+  (attempt.essays || []).forEach(savedE => {
+    const bankE = essayById.get(savedE.id);
+    if (!bankE) return;
+    restoredEssays.push(hydrateEssayFromBanks(bankE));
+    restoredEssayScores[bankE.id] = typeof savedE.selfScore === 'number' ? savedE.selfScore : 0;
+    revealedEssays.add(bankE.id);
+  });
+
+  if (state.timerRunning) {
+    clearInterval(state.timerInterval);
+    state.timerRunning = false;
+  }
+
+  const isRetryAttempt = attempt.mode === 'retry_wrong';
+  const modeText = isRetryAttempt ? 'bài làm lại câu sai' : 'đề thi thử';
+  const statusText = attempt.status === 'in_progress' ? ' (bản nháp)' : '';
+  const durationText = formatDurationLabel(attempt.durationSeconds || 0);
+
+  state.isReviewMode = true;
+  state.isRetryMode = isRetryAttempt;
+  state.retryLabel = '';
+  state.reviewLabel = `Đang xem lại ${modeText}${statusText} lưu lúc ${formatDateTime(attempt.savedAt)} · Thời gian làm: ${durationText}`;
+  state.reviewingAttemptId = attempt.id;
+  state.lastSubmittedAttemptId = null;
+  state.reviewFilter = 'all';
+  state.activeTab = 'mcq';
+  state.currentMcqs = restoredMcqs;
+  state.currentEssays = isRetryAttempt ? [] : restoredEssays;
+  state.userAnswers = restoredAnswers;
+  state.revealedMcqs = new Set(restoredMcqs.map(q => q.id));
+  state.revealedEssays = revealedEssays;
+  state.essayScores = restoredEssayScores;
+  state.submitted = true;
+  state.timerTotalSeconds = DEFAULT_TIMER_SECONDS;
+  state.timerSeconds = Math.max(0, attempt.durationSeconds || 0);
+
+  closeHistoryDialog();
+  updateTimerUI();
+  updateScoreBanner();
+  const banner = document.getElementById('score-banner');
+  if (banner) banner.classList.remove('hidden');
+  renderAll();
+  window.scrollTo({ top: 0, behavior: getScrollBehavior() });
+  showToast(`Đang mở lại ${modeText} (${restoredMcqs.length} câu).`);
 }
 
 // =========================================================================
@@ -550,24 +689,57 @@ function buildAttemptRecord() {
         correctIndex: q.correctIndex,
         isCorrect: chosenIndex === q.correctIndex,
         shuffledOptions: q.shuffledOptions,
+        shuffledOptionOrder: q.shuffledOptionOrder || null,
         originalAnswerIndex: q.answer
       };
     }),
     essays: includeEssay
       ? state.currentEssays.map(e => ({
-          id: e.id,
-          tag: e.tag,
-          title: e.title,
-          selfScore: Number((state.essayScores[e.id] ?? 0).toFixed(1))
-        }))
+        id: e.id,
+        tag: e.tag,
+        title: e.title,
+        selfScore: Number((state.essayScores[e.id] ?? 0).toFixed(1))
+      }))
       : []
   };
 }
 
+function syncSubmittedAttemptInHistory() {
+  if (state.isReviewMode || !state.submitted || !state.lastSubmittedAttemptId) return;
+  const idx = state.history.findIndex(item => item.id === state.lastSubmittedAttemptId);
+  if (idx < 0) return;
+  const updated = buildAttemptRecord();
+  updated.id = state.lastSubmittedAttemptId;
+  updated.savedAt = state.history[idx].savedAt;
+  state.history[idx] = updated;
+  persistHistory();
+  renderHistoryCounters();
+  renderHistoryList();
+}
+
 function saveCurrentAttempt() {
+  if (state.isReviewMode) {
+    showToast('Đang xem lại đề đã lưu; không cần lưu trùng vào lịch sử.', 'info');
+    return;
+  }
   if (state.mode !== 'exam' && !state.isRetryMode && !state.submitted) {
     showToast('Chuyển sang chế độ Thi thử (hoặc nộp bài) để lưu lịch sử.', 'warn');
     return;
+  }
+
+  if (state.submitted && state.lastSubmittedAttemptId) {
+    const idx = state.history.findIndex(item => item.id === state.lastSubmittedAttemptId);
+    if (idx >= 0) {
+      const updated = buildAttemptRecord();
+      updated.id = state.lastSubmittedAttemptId;
+      updated.savedAt = state.history[idx].savedAt;
+      state.history[idx] = updated;
+      persistHistory();
+      renderHistoryCounters();
+      renderHistoryList();
+      showToast(`Đã cập nhật lịch sử: ${updated.summary.totalScore.toFixed(1)} / ${updated.summary.maxTotalScore.toFixed(1)}đ.`);
+      return;
+    }
   }
 
   const record = buildAttemptRecord();
@@ -575,6 +747,7 @@ function saveCurrentAttempt() {
   if (state.history.length > MAX_HISTORY_ITEMS) {
     state.history = state.history.slice(0, MAX_HISTORY_ITEMS);
   }
+  if (state.submitted) state.lastSubmittedAttemptId = record.id;
   persistHistory();
   renderHistoryCounters();
   renderHistoryList();
@@ -639,6 +812,8 @@ function exportSingleAttemptJson(attemptId) {
 }
 
 function deleteAttempt(attemptId) {
+  if (state.reviewingAttemptId === attemptId) state.reviewingAttemptId = null;
+  if (state.lastSubmittedAttemptId === attemptId) state.lastSubmittedAttemptId = null;
   state.history = state.history.filter(item => item.id !== attemptId);
   persistHistory();
   renderHistoryCounters();
@@ -663,6 +838,8 @@ function clearAllHistory() {
   }
   state.clearConfirmArmed = false;
   if (clearBtn) clearBtn.textContent = 'Xóa tất cả';
+  state.reviewingAttemptId = null;
+  state.lastSubmittedAttemptId = null;
   state.history = [];
   persistHistory();
   renderHistoryCounters();
@@ -744,6 +921,13 @@ function renderHistoryList() {
     const actions = document.createElement('div');
     actions.className = 'history-actions';
 
+    const reviewBtn = document.createElement('button');
+    reviewBtn.type = 'button';
+    reviewBtn.className = 'btn-primary';
+    reviewBtn.textContent = 'Xem lại đề';
+    reviewBtn.addEventListener('click', () => openReviewAttempt(attempt.id));
+    actions.appendChild(reviewBtn);
+
     const retryBtn = document.createElement('button');
     retryBtn.type = 'button';
     retryBtn.className = 'btn-accent';
@@ -781,6 +965,13 @@ function updateScoreBanner() {
   const total = includeEssay ? stats.score + essayScore : stats.score;
   const maxTotal = includeEssay ? stats.maxScore + 4.0 : stats.maxScore;
 
+  const headingEl = document.getElementById('score-heading');
+  if (headingEl) {
+    headingEl.textContent = state.isReviewMode ? 'Xem lại kết quả đã lưu' : 'Kết quả chấm điểm';
+  }
+  const saveBannerBtn = document.getElementById('btn-banner-save');
+  if (saveBannerBtn) saveBannerBtn.classList.toggle('hidden', state.isReviewMode);
+
   document.getElementById('score-mcq').textContent = `${stats.score.toFixed(1)} / ${stats.maxScore.toFixed(1)}`;
   document.getElementById('score-essay').textContent = `${essayScore.toFixed(1)} / 4.0`;
   document.getElementById('score-total').textContent = `${total.toFixed(1)} / ${maxTotal.toFixed(1)}`;
@@ -803,12 +994,23 @@ function updateScoreBanner() {
 }
 
 function submitExam() {
+  if (state.isReviewMode) return;
   if (state.timerRunning) {
     clearInterval(state.timerInterval);
     state.timerRunning = false;
     updateTimerUI();
   }
   state.submitted = true;
+  state.reviewFilter = 'all';
+
+  const record = buildAttemptRecord();
+  state.history.unshift(record);
+  if (state.history.length > MAX_HISTORY_ITEMS) {
+    state.history = state.history.slice(0, MAX_HISTORY_ITEMS);
+  }
+  state.lastSubmittedAttemptId = record.id;
+  persistHistory();
+
   updateScoreBanner();
   const banner = document.getElementById('score-banner');
   banner.classList.remove('hidden');
@@ -817,6 +1019,7 @@ function submitExam() {
   if (typeof banner.focus === 'function') {
     banner.focus({ preventScroll: true });
   }
+  showToast(`Đã nộp bài và tự động lưu vào Lịch sử (${record.summary.totalScore.toFixed(1)} / ${record.summary.maxTotalScore.toFixed(1)}đ).`);
 }
 
 // =========================================================================
@@ -824,9 +1027,31 @@ function submitExam() {
 // =========================================================================
 function renderMetaBanners() {
   const retryBanner = document.getElementById('retry-banner');
+  const retryTitle = document.getElementById('retry-banner-title');
   const retryDetail = document.getElementById('retry-banner-detail');
-  if (retryBanner) retryBanner.classList.toggle('hidden', !state.isRetryMode);
-  if (retryDetail && state.isRetryMode) retryDetail.textContent = state.retryLabel;
+  const openHistoryBtn = document.getElementById('btn-banner-open-history');
+  if (retryBanner) {
+    retryBanner.classList.toggle('hidden', !state.isRetryMode && !state.isReviewMode);
+    retryBanner.classList.toggle('is-review', state.isReviewMode);
+  }
+  if (retryTitle) {
+    retryTitle.textContent = state.isReviewMode ? 'Chế độ xem lại đề đã làm' : 'Chế độ làm lại câu sai';
+  }
+  if (retryDetail && (state.isRetryMode || state.isReviewMode)) {
+    retryDetail.textContent = state.isReviewMode ? state.reviewLabel : state.retryLabel;
+  }
+  if (openHistoryBtn) {
+    openHistoryBtn.classList.toggle('hidden', !state.isReviewMode);
+  }
+
+  const submitBtn = document.getElementById('btn-submit');
+  if (submitBtn) submitBtn.disabled = state.isReviewMode;
+  const timerToggle = document.getElementById('btn-timer-toggle');
+  const timerReset = document.getElementById('btn-timer-reset');
+  if (timerToggle) timerToggle.disabled = state.isReviewMode;
+  if (timerReset) timerReset.disabled = state.isReviewMode;
+  const sideSaveBtn = document.getElementById('btn-save-history');
+  if (sideSaveBtn) sideSaveBtn.disabled = state.isReviewMode;
 
   const tabMeta = document.getElementById('tab-mcq-meta');
   if (tabMeta) {
@@ -837,8 +1062,10 @@ function renderMetaBanners() {
 
   const hint = document.getElementById('sidebar-mode-hint');
   if (hint) {
-    if (state.submitted) {
-      hint.textContent = 'Đã nộp bài. Lời giải chi tiết đã mở ở tất cả các câu.';
+    if (state.isReviewMode) {
+      hint.textContent = 'Đang xem lại đề đã lưu (chỉ đọc). Có thể lọc câu sai/chưa làm/đúng hoặc mở Phần II xem bài giải.';
+    } else if (state.submitted) {
+      hint.textContent = 'Đã nộp bài và lưu vào Lịch sử. Lời giải chi tiết đã mở ở tất cả các câu.';
     } else if (state.mode === 'practice') {
       hint.textContent = 'Chế độ Ôn tập: bấm "Xem giải thích chi tiết" ở từng câu bất kỳ lúc nào.';
     } else {
@@ -916,6 +1143,11 @@ function renderMcqNavGrid() {
     btn.setAttribute('aria-label', `Câu ${idx + 1}, ${statusText}`);
     btn.addEventListener('click', () => {
       if (state.activeTab !== 'mcq') switchTab('mcq');
+      if (state.submitted && state.reviewFilter !== 'all' && !matchesReviewFilter(q)) {
+        state.reviewFilter = 'all';
+        renderReviewFilterBar();
+        renderMcqList();
+      }
       const el = document.getElementById(`card-${q.id}`);
       if (el) el.scrollIntoView({ behavior: getScrollBehavior(), block: 'start' });
     });
@@ -1080,12 +1312,65 @@ function updateMcqCard(q, idx) {
   return document.getElementById(`card-${q.id}`);
 }
 
+function matchesReviewFilter(q) {
+  if (!state.submitted || state.reviewFilter === 'all') return true;
+  const chosen = state.userAnswers[q.id];
+  if (state.reviewFilter === 'unanswered') return chosen === undefined;
+  if (state.reviewFilter === 'correct') return chosen === q.correctIndex;
+  if (state.reviewFilter === 'wrong') return chosen !== undefined && chosen !== q.correctIndex;
+  return true;
+}
+
+function renderReviewFilterBar() {
+  const bar = document.getElementById('mcq-review-filter');
+  if (!bar) return;
+  bar.classList.toggle('hidden', !state.submitted);
+  if (!state.submitted) {
+    bar.innerHTML = '';
+    return;
+  }
+
+  const stats = getMcqStats();
+  const defs = [
+    { key: 'all', label: `Tất cả (${stats.total})`, cls: '' },
+    { key: 'wrong', label: `Sai (${stats.wrong})`, cls: 'is-wrong' },
+    { key: 'unanswered', label: `Chưa làm (${stats.unanswered})`, cls: '' },
+    { key: 'correct', label: `Đúng (${stats.correct})`, cls: 'is-correct' }
+  ];
+
+  bar.innerHTML = '';
+  defs.forEach(def => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    const active = state.reviewFilter === def.key;
+    btn.className = ['filter-pill', def.cls, active ? 'is-active' : ''].filter(Boolean).join(' ');
+    btn.setAttribute('data-filter', def.key);
+    btn.setAttribute('aria-pressed', String(active));
+    btn.textContent = def.label;
+    btn.addEventListener('click', () => {
+      state.reviewFilter = def.key;
+      renderReviewFilterBar();
+      renderMcqList();
+    });
+    bar.appendChild(btn);
+  });
+}
+
 function renderMcqList() {
   const container = document.getElementById('mcq-list');
   container.innerHTML = '';
+  let shown = 0;
   state.currentMcqs.forEach((q, idx) => {
+    if (!matchesReviewFilter(q)) return;
+    shown++;
     container.appendChild(buildMcqCard(q, idx));
   });
+  if (shown === 0 && state.submitted && state.currentMcqs.length > 0) {
+    const empty = document.createElement('div');
+    empty.className = 'review-empty';
+    empty.textContent = 'Không có câu trắc nghiệm nào thuộc bộ lọc này.';
+    container.appendChild(empty);
+  }
 }
 
 function buildEssayCard(item, idx) {
@@ -1151,9 +1436,14 @@ function buildEssayCard(item, idx) {
     sBtn.setAttribute('aria-pressed', String(currentScore === val));
     sBtn.setAttribute('aria-label', `Tự chấm ${valStr} điểm`);
     sBtn.className = currentScore === val ? 'grade-btn is-active' : 'grade-btn';
+    sBtn.disabled = state.isReviewMode;
     sBtn.addEventListener('click', () => {
+      if (state.isReviewMode) return;
       state.essayScores[item.id] = val;
-      if (state.submitted) updateScoreBanner();
+      if (state.submitted) {
+        updateScoreBanner();
+        syncSubmittedAttemptInHistory();
+      }
       renderProgress();
       const updated = updateEssayCard(item, idx);
       focusButton(updated, `button[data-score-val="${valStr}"]`);
@@ -1242,6 +1532,7 @@ function renderAll() {
   renderProgress();
   renderHistoryCounters();
   renderMcqNavGrid();
+  renderReviewFilterBar();
   renderMcqList();
   renderEssayList();
 }
@@ -1271,6 +1562,7 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btn-shuffle').addEventListener('click', generateNewExam);
   document.getElementById('btn-submit').addEventListener('click', submitExam);
   document.getElementById('btn-exit-retry').addEventListener('click', generateNewExam);
+  document.getElementById('btn-banner-open-history').addEventListener('click', openHistoryDialog);
 
   // Lịch sử, xuất JSON và làm lại câu sai
   document.getElementById('btn-open-history').addEventListener('click', openHistoryDialog);
@@ -1280,7 +1572,13 @@ window.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('btn-banner-save').addEventListener('click', saveCurrentAttempt);
   document.getElementById('btn-banner-retry-wrong').addEventListener('click', startRetryFromCurrent);
-  document.getElementById('btn-banner-export').addEventListener('click', exportAllHistoryJson);
+  document.getElementById('btn-banner-export').addEventListener('click', () => {
+    if (state.isReviewMode && state.reviewingAttemptId) {
+      exportSingleAttemptJson(state.reviewingAttemptId);
+      return;
+    }
+    exportAllHistoryJson();
+  });
 
   document.getElementById('btn-history-export-all').addEventListener('click', exportAllHistoryJson);
   document.getElementById('btn-history-clear-all').addEventListener('click', clearAllHistory);

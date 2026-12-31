@@ -70,22 +70,27 @@
     <!-- Cột nội dung chính -->
     <main class="exam-main">
 
-      <!-- Dải thông báo khi đang làm lại câu sai -->
+      <!-- Dải thông báo khi đang làm lại câu sai hoặc xem lại đề đã làm -->
       <section id="retry-banner" class="retry-banner hidden" aria-live="polite">
         <div class="retry-banner-text">
           <strong id="retry-banner-title">Chế độ làm lại câu sai</strong>
           <span id="retry-banner-detail">Đang ôn tập lại các câu chưa đúng hoặc bỏ trống.</span>
         </div>
-        <button id="btn-exit-retry" type="button" class="btn-secondary no-print">
-          Quay về đề 30 câu mới
-        </button>
+        <div class="retry-banner-actions no-print">
+          <button id="btn-banner-open-history" type="button" class="btn-secondary hidden">
+            Chọn đề khác
+          </button>
+          <button id="btn-exit-retry" type="button" class="btn-secondary">
+            Quay về đề 30 câu mới
+          </button>
+        </div>
       </section>
 
       <!-- Bảng tổng kết điểm (hiện sau khi nộp bài) -->
       <section id="score-banner" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" class="score-banner hidden">
         <div class="score-banner-top">
           <div>
-            <h2 class="score-heading">Kết quả chấm điểm</h2>
+            <h2 id="score-heading" class="score-heading">Kết quả chấm điểm</h2>
             <p class="score-detail" id="score-detail-text"></p>
           </div>
           <div class="score-stats">
@@ -143,6 +148,7 @@
       <!-- PHẦN I: TRẮC NGHIỆM -->
       <section id="section-mcq" role="tabpanel" aria-labelledby="tab-mcq">
         <h2 class="sr-only">Phần I: Trắc nghiệm</h2>
+        <div id="mcq-review-filter" class="review-filter-bar hidden no-print" role="group" aria-label="Lọc câu trắc nghiệm theo kết quả"></div>
         <div id="mcq-list" class="question-stack"></div>
       </section>
 
