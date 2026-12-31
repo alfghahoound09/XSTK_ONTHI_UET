@@ -22,10 +22,10 @@ Web luyện thi trực tuyến: https://alfghahoound09.github.io/MAT1052/
 │   ├── css/
 │   │   └── styles.css               # Bố cục hai cột, dark mode, định dạng LaTeX, bảng và in ấn
 │   ├── data/
-│   │   ├── mcq-bank.js              # 80 câu trắc nghiệm (T1-4: 26, T5-8: 18, T9-12: 22, T13-15: 14)
+│   │   ├── mcq-bank.js              # 109 câu trắc nghiệm (T1-4: 40, T5-8: 33, T9-12: 22, T13-15: 14)
 │   │   ├── essay-bank.js            # 15 câu tự luận (5 nhóm x 3 câu)
 │   │   ├── questions-latex.js       # Bản LaTeX cho câu hỏi, phương án và đề tự luận
-│   │   └── explanations-latex.js    # Lời giải chi tiết từng bước bằng LaTeX cho đủ 95 câu
+│   │   └── explanations-latex.js    # Lời giải chi tiết từng bước bằng LaTeX cho đủ 124 câu
 │   └── js/
 │       ├── theme-init.js            # Áp dụng chế độ sáng hoặc tối trước khi hiển thị trang
 │       └── app.js                   # Trộn đề 8+8+7+7 chống lặp, chấm điểm, KaTeX fallback, lưu lịch sử, xuất JSON và làm lại câu sai
