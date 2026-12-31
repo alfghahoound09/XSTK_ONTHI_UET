@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện thi cuối kì | MAT1052</title>
+  <script src="js/theme-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" defer></script>
+  <script src="data/mcq-bank.js" defer></script>
+  <script src="data/essay-bank.js" defer></script>
+  <script src="data/questions-latex.js" defer></script>
+  <script src="data/explanations-latex.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <!-- Thanh tiêu đề cố định -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-group">
+        <span class="course-eyebrow">UET.MAT1052 · Xác suất thống kê</span>
+        <h1 class="site-title">Luyện thi cuối kì</h1>
+      </div>
+
+      <div class="masthead-actions">
+        <div role="group" aria-label="Chế độ làm bài" class="segmented">
+          <button id="btn-mode-exam" type="button" aria-pressed="true" class="seg-btn is-active">
+            Thi thử
+          </button>
+          <button id="btn-mode-practice" type="button" aria-pressed="false" class="seg-btn">
+            Ôn tập
+          </button>
+        </div>
+
+        <button id="btn-open-history" type="button" class="btn-secondary">
+          <svg class="btn-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="history-btn-label">Lịch sử (0)</span>
+        </button>
+
+        <button id="btn-shuffle" type="button" class="btn-secondary">
+          <svg class="btn-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Trộn đề mới</span>
+        </button>
+
+        <button id="btn-theme-toggle" type="button" aria-pressed="false" aria-label="Chuyển sang chế độ tối" class="btn-secondary">
+          <span id="theme-icon" class="theme-icon-wrap" aria-hidden="true"></span>
+          <span id="theme-label">Tối</span>
+        </button>
+
+        <button id="btn-submit" type="button" class="btn-submit">
+          Nộp bài &amp; Chấm điểm
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Không gian làm bài hai cột trên màn hình lớn -->
+  <div class="page-shell">
+
+    <!-- Cột nội dung chính -->
+    <main class="exam-main">
+
+      <!-- Dải thông báo khi đang làm lại câu sai -->
+      <section id="retry-banner" class="retry-banner hidden" aria-live="polite">
+        <div class="retry-banner-text">
+          <strong id="retry-banner-title">Chế độ làm lại câu sai</strong>
+          <span id="retry-banner-detail">Đang ôn tập lại các câu chưa đúng hoặc bỏ trống.</span>
+        </div>
+        <button id="btn-exit-retry" type="button" class="btn-secondary no-print">
+          Quay về đề 30 câu mới
+        </button>
+      </section>
+
+      <!-- Bảng tổng kết điểm (hiện sau khi nộp bài) -->
+      <section id="score-banner" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" class="score-banner hidden">
+        <div class="score-banner-top">
+          <div>
+            <h2 class="score-heading">Kết quả chấm điểm</h2>
+            <p class="score-detail" id="score-detail-text"></p>
+          </div>
+          <div class="score-stats">
+            <div class="score-stat">
+              <div class="score-stat-label">Trắc nghiệm</div>
+              <div class="score-stat-value" id="score-mcq">0.0 / 6.0</div>
+            </div>
+            <div class="score-stat" id="score-essay-box">
+              <div class="score-stat-label">Tự luận (tự chấm)</div>
+              <div class="score-stat-value" id="score-essay">0.0 / 4.0</div>
+            </div>
+            <div class="score-stat is-total">
+              <div class="score-stat-label">Tổng điểm</div>
+              <div class="score-stat-value" id="score-total">0.0 / 10.0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="score-actions no-print">
+          <button id="btn-banner-save" type="button" class="btn-primary">
+            <svg class="btn-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+            </svg>
+            <span>Lưu lịch sử</span>
+          </button>
+          <button id="btn-banner-retry-wrong" type="button" class="btn-accent">
+            <svg class="btn-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span id="btn-banner-retry-label">Làm lại câu sai</span>
+          </button>
+          <button id="btn-banner-export" type="button" class="btn-secondary">
+            <svg class="btn-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Xuất JSON</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Thanh chuyển phần thi -->
+      <div class="tab-bar">
+        <div role="tablist" aria-label="Phần thi" class="tab-list">
+          <button id="tab-mcq" type="button" role="tab" aria-selected="true" aria-controls="section-mcq" tabindex="0" class="tab-btn is-active">
+            <span>Phần I: Trắc nghiệm</span>
+            <span id="tab-mcq-meta" class="tab-meta">30 câu, 6,0đ</span>
+          </button>
+          <button id="tab-essay" type="button" role="tab" aria-selected="false" aria-controls="section-essay" tabindex="-1" class="tab-btn">
+            <span>Phần II: Tự luận</span>
+            <span class="tab-meta">5 câu, 4,0đ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PHẦN I: TRẮC NGHIỆM -->
+      <section id="section-mcq" role="tabpanel" aria-labelledby="tab-mcq">
+        <h2 class="sr-only">Phần I: Trắc nghiệm</h2>
+        <div id="mcq-list" class="question-stack"></div>
+      </section>
+
+      <!-- PHẦN II: TỰ LUẬN -->
+      <section id="section-essay" role="tabpanel" aria-labelledby="tab-essay" class="hidden">
+        <h2 class="sr-only">Phần II: Tự luận</h2>
+        <div class="essay-guide">
+          <strong>Hướng dẫn tự luận (5 câu × 0,8 điểm = 4,0 điểm):</strong> Làm ra giấy không dùng máy tính bỏ túi. Sau đó bấm <strong>Xem lời giải chi tiết</strong> ở từng câu và chọn mức điểm tự chấm từ 0 đến 0,8đ để cộng vào tổng điểm /10,0.
+        </div>
+        <div id="essay-list" class="essay-stack"></div>
+      </section>
+
+    </main>
+
+    <!-- Cột điều khiển cố định bên phải -->
+    <aside class="exam-sidebar no-print" aria-label="Đồng hồ, tiến độ và lịch sử">
+      <!-- Đồng hồ làm bài -->
+      <div class="panel-card">
+        <div class="panel-label">
+          <span>Thời gian còn lại</span>
+          <span id="timer-total-label">90 phút</span>
+        </div>
+        <div class="timer-row">
+          <span id="timer-display" role="timer" aria-live="off" aria-label="Thời gian còn lại" class="timer-clock">90:00</span>
+          <div class="timer-actions">
+            <button id="btn-timer-toggle" type="button" class="btn-primary">Bắt đầu</button>
+            <button id="btn-timer-reset" type="button" class="btn-secondary">Reset</button>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="timer-bar-fill" class="progress-fill progress-fill-full"></div>
+        </div>
+      </div>
+
+      <!-- Tiến độ và lưới nhảy nhanh -->
+      <div class="panel-card">
+        <div class="panel-label">
+          <span>Tiến độ trắc nghiệm</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress-bar-fill" class="progress-fill"></div>
+        </div>
+        <div id="progress-text" role="status" aria-live="polite" aria-atomic="true" class="progress-caption">
+          Đã làm trắc nghiệm: 0/30
+        </div>
+        <p id="sidebar-mode-hint" class="sidebar-hint">
+          Đang ở chế độ Thi thử. Chuyển sang Ôn tập để xem lời giải từng câu trước khi nộp bài.
+        </p>
+        <p id="sidebar-bank-summary" class="sidebar-bank-summary"></p>
+
+        <nav aria-label="Bảng nhảy nhanh câu trắc nghiệm" class="nav-block">
+          <div id="mcq-nav-grid" class="nav-grid"></div>
+          <div class="nav-legend">
+            <span class="legend-item"><span aria-hidden="true" class="legend-swatch"></span>Chưa làm</span>
+            <span class="legend-item"><span aria-hidden="true" class="legend-swatch is-answered"></span>Đã chọn</span>
+            <span class="legend-item"><span aria-hidden="true" class="legend-swatch is-correct"></span>Đúng</span>
+            <span class="legend-item"><span aria-hidden="true" class="legend-swatch is-wrong"></span>Sai</span>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Lịch sử thi thử & xuất JSON -->
+      <div class="panel-card">
+        <div class="panel-label">
+          <span>Lịch sử thi thử</span>
+          <span id="sidebar-history-count">0 lần</span>
+        </div>
+        <div class="sidebar-actions">
+          <button id="btn-save-history" type="button" class="btn-primary">Lưu lịch sử</button>
+          <button id="btn-export-json" type="button" class="btn-secondary">Xuất JSON</button>
+          <button id="btn-retry-wrong" type="button" class="btn-accent">Làm lại câu sai</button>
+        </div>
+      </div>
+
+      <!-- Tóm tắt điểm tự chấm phần tự luận -->
+      <div class="panel-card">
+        <div class="panel-label">
+          <span>Tự luận tự chấm</span>
+          <span>4,0đ</span>
+        </div>
+        <p class="essay-side-note">Chọn mức điểm từ 0.0 đến 0.8 ở mỗi câu thuộc Phần II.</p>
+        <div id="sidebar-essay-score" class="essay-side-score">0.0 / 4.0</div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Hộp thoại lịch sử làm bài -->
+  <dialog id="history-dialog" class="history-dialog" aria-labelledby="history-dialog-title">
+    <div class="history-dialog-header">
+      <div>
+        <h2 id="history-dialog-title" class="history-dialog-title">Lịch sử làm bài thi thử</h2>
+        <p class="history-dialog-sub">Dữ liệu lưu trên trình duyệt hiện tại qua <code class="inline-code">localStorage</code> (tối đa 50 lần gần nhất).</p>
+      </div>
+      <div class="history-header-actions">
+        <button id="btn-history-export-all" type="button" class="btn-secondary">Xuất tất cả JSON</button>
+        <button id="btn-history-clear-all" type="button" class="btn-danger-outline">Xóa tất cả</button>
+        <button id="btn-history-close" type="button" class="btn-secondary" aria-label="Đóng hộp thoại lịch sử">Đóng</button>
+      </div>
+    </div>
+    <div id="history-list" class="history-list"></div>
+  </dialog>
+
+  <!-- Thông báo nhanh -->
+  <div id="toast-banner" role="status" aria-live="polite" aria-atomic="true" class="toast-banner hidden"></div>
+
+</body>
+</html>

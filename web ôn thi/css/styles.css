@@ -1,0 +1,1711 @@
+/* Bang mau va phong chu theo huong Swiss Modernism 2.0 ket hop bao chi hoc thuat */
+:root {
+  color-scheme: light;
+  --color-primary: #1e3a5f;
+  --color-primary-hover: #162c49;
+  --color-primary-soft: #e8eef5;
+  --color-primary-text: #1e3a5f;
+  --color-accent: #92400e;
+  --color-accent-hover: #78350f;
+  --color-accent-soft: #fef3c7;
+  --color-accent-border: #fcd34d;
+  --color-success: #15803d;
+  --color-success-soft: #f0fdf4;
+  --color-success-border: #86efac;
+  --color-success-text: #14532d;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fef2f2;
+  --color-danger-border: #fca5a5;
+  --color-danger-text: #7f1d1d;
+  --color-bg: #f4f5f7;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eef1f5;
+  --color-surface-stripe: #f8fafc;
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-border: #cbd5e1;
+  --color-border-subtle: #e2e8f0;
+  --color-ring: #1e3a5f;
+  --color-code-bg: #f1f4f8;
+  --color-code-text: #0f172a;
+  --color-scrollbar-thumb: #94a3b8;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-card-hover: 0 4px 12px rgba(30, 58, 95, 0.08);
+  --font-display: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --header-offset: 5.5rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+}
+
+html.dark {
+  color-scheme: dark;
+  --color-primary: #60a5fa;
+  --color-primary-hover: #93c5fd;
+  --color-primary-soft: rgba(96, 165, 250, 0.16);
+  --color-primary-text: #93c5fd;
+  --color-accent: #f59e0b;
+  --color-accent-hover: #fbbf24;
+  --color-accent-soft: rgba(245, 158, 11, 0.14);
+  --color-accent-border: rgba(245, 158, 11, 0.45);
+  --color-success: #15803d;
+  --color-success-soft: rgba(21, 128, 61, 0.2);
+  --color-success-border: rgba(74, 222, 128, 0.5);
+  --color-success-text: #bbf7d0;
+  --color-danger: #dc2626;
+  --color-danger-soft: rgba(220, 38, 38, 0.2);
+  --color-danger-border: rgba(248, 113, 113, 0.5);
+  --color-danger-text: #fecaca;
+  --color-bg: #0b1120;
+  --color-surface: #11192c;
+  --color-surface-muted: #18233a;
+  --color-surface-stripe: #141e33;
+  --color-text: #e8edf5;
+  --color-text-muted: #b0bdd1;
+  --color-border: #25324d;
+  --color-border-subtle: #1c273e;
+  --color-ring: #60a5fa;
+  --color-code-bg: #0c1424;
+  --color-code-text: #e2e8f0;
+  --color-scrollbar-thumb: #3b4f73;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* Thiet lap co ban va tieu chi truy cap */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-offset);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+button {
+  font-family: inherit;
+  touch-action: manipulation;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.opt-btn:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+:is(button, a, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Giu khoang cach dong deu cho chi so toan hoc */
+sub,
+sup {
+  font-size: 0.75em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sup {
+  top: -0.45em;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+/* Thanh tieu de dinh mot hang */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: var(--color-surface);
+  border-top: 3px solid var(--color-primary);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.masthead-inner {
+  max-width: 82rem;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+
+.brand-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.course-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  line-height: 1.2;
+}
+
+.site-title {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.masthead-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Cum nut chuyen che do */
+.segmented {
+  display: inline-flex;
+  padding: 0.1875rem;
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  gap: 0.125rem;
+}
+
+.seg-btn {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 0;
+  border-radius: calc(var(--radius-md) - 0.1875rem);
+  background: transparent;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.seg-btn:hover {
+  color: var(--color-text);
+}
+
+.seg-btn.is-active {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+html.dark .seg-btn.is-active {
+  color: #0b1120;
+}
+
+/* Cac nut thao tac chung */
+.btn-secondary,
+.btn-primary,
+.btn-accent,
+.btn-submit,
+.btn-danger-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.4375rem 0.875rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.btn-secondary:not(:disabled):hover {
+  background-color: var(--color-surface-muted);
+  border-color: var(--color-text-muted);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border: 1px solid var(--color-primary);
+}
+
+.btn-primary:not(:disabled):hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+html.dark .btn-primary {
+  color: #0b1120;
+}
+
+.btn-accent {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent-border);
+}
+
+.btn-accent:not(:disabled):hover {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+html.dark .btn-accent:not(:disabled):hover {
+  color: #0b1120;
+}
+
+.btn-submit {
+  background-color: var(--color-success);
+  color: #ffffff;
+  border: 1px solid var(--color-success);
+  padding: 0.5rem 1rem;
+}
+
+.btn-submit:not(:disabled):hover {
+  background-color: #166534;
+  border-color: #166534;
+}
+
+.btn-danger-outline {
+  background-color: var(--color-surface);
+  color: var(--color-danger-text);
+  border: 1px solid var(--color-danger-border);
+}
+
+.btn-danger-outline:not(:disabled):hover {
+  background-color: var(--color-danger-soft);
+  border-color: var(--color-danger);
+}
+
+.btn-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
+}
+
+.theme-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Bo cuc hai cot tren desktop */
+.page-shell {
+  max-width: 82rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.exam-main {
+  min-width: 0;
+}
+
+.exam-sidebar {
+  order: -1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .page-shell {
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    gap: 2rem;
+    padding: 1.75rem 1.5rem 4rem;
+  }
+
+  .exam-sidebar {
+    order: 0;
+    position: sticky;
+    top: var(--header-offset);
+    max-height: calc(100vh - var(--header-offset) - 1rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-scrollbar-thumb) transparent;
+  }
+}
+
+/* The dieu khien ben phai */
+.panel-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.125rem;
+  box-shadow: var(--shadow-card);
+}
+
+.panel-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.625rem;
+}
+
+.timer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.625rem;
+}
+
+.timer-clock {
+  font-family: var(--font-mono);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.timer-clock.is-warn {
+  color: var(--color-accent);
+}
+
+.timer-clock.is-danger {
+  color: var(--color-danger);
+}
+
+.timer-actions {
+  display: flex;
+  gap: 0.375rem;
+}
+
+.timer-actions .btn-primary,
+.timer-actions .btn-secondary {
+  padding: 0.375rem 0.6875rem;
+  font-size: 0.75rem;
+}
+
+.progress-track {
+  width: 100%;
+  height: 0.375rem;
+  background-color: var(--color-surface-muted);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--color-primary);
+  border-radius: 9999px;
+  transition: width 0.25s ease, background-color 0.2s ease;
+}
+
+.progress-fill-full {
+  width: 100%;
+}
+
+.progress-fill.is-warn {
+  background-color: var(--color-accent);
+}
+
+.progress-fill.is-danger {
+  background-color: var(--color-danger);
+}
+
+.progress-caption {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.sidebar-hint {
+  margin: 0.375rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.sidebar-bank-summary {
+  margin: 0.5rem 0 0;
+  padding: 0.4375rem 0.625rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sidebar-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.sidebar-actions .btn-accent {
+  grid-column: span 2;
+}
+
+/* Luoi nhay nhanh */
+.nav-block {
+  margin-top: 0.875rem;
+}
+
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.3125rem;
+}
+
+@media (max-width: 639px) {
+  .nav-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .nav-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.nav-dot {
+  height: 2rem;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-muted);
+  color: var(--color-text);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-dot:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-text);
+}
+
+.nav-dot.is-answered {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+html.dark .nav-dot.is-answered {
+  color: #0b1120;
+}
+
+.nav-dot.is-correct {
+  background-color: var(--color-success);
+  border-color: var(--color-success);
+  color: #ffffff;
+}
+
+.nav-dot.is-wrong {
+  background-color: var(--color-danger);
+  border-color: var(--color-danger);
+  color: #ffffff;
+}
+
+.nav-legend {
+  margin-top: 0.75rem;
+  padding-top: 0.625rem;
+  border-top: 1px solid var(--color-border-subtle);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.375rem 0.625rem;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.legend-swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 0.1875rem;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-muted);
+  flex-shrink: 0;
+}
+
+.legend-swatch.is-answered {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.legend-swatch.is-correct {
+  background-color: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.legend-swatch.is-wrong {
+  background-color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.essay-side-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.essay-side-score {
+  margin-top: 0.625rem;
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dai bao che do lam lai cau sai */
+.retry-banner {
+  margin-bottom: 1.125rem;
+  padding: 0.875rem 1.125rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-border);
+  border-left: 4px solid var(--color-accent);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.retry-banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  font-size: 0.875rem;
+  color: var(--color-text);
+}
+
+.retry-banner-text strong {
+  color: var(--color-accent);
+}
+
+/* Bang tong ket diem */
+.score-banner {
+  margin-bottom: 1.25rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 5px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.score-banner-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.score-heading {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.score-detail {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  max-width: 36rem;
+}
+
+.score-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.score-stat {
+  min-width: 6.75rem;
+  padding: 0.625rem 0.9375rem;
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.score-stat.is-total {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.score-stat-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.score-stat.is-total .score-stat-label {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+html.dark .score-stat.is-total .score-stat-label {
+  color: rgba(11, 17, 32, 0.85);
+}
+
+.score-stat-value {
+  margin-top: 0.125rem;
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.score-stat.is-total .score-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: #ffffff;
+}
+
+html.dark .score-stat.is-total .score-stat-value {
+  color: #0b1120;
+}
+
+.score-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+/* Thanh chuyen tab phan thi */
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tab-list {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: -1px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: var(--color-text-muted);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.tab-btn:hover {
+  color: var(--color-text);
+}
+
+.tab-btn.is-active {
+  color: var(--color-primary-text);
+  border-bottom-color: var(--color-primary);
+}
+
+.tab-meta {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 0.125rem 0.4375rem;
+  border-radius: 9999px;
+  background-color: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.tab-btn.is-active .tab-meta {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-text);
+  border-color: transparent;
+}
+
+/* Danh sach the cau hoi */
+.question-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+}
+
+.essay-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.375rem;
+}
+
+.q-card {
+  min-width: 0;
+  overflow-wrap: break-word;
+  scroll-margin-top: var(--header-offset);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
+}
+
+.q-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.q-card.is-answered {
+  border-left-color: var(--color-primary);
+}
+
+.q-card.is-correct {
+  border-left-color: var(--color-success);
+}
+
+.q-card.is-wrong {
+  border-left-color: var(--color-danger);
+}
+
+@media (max-width: 639px) {
+  .q-card {
+    padding: 1rem 1.0625rem;
+  }
+}
+
+.q-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.875rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.q-num-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.q-num {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-primary-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.q-points {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+  padding: 0.0625rem 0.4375rem;
+  border-radius: var(--radius-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.q-tag {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border-subtle);
+  padding: 0.1875rem 0.625rem;
+  border-radius: 9999px;
+}
+
+.q-body {
+  font-size: 0.96875rem;
+  line-height: 1.65;
+  color: var(--color-text);
+  margin-bottom: 1rem;
+}
+
+.essay-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-text);
+  margin-bottom: 0.625rem;
+}
+
+/* Cac nut phuong an trac nghiem co keycap A/B/C/D */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.opt-btn {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9375rem;
+  text-align: left;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.opt-btn:not(:disabled):hover {
+  background-color: var(--color-surface-muted);
+  border-color: var(--color-primary);
+}
+
+.opt-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6875rem;
+  min-width: 0;
+}
+
+.opt-key {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: 0.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-muted);
+  color: var(--color-primary-text);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.opt-btn.is-selected {
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  font-weight: 500;
+}
+
+.opt-btn.is-selected .opt-key {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+html.dark .opt-btn.is-selected .opt-key {
+  color: #0b1120;
+}
+
+.opt-btn.is-correct {
+  background-color: var(--color-success-soft);
+  border-color: var(--color-success-border);
+  color: var(--color-success-text);
+  font-weight: 500;
+}
+
+.opt-btn.is-correct .opt-key {
+  background-color: var(--color-success);
+  border-color: var(--color-success);
+  color: #ffffff;
+}
+
+.opt-btn.is-wrong {
+  background-color: var(--color-danger-soft);
+  border-color: var(--color-danger-border);
+  color: var(--color-danger-text);
+}
+
+.opt-btn.is-wrong .opt-key {
+  background-color: var(--color-danger);
+  border-color: var(--color-danger);
+  color: #ffffff;
+}
+
+.opt-btn.is-muted {
+  color: var(--color-text-muted);
+  border-color: var(--color-border-subtle);
+}
+
+.opt-badge {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 9999px;
+}
+
+.opt-badge.is-selected {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+html.dark .opt-badge.is-selected {
+  color: #0b1120;
+}
+
+.opt-badge.is-correct {
+  background-color: var(--color-success);
+  color: #ffffff;
+}
+
+.opt-badge.is-wrong {
+  background-color: var(--color-danger);
+  color: #ffffff;
+}
+
+/* Nut mo rong loi giai noi bat o ca 2 phan */
+.card-action-row {
+  margin-top: 1rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--color-border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.essay-ctrl-row {
+  margin-top: 0.5rem;
+  padding-top: 0.9375rem;
+  border-top: 1px solid var(--color-border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.875rem;
+}
+
+.btn-solution-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.5625rem 1.0625rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-text);
+  border: 1.5px solid var(--color-primary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-solution-toggle:hover,
+.btn-solution-toggle[aria-expanded="true"] {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+html.dark .btn-solution-toggle:hover,
+html.dark .btn-solution-toggle[aria-expanded="true"] {
+  color: #0b1120;
+}
+
+.grade-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.78125rem;
+}
+
+.grade-label {
+  color: var(--color-text-muted);
+  font-weight: 600;
+  margin-right: 0.125rem;
+}
+
+.grade-btn {
+  min-width: 2.375rem;
+  padding: 0.375rem 0.5625rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.grade-btn:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+}
+
+.grade-btn.is-active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+html.dark .grade-btn.is-active {
+  color: #0b1120;
+}
+
+/* Khung giai thich va loi giai co lon de doc */
+.feedback-box,
+.solution-box {
+  margin-top: 1.125rem;
+  padding: 1.25rem 1.4375rem;
+  border-radius: var(--radius-lg);
+  font-size: 1rem;
+  line-height: 1.75;
+  border: 1.5px solid var(--color-border);
+  border-left: 5px solid var(--color-primary);
+  background-color: var(--color-surface-stripe);
+  color: var(--color-text);
+}
+
+.feedback-box.is-correct {
+  background-color: var(--color-success-soft);
+  border-color: var(--color-success-border);
+  border-left-color: var(--color-success);
+}
+
+.feedback-box.is-wrong {
+  background-color: var(--color-danger-soft);
+  border-color: var(--color-danger-border);
+  border-left-color: var(--color-danger);
+}
+
+.solution-box {
+  border-left-color: var(--color-success);
+  font-size: 1.03125rem;
+}
+
+.feedback-title,
+.solution-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  margin-bottom: 0.875rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-text);
+}
+
+.feedback-box.is-correct .feedback-title,
+.solution-title {
+  color: var(--color-success-text);
+}
+
+.feedback-box.is-wrong .feedback-title {
+  color: var(--color-danger-text);
+}
+
+.solution-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.solution-step {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.9375rem 1.125rem;
+}
+
+.solution-step-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.step-badge {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+html.dark .step-badge {
+  color: #0b1120;
+}
+
+.step-label {
+  font-weight: 700;
+  font-size: 0.96875rem;
+  color: var(--color-primary-text);
+}
+
+.step-body {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--color-text);
+}
+
+.step-para {
+  margin: 0;
+}
+
+.step-para + .step-para {
+  margin-top: 0.625rem;
+}
+
+.solution-note {
+  margin-top: 0.9375rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-border);
+  border-left: 4px solid var(--color-accent);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-text);
+}
+
+.solution-note strong {
+  color: var(--color-accent);
+}
+
+/* Hien thi cong thuc KaTeX o cau hoi, phuong an va loi giai */
+.q-body .katex,
+.opt-btn .katex,
+.essay-title .katex {
+  font-size: 1.04em;
+}
+
+.q-body .katex-display {
+  margin: 0.625rem 0;
+  padding: 0.625rem 0.875rem;
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scrollbar-thumb) transparent;
+}
+
+.feedback-box .katex,
+.solution-box .katex {
+  font-size: 1.08em;
+}
+
+.feedback-box .katex-display,
+.solution-box .katex-display {
+  margin: 0.75rem 0;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scrollbar-thumb) transparent;
+}
+
+@media (max-width: 639px) {
+  .feedback-box,
+  .solution-box {
+    padding: 1rem 1rem;
+    font-size: 0.95rem;
+  }
+
+  .solution-step {
+    padding: 0.75rem 0.875rem;
+  }
+}
+
+.essay-guide {
+  margin-bottom: 1.125rem;
+  padding: 0.875rem 1.125rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-primary-soft);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-text);
+}
+
+/* Khoi ma nguon va ma noi dong */
+pre.code-block {
+  max-width: 100%;
+  margin: 0.6875rem 0;
+  padding: 0.875rem 1rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background-color: var(--color-code-bg);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  color: var(--color-code-text);
+  font-family: var(--font-mono);
+  font-size: 0.84375rem;
+  line-height: 1.6;
+  tab-size: 2;
+  font-variant-ligatures: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scrollbar-thumb) transparent;
+}
+
+code.inline-code {
+  padding: 0.08rem 0.35rem;
+  background-color: var(--color-code-bg);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--color-code-text);
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  overflow-wrap: break-word;
+  font-variant-ligatures: none;
+}
+
+/* Bang du lieu thong ke */
+table.data-table {
+  width: 100%;
+  margin: 0.875rem 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-surface);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+table.data-table th,
+table.data-table td {
+  padding: 0.5rem 0.75rem;
+  text-align: center;
+  vertical-align: middle;
+}
+
+table.data-table :is(th, td) + :is(th, td) {
+  border-left: 1px solid var(--color-border);
+}
+
+table.data-table tr + tr :is(th, td) {
+  border-top: 1px solid var(--color-border);
+}
+
+table.data-table th {
+  background-color: var(--color-surface-muted);
+  color: var(--color-primary-text);
+  font-weight: 700;
+}
+
+table.data-table tr:nth-child(even) td {
+  background-color: var(--color-surface-stripe);
+}
+
+@media (max-width: 639px) {
+  table.data-table {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-scrollbar-thumb) transparent;
+  }
+}
+
+/* Bo sung khoang cach cho danh sach trong de bai va loi giai */
+.q-body ol,
+.q-body ul,
+.solution-box ol,
+.solution-box ul {
+  margin: 0.5rem 0;
+  padding-left: 1.375rem;
+}
+
+.q-body ol,
+.solution-box ol {
+  list-style-type: decimal;
+}
+
+.q-body ul,
+.solution-box ul {
+  list-style-type: disc;
+}
+
+.q-body li + li,
+.solution-box li + li {
+  margin-top: 0.25rem;
+}
+
+.solution-box p {
+  margin: 0.5rem 0 0.25rem;
+}
+
+.solution-box p:first-of-type {
+  margin-top: 0;
+}
+
+.q-body .mb-2,
+.solution-box .mb-2 {
+  margin-bottom: 0.5rem;
+}
+
+.q-body .mt-2,
+.solution-box .mt-2 {
+  margin-top: 0.5rem;
+}
+
+.q-body .space-y-1 > * + *,
+.solution-box .space-y-1 > * + * {
+  margin-top: 0.25rem;
+}
+
+/* Hop thoai lich su lam bai */
+.history-dialog {
+  width: min(46rem, calc(100vw - 1.5rem));
+  max-height: min(85vh, 46rem);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+}
+
+.history-dialog::backdrop {
+  background-color: rgba(11, 17, 32, 0.58);
+}
+
+.history-dialog-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 1.125rem 1.25rem;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.875rem;
+}
+
+.history-dialog-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.history-dialog-sub {
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.history-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.history-list {
+  padding: 1.125rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.history-empty {
+  padding: 2rem 1rem;
+  text-align: center;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+.history-item {
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: 0.9375rem 1.0625rem;
+  background-color: var(--color-surface-stripe);
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.history-item-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.history-item-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.96875rem;
+  color: var(--color-text);
+}
+
+.history-mode-badge {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 0.125rem 0.4375rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-text);
+}
+
+.history-mode-badge.is-retry {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.history-mode-badge.is-draft {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+}
+
+.history-score {
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-primary-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.history-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 1rem;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.history-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.history-actions .btn-secondary,
+.history-actions .btn-accent,
+.history-actions .btn-danger-outline {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+}
+
+/* Thong bao nhanh goc duoi */
+.toast-banner {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 60;
+  max-width: min(26rem, calc(100vw - 2.5rem));
+  padding: 0.75rem 1.0625rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-text);
+  color: var(--color-surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+}
+
+.toast-banner.is-warn {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.toast-banner.is-error {
+  background-color: var(--color-danger);
+  color: #ffffff;
+}
+
+/* Giam chuyen dong theo thiet lap he thong */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Che do in de thi */
+@media print {
+  :root,
+  html.dark {
+    color-scheme: light;
+    --color-primary: #1e3a5f;
+    --color-primary-text: #1e3a5f;
+    --color-bg: #ffffff;
+    --color-surface: #ffffff;
+    --color-surface-muted: #f1f5f9;
+    --color-surface-stripe: #f8fafc;
+    --color-text: #0f172a;
+    --color-text-muted: #334155;
+    --color-border: #94a3b8;
+    --color-border-subtle: #cbd5e1;
+    --color-code-bg: #f8fafc;
+    --color-code-text: #0f172a;
+  }
+
+  .masthead,
+  .exam-sidebar,
+  .no-print,
+  .toast-banner,
+  .history-dialog {
+    display: none !important;
+  }
+
+  .page-shell {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+
+  .q-card,
+  pre.code-block,
+  table.data-table,
+  .solution-step {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,951 @@
+// =========================================================================
+// DIỄN GIẢI CHI TIẾT BẰNG LATEX (RENDER QUA KATEX KHI ONLINE)
+// Nếu mất mạng (không tải được KaTeX), app.js tự động dùng trường HTML
+// explanation / solution sẵn có trong mcq-bank.js và essay-bank.js.
+// =========================================================================
+const LATEX_EXPLANATIONS = {
+  // ======================= PHẦN I: TRẮC NGHIỆM (m01 -> m45) =======================
+  m01: {
+    steps: [
+      { label: 'Xét ý nghĩa thang đo', body: String.raw`Các giá trị $1, 2, 3, 4, 5$ chỉ là nhãn mã hóa mức độ hài lòng có thứ tự tự nhiên: $1 < 2 < 3 < 4 < 5$.` },
+      { label: 'Kiểm tra tính chất định lượng', body: String.raw`Khoảng cách tâm lý giữa mức $1$ và $2$ không bắt buộc bằng khoảng cách giữa mức $4$ và $5$, nên phép cộng hoặc trung bình cộng trên mã số không luôn có ý nghĩa toán học chặt chẽ.` }
+    ],
+    note: String.raw`Kiểu dữ liệu lưu trữ (<code class="inline-code">int64</code>) chỉ phản ánh cách máy tính lưu giá trị, không quyết định biến thuộc loại số hay phân loại.`
+  },
+  m02: {
+    steps: [
+      { label: 'Xác định phạm vi phát biểu', body: String.raw`Con số $62\%$ chỉ áp dụng trực tiếp cho tập dữ liệu đã thu thập gồm $n = 400$ sinh viên trả lời khảo sát.` },
+      { label: 'Phân loại khẳng định', body: String.raw`Không có bước suy rộng ra toàn bộ sinh viên UET (tổng thể), không có dự đoán giá trị mới và không gán quan hệ nguyên nhân kết quả, nên đây là khẳng định <strong>tóm tắt</strong>.` }
+    ],
+    note: String.raw`Nếu câu viết đổi thành "khoảng 62% toàn thể sinh viên UET dùng Windows" thì mới trở thành khẳng định tổng quát hóa.`
+  },
+  m03: {
+    steps: [
+      { label: 'Xác định cấu trúc dữ liệu lặp', body: String.raw`Tổng số hàng là $50 \times 24 = 1200$ phép đo vì mỗi máy chủ được đo lặp $24$ giờ liên tiếp.` },
+      { label: 'Xác định đơn vị độc lập', body: String.raw`Các phép đo trong cùng một máy chủ có tương quan nội tại (cùng phần cứng, vị trí đặt, tải công việc). Đơn vị độc lập cốt lõi để so sánh loại A với loại B là $50$ máy chủ.` }
+    ],
+    note: String.raw`Coi nhầm $1200$ hàng là độc lập sẽ làm sai số chuẩn bị đánh giá thấp giả tạo (ngụy tạo cỡ mẫu).`
+  },
+  m04: {
+    steps: [
+      { label: 'Phân tích thiết kế nghiên cứu', body: String.raw`Đây là nghiên cứu quan sát có hai nguồn sai lệch: phạm nhân <strong>tự chọn</strong> tham gia và điều kiện phải <strong>hoàn thành</strong> khóa học.` },
+      { label: 'Đánh giá khả năng suy diễn nhân quả', body: String.raw`Những người có động cơ cải tạo tốt hoặc kỷ luật cao vừa dễ đăng ký, vừa dễ hoàn thành khóa học, vừa ít tái phạm hơn ngay cả khi không có chương trình.` }
+    ],
+    note: String.raw`Tăng cỡ mẫu $n$ chỉ giảm sai số ngẫu nhiên, không loại bỏ được sai lệch chọn mẫu hay biến nhiễu (confounding).`
+  },
+  m05: {
+    steps: [
+      { label: 'So sánh độ nhạy với ngoại lai', body: String.raw`Thay giá trị lớn nhất $x_{(12)}: 95 \to 950$ làm phần chênh lệch là $\Delta x = 855$:` },
+      { label: 'Tính tác động lên từng đại lượng', body: String.raw`$$\Delta \bar{x} = \frac{855}{12} = 71{,}25, \qquad \Delta \text{range} = 855$$ Độ lệch chuẩn $s$ cũng tăng rất mạnh vì cộng thêm bình phương sai lệch lớn. Ngược lại, trung vị $\tilde{x}$ và $\text{IQR} = Q_3 - Q_1$ chỉ dựa vào thứ hạng nên gần như giữ nguyên.` }
+    ],
+    note: String.raw`Trung vị và IQR là cặp tóm tắt kháng ngoại lai (resistant statistics) nên ưu tiên dùng khi phân phối lệch mạnh.`
+  },
+  m06: {
+    steps: [
+      { label: 'So sánh trung bình và trung vị', body: String.raw`Ta có $\bar{x} = 11{,}57 > \tilde{x} = 9{,}93$ với độ lệch $\bar{x} - \tilde{x} = 1{,}64 > 0$.` },
+      { label: 'Suy ra hình dạng phân phối', body: String.raw`Trung bình nhạy cảm với các giá trị cực lớn ở đuôi phải nên bị kéo về phía bên phải so với trung vị. Do đó phân phối <strong>lệch phải</strong> (right-skewed).` }
+    ],
+    note: String.raw`Quy tắc nhanh: $\bar{x} > \tilde{x}$ thường gợi ý lệch phải; $\bar{x} < \tilde{x}$ thường gợi ý lệch trái.`
+  },
+  m07: {
+    steps: [
+      { label: 'Tối thiểu hóa sai số bình phương $L_2(c)$', body: String.raw`$$L_2(c) = \sum_{i=1}^{n}(x_i - c)^2 \implies L_2'(c) = -2\sum_{i=1}^{n}(x_i - c) = 0 \implies c^* = \bar{x} = 13{,}294$$` },
+      { label: 'Tối thiểu hóa sai số tuyệt đối $L_1(c)$', body: String.raw`Dãy đã sắp xếp là $9{,}43;\ 9{,}92;\ \mathbf{9{,}92};\ 10{,}90;\ 26{,}30$. Hàm $L_1(c) = \sum |x_i - c|$ đạt cực tiểu tại điểm giữa (trung vị) $c^* = \tilde{x} = 9{,}92$.` }
+    ],
+    note: String.raw`Đây là lý do giá trị ngoại lai $26{,}30$ kéo trung bình lên xa hơn trung vị: $L_2$ phạt bình phương sai lệch lớn.`
+  },
+  m08: {
+    steps: [
+      { label: 'Áp dụng quy tắc biến đổi tuyến tính $Y = aX + b$', body: String.raw`Với $a = 3,\ b = 5$, các đại lượng đo vị trí nhân $a$ rồi cộng $b$, còn các đại lượng đo độ phân tán chỉ nhân $|a|$:` },
+      { label: 'Thay số cụ thể', body: String.raw`$$\bar{y} = 3(8{,}5) + 5 = 30{,}5, \qquad \tilde{y} = 3(8{,}0) + 5 = 29{,}0$$ $$s_y = |3| \cdot 1{,}7 = 5{,}1, \qquad \text{IQR}_y = |3| \cdot 2{,}5 = 7{,}5$$` }
+    ],
+    note: String.raw`Hằng số cộng thêm $b = 5$ chỉ tịnh tiến toàn bộ phân phối nên không làm thay đổi SD hay IQR.`
+  },
+  m09: {
+    steps: [
+      { label: 'Đọc tham số hàm crosstab', body: String.raw`Tham số đầu là hàng (<code class="inline-code">species</code>), tham số hai là cột (<code class="inline-code">island</code>), còn <code class="inline-code">normalize="index"</code> chuẩn hóa theo từng hàng.` },
+      { label: 'Công thức chuẩn hóa mỗi ô', body: String.raw`$$p_{ij} = \frac{n_{ij}}{\sum_j n_{ij}} = P(\text{island} = j \mid \text{species} = i), \qquad \sum_j p_{ij} = 1$$` }
+    ],
+    note: String.raw`Phân biệt: <code class="inline-code">index</code> cộng theo hàng bằng 1, <code class="inline-code">columns</code> cộng theo cột bằng 1, <code class="inline-code">all</code> cộng cả bảng bằng 1.`
+  },
+  m10: {
+    steps: [
+      { label: 'Đoạn 1 (bên trong aes)', body: String.raw`Đặt <code class="inline-code">color="species"</code> bên trong <code class="inline-code">aes(...)</code> tạo <strong>ánh xạ thẩm mỹ</strong> (aesthetic mapping): mỗi giá trị của biến <code class="inline-code">species</code> nhận một màu khác nhau kèm chú giải.` },
+      { label: 'Đoạn 2 (bên ngoài aes)', body: String.raw`Đặt <code class="inline-code">color="steelblue"</code> trực tiếp trong <code class="inline-code">geom_point(...)</code> là <strong>thiết lập cố định</strong>: toàn bộ điểm dùng chung một màu xanh thép.` }
+    ],
+    note: String.raw`Lỗi hay gặp: viết <code class="inline-code">aes(color="steelblue")</code> sẽ khiến plotnine hiểu đó là biến hằng và tạo chú giải thừa.`
+  },
+  m11: {
+    steps: [
+      { label: 'Vấn đề của biểu đồ tần số thô', body: String.raw`Chiều cao cột tần số là $n_{kj} = N_j \cdot p_{kj}$, phụ thuộc trực tiếp vào tổng cỡ nhóm $N_j$. Khi $N_{\text{non-metro}} \gg N_{\text{metro}}$, cột của nhóm đông luôn cao hơn dù hình dạng phân phối giống hệt nhau.` },
+      { label: 'Cách vẽ đúng để so sánh', body: String.raw`Chuẩn hóa trục tung sang tỷ lệ $p_{kj} = n_{kj}/N_j$ hoặc mật độ $d_{kj} = \frac{n_{kj}}{N_j \cdot w_k}$ và giữ nguyên các ranh giới lớp (bin edges).` }
+    ],
+    note: String.raw`Nếu độ rộng các lớp không đều nhau, bắt buộc phải dùng mật độ để diện tích cột mới tỷ lệ với tần suất.`
+  },
+  m12: {
+    steps: [
+      { label: 'Tính chiều cao cột thực sự hiển thị', body: String.raw`Khi cắt trục tung tại $y_{\min} = 97$, phần cột nhìn thấy là: $$h_1 = 98 - 97 = 1, \qquad h_2 = 102 - 97 = 5$$` },
+      { label: 'So sánh với mức tăng thật', body: String.raw`Tỷ số nhìn thấy là $\frac{5}{1} = 5$ lần, trong khi tỷ số doanh thu thật chỉ là $\frac{102}{98} \approx 1{,}0408$ (tăng khoảng $4{,}08\%$).` }
+    ],
+    note: String.raw`Với biểu đồ cột (bar chart), người xem cảm nhận độ lớn theo chiều dài cột nên trục tung cần bắt đầu từ $0$.`
+  },
+  m13: {
+    steps: [
+      { label: 'Tính phần trăm và độ rộng lớp', body: String.raw`Lớp $[10, 20)$ có $60$ trên tổng $200$ khách hàng và độ rộng lớp $w = 20 - 10 = 10$ phút: $$p = \frac{60}{200} = 0{,}30 = 30\%$$` },
+      { label: 'Tính chiều cao mật độ', body: String.raw`$$\text{Mật độ} = \frac{p}{w} = \frac{30\%}{10\text{ phút}} = 3\%/\text{phút}$$` }
+    ],
+    note: String.raw`Trong histogram thang mật độ, diện tích mỗi hình chữ nhật bằng đúng phần trăm quan sát trong lớp đó: $3 \times 10 = 30\%$.`
+  },
+  m14: {
+    steps: [
+      { label: 'Tính chất bất biến của tương quan Pearson', body: String.raw`Với phép đổi tuyến tính $X' = aX + b$ ($a \neq 0$): $$r(aX + b, Y) = \text{sign}(a) \cdot r(X, Y)$$` },
+      { label: 'Áp dụng cho đổi độ C sang độ F', body: String.raw`Ta có $a = 1{,}8 > 0$ nên dấu và độ lớn không đổi: $$r_2 = (+1) \cdot r_1 = 0{,}6$$` }
+    ],
+    note: String.raw`Nếu $a < 0$ thì hệ số tương quan đổi dấu thành $-r_1$.`
+  },
+  m15: {
+    steps: [
+      { label: 'Biểu diễn biến chỉ báo cũ theo biến mới', body: String.raw`Vì mỗi quyển sách chỉ là bìa mềm hoặc bìa cứng nên $I(\text{pb}) = 1 - H$.` },
+      { label: 'Thay trực tiếp vào phương trình gốc', body: String.raw`$$\begin{aligned} \widehat{\text{weight}} &= 197{,}96 + 0{,}72\cdot\text{volume} - 184{,}05(1 - H) \\ &= (197{,}96 - 184{,}05) + 0{,}72\cdot\text{volume} + 184{,}05 H \\ &= 13{,}91 + 0{,}72\cdot\text{volume} + 184{,}05 H \end{aligned}$$` }
+    ],
+    note: String.raw`Hệ số $a_1 = 0{,}72$ giữ nguyên, hệ số góc của biến nhị phân đổi dấu, còn hệ số chặn dịch về mức trung bình của nhóm tham chiếu mới (bìa mềm).`
+  },
+  m16: {
+    steps: [
+      { label: 'Tính hệ số góc $b_1$', body: String.raw`$$b_1 = r \cdot \frac{s_y}{s_x} = 0{,}6 \cdot \frac{10}{4} = 1{,}5$$` },
+      { label: 'Tính hệ số chặn $b_0$', body: String.raw`Đường hồi quy OLS luôn đi qua điểm trung bình $(\bar{x}, \bar{y}) = (20, 50)$: $$b_0 = \bar{y} - b_1 \bar{x} = 50 - 1{,}5(20) = 20$$` },
+      { label: 'Viết phương trình hồi quy', body: String.raw`$$\hat{y} = 20 + 1{,}5x$$` }
+    ],
+    note: String.raw`Chú ý thứ tự tỷ số là $s_y / s_x$, không được nhầm thành $s_x / s_y$.`
+  },
+  m17: {
+    steps: [
+      { label: 'Tính hiệp phương sai mẫu', body: String.raw`Với $x = (-2, -1, 0, 1, 2)$ ta có $\bar{x} = 0$, $y = x^2 = (4, 1, 0, 1, 4)$ và $\bar{y} = 2$: $$\sum_{i=1}^5 (x_i - \bar{x})(y_i - \bar{y}) = (-2)(2) + (-1)(-1) + 0(-2) + 1(-1) + 2(2) = 0$$` },
+      { label: 'Suy ra hệ số tương quan', body: String.raw`$$r = \frac{0}{\sqrt{S_{xx} S_{yy}}} = 0$$` }
+    ],
+    note: String.raw`Tương quan $r = 0$ chỉ nói không có quan hệ <strong>tuyến tính</strong>, không khẳng định hai biến độc lập (ở đây $y = x^2$ phụ thuộc hoàn toàn vào $x$).`
+  },
+  m18: {
+    steps: [
+      { label: 'Dùng điều kiện xung khắc', body: String.raw`Vì $A$ và $B$ xung khắc nên $A \cap B = \varnothing$, do đó: $$P(A \cap B) = 0$$` },
+      { label: 'Kiểm tra điều kiện độc lập', body: String.raw`Hai biến cố độc lập khi và chỉ khi $P(A \cap B) = P(A)P(B)$. Ta có: $$P(A)P(B) = 0{,}3 \times 0{,}4 = 0{,}12 \neq 0$$ Vậy $A$ và $B$ <strong>không độc lập</strong>.` }
+    ],
+    note: String.raw`Hai biến cố có xác suất dương không bao giờ vừa xung khắc vừa độc lập.`
+  },
+  m19: {
+    steps: [
+      { label: 'Áp dụng quy tắc cộng xác suất', body: String.raw`Gọi $A$ là mang thẻ AmEx và $V$ là mang thẻ VISA: $$P(A \cup V) = P(A) + P(V) - P(A \cap V)$$` },
+      { label: 'Thay số', body: String.raw`$$P(A \cup V) = 24\% + 61\% - 11\% = 74\%$$` }
+    ],
+    note: String.raw`Phải trừ đi phần giao $11\%$ vì nhóm mang cả hai thẻ đã bị đếm lặp hai lần.`
+  },
+  m20: {
+    steps: [
+      { label: 'Áp dụng công thức xác suất toàn phần', body: String.raw`Gọi $M$ là mưa ($P(M) = 0{,}7,\ P(M^c) = 0{,}3$) và $K$ là không đi muộn: $$P(K) = P(M)P(K \mid M) + P(M^c)P(K \mid M^c) = 0{,}7(1-0{,}3) + 0{,}3(1-0{,}1) = 0{,}49 + 0{,}27 = 0{,}76$$` },
+      { label: 'Áp dụng công thức Bayes', body: String.raw`$$P(M \mid K) = \frac{P(M)P(K \mid M)}{P(K)} = \frac{0{,}49}{0{,}76} = \frac{49}{76} \approx 0{,}645$$` }
+    ],
+    note: String.raw`Vì trời mưa làm tăng xác suất muộn nên khi thấy Joe không muộn, xác suất trời mưa giảm nhẹ từ $0{,}70$ xuống $0{,}645$.`
+  },
+  m21: {
+    steps: [
+      { label: 'Dùng điều kiện chuẩn hóa của PMF', body: String.raw`$$\sum_{y=1}^{5} P(Y = y) = 1 \iff k(1 + 2 + 3 + 4 + 5) = 1$$` },
+      { label: 'Giải tìm $k$', body: String.raw`$$15k = 1 \implies k = \frac{1}{15}$$` }
+    ],
+    note: String.raw`Kiểm tra thêm: $P(Y=y) = y/15 > 0$ với mọi $y \in \{1,\dots,5\}$.`
+  },
+  m22: {
+    steps: [
+      { label: 'Định nghĩa hàm sống còn (survival function)', body: String.raw`Trong <code class="inline-code">scipy.stats</code>, với mọi phân phối rời rạc hoặc liên tục: $$\text{sf}(k) = 1 - \text{cdf}(k) = 1 - P(X \le k) = P(X > k)$$` },
+      { label: 'Thay $k = 2$', body: String.raw`<code class="inline-code">stats.binom.sf(2, n=20, p=0.25)</code> tính $P(X > 2) = P(X \ge 3)$.` }
+    ],
+    note: String.raw`Muốn tính $P(X \ge 2)$ thì phải gọi <code class="inline-code">sf(1)</code>, không phải <code class="inline-code">sf(2)</code>.`
+  },
+  m23: {
+    steps: [
+      { label: 'Nhận diện phép lấy mẫu', body: String.raw`Chọn $n = 15$ sinh viên <strong>không hoàn lại</strong> từ tổng thể hữu hạn $N = 180$ có đúng $K = 20$ sinh viên thuận tay trái.` },
+      { label: 'Xác định phân phối', body: String.raw`Số phần tử mang đặc tính được chọn tuân theo phân phối siêu bội: $$X \sim \text{Hypergeometric}(N = 180,\ K = 20,\ n = 15)$$` }
+    ],
+    note: String.raw`Phân phối nhị thức chỉ dùng khi lấy mẫu có hoàn lại hoặc khi $n \ll N$ (thường $n/N < 0{,}05$ để xấp xỉ).`
+  },
+  m24: {
+    steps: [
+      { label: 'Tính kỳ vọng của $C = 50 + 20X$', body: String.raw`$$E(C) = 50 + 20 E(X) = 50 + 20(1{,}6) = 82\text{ nghìn đồng}$$` },
+      { label: 'Tính phương sai của $C$', body: String.raw`$$\text{Var}(C) = 20^2 \text{Var}(X) = 400 \times 0{,}32 = 128\ (\text{nghìn đồng})^2$$` }
+    ],
+    note: String.raw`Đừng quên bình phương hệ số $20$ khi đưa ra ngoài phương sai và bỏ hằng số cộng $50$.`
+  },
+  m25: {
+    steps: [
+      { label: 'Phân biệt tham số và quan sát cá thể', body: String.raw`Khoảng tin cậy $[22{,}35;\ 25{,}65]$ g dùng để ước lượng trung bình khối lượng tổng thể $\mu$, không mô tả $95\%$ số chuột hay xác suất cho một con chuột mới.` },
+      { label: 'Diễn giải tần suất đúng', body: String.raw`Nếu lặp lại quy trình lấy mẫu và dựng khoảng tin cậy nhiều lần, khoảng $95\%$ các khoảng thu được sẽ chứa giá trị thật $\mu$.` }
+    ],
+    note: String.raw`Ở góc nhìn tần suất, $\mu$ là số cố định chưa biết; chính hai đầu mút khoảng tin cậy mới ngẫu nhiên theo mẫu.`
+  },
+  m26: {
+    steps: [
+      { label: 'Ràng buộc biên sai số', body: String.raw`$$z^* \sqrt{\frac{\hat{p}(1-\hat{p})}{n}} \le 0{,}03 \iff n \ge \frac{1{,}96^2 \cdot 0{,}27 \cdot 0{,}73}{0{,}03^2}$$` },
+      { label: 'Lý do dùng hàm làm tròn lên', body: String.raw`Vì cỡ mẫu $n$ phải là số nguyên, nếu làm tròn xuống thì bất đẳng thức bị đảo chiều khiến biên sai số vượt quá $0{,}03$. Do đó phải dùng $\lceil \cdot \rceil$ (<code class="inline-code">np.ceil</code>).` }
+    ],
+    note: String.raw`Mọi bài toán tìm cỡ mẫu tối thiểu cho ràng buộc "tối đa sai số $E$" đều làm tròn lên.`
+  },
+  m27: {
+    steps: [
+      { label: 'Tách cấu trúc biểu thức', body: String.raw`Với $\hat{p} = 0{,}25$ và $1 - \hat{p} = 0{,}75$: $$\text{SE} = \sqrt{\frac{0{,}25 \cdot 0{,}75}{n}}, \qquad \text{ME} = z^* \cdot \text{SE}$$` },
+      { label: 'Kết luận', body: String.raw`Đoạn mã in ra mảng 3 <strong>biên sai số</strong> (margin of error), tức một nửa độ rộng của từng khoảng tin cậy.` }
+    ],
+    note: String.raw`Độ rộng toàn khoảng tin cậy là $2 \cdot \text{ME}$.`
+  },
+  m28: {
+    steps: [
+      { label: 'Viết công thức biên sai số', body: String.raw`$$\text{ME}(n) = z^* \frac{\sigma}{\sqrt{n}}$$` },
+      { label: 'Tìm $n\'$ để biên sai số giảm $3$ lần', body: String.raw`$$\frac{\text{ME}(n')}{\text{ME}(n)} = \sqrt{\frac{n}{n'}} = \frac{1}{3} \implies n' = 3^2 n = 9n$$` }
+    ],
+    note: String.raw`Quy tắc căn bậc hai: muốn giảm sai số $k$ lần thì cỡ mẫu phải tăng $k^2$ lần.`
+  },
+  m29: {
+    steps: [
+      { label: 'Kiểm tra kích thước mảng', body: String.raw`Lệnh <code class="inline-code">rng.choice([1, 1, 4], size=(500, 3), replace=True)</code> tạo mảng $r$ cỡ $500 \times 3$: $500$ hàng (mỗi hàng là 1 mẫu bootstrap) và $3$ cột (3 phần tử trong mẫu).` },
+      { label: 'Chọn trục tính trung bình', body: String.raw`Dùng <code class="inline-code">axis=1</code> để gộp qua $3$ cột trong từng hàng, thu được vector $500$ trung bình bootstrap.` }
+    ],
+    note: String.raw`Dùng <code class="inline-code">axis=0</code> sẽ gộp dọc theo $500$ hàng và chỉ trả về $3$ số.`
+  },
+  m30: {
+    steps: [
+      { label: 'Vai trò của số lần lấy mẫu lại $B$', body: String.raw`Bootstrap dùng mô phỏng Monte Carlo để xấp xỉ phân phối của thống kê khi lấy mẫu lại từ đúng mẫu gốc hiện có.` },
+      { label: 'Giới hạn của việc tăng $B$', body: String.raw`Tăng $B$ từ $10^3$ lên $10^6$ làm nhỏ dao động mô phỏng, nhưng không bổ sung thêm dữ liệu thực mới và không sửa được sai lệch chọn mẫu ban đầu.` }
+    ],
+    note: String.raw`Chỉ có tăng cỡ mẫu gốc $n$ (bằng quy trình chọn mẫu tốt) mới làm giảm độ không chắc chắn thực sự.`
+  },
+  m31: {
+    steps: [
+      { label: 'Thiết lập giá trị $p$ một phía phải', body: String.raw`Với $H_0: p = 0{,}5$, $H_A: p > 0{,}5$ và quan sát $x_{\text{obs}} = 16$: $$p\text{-value} = P_{H_0}(X \ge 16)$$` },
+      { label: 'Quy đổi sang hàm sống còn của biến rời rạc', body: String.raw`Vì $X$ chỉ nhận giá trị nguyên và $\text{sf}(k) = P(X > k)$: $$P(X \ge 16) = P(X > 15) = \text{X.sf(15)}$$` }
+    ],
+    note: String.raw`Nếu gọi nhầm <code class="inline-code">X.sf(16)</code> sẽ chỉ tính $P(X \ge 17)$, bỏ sót đúng điểm quan sát $X = 16$.`
+  },
+  m32: {
+    steps: [
+      { label: 'Viết định nghĩa xác suất có điều kiện của giá trị $p$', body: String.raw`$$p\text{-value} = P(\text{dữ liệu ít nhất cực đoan như mẫu} \mid H_0 \text{ đúng}) = P(X \ge 16 \mid p = 0{,}5)$$` },
+      { label: 'Tránh nhầm chiều điều kiện', body: String.raw`Giá trị $p$ không phải là $P(H_0 \text{ đúng} \mid X = 16)$ và cũng không phải $P(H_A \text{ đúng})$.` }
+    ],
+    note: String.raw`Nhầm $P(D \mid H_0)$ với $P(H_0 \mid D)$ là ngụy biện đảo xác suất điều kiện kinh điển.`
+  },
+  m33: {
+    steps: [
+      { label: 'Xác định sai số chuẩn dưới $H_0$', body: String.raw`Khi kiểm định $H_0: p = p_0 = 0{,}60$, ta giả định $p_0$ đúng nên sai số chuẩn phải dùng $p_0$: $$\text{SE}_0 = \sqrt{\frac{p_0(1 - p_0)}{n}} = \sqrt{\frac{0{,}60 \cdot 0{,}40}{200}}$$` },
+      { label: 'Viết thống kê kiểm định $z$', body: String.raw`$$z = \frac{\hat{p} - p_0}{\sqrt{p_0(1 - p_0)/200}}$$` }
+    ],
+    note: String.raw`Khoảng tin cậy không giả định $p_0$ nên dùng $\hat{p}$ trong $\text{SE}$; kiểm định giả thuyết một tỷ lệ bắt buộc dùng $p_0$.`
+  },
+  m34: {
+    steps: [
+      { label: 'Định nghĩa lực kiểm định (power)', body: String.raw`$$\text{Power} = 1 - \beta = P(\text{bác bỏ } H_0 \mid H_A \text{ đúng})$$` },
+      { label: 'Diễn giải trong bối cảnh dây chuyền', body: String.raw`Điều kiện là ca thực sự bị lỗi mức vừa ($H_A$ đúng); xác suất ngưỡng phát hiện được (báo động) là $92\%$, tương ứng xác suất bỏ sót $\beta = 8\%$.` }
+    ],
+    note: String.raw`Không nhầm lẫn giữa lực kiểm định $P(\text{báo động} \mid \text{lỗi})$ và độ chính xác dự báo dương $P(\text{lỗi} \mid \text{báo động})$.`
+  },
+  m35: {
+    steps: [
+      { label: 'Viết xác suất đuôi phải', body: String.raw`Với đối thuyết một phía $H_A: \mu > \mu_0$ và thống kê quan sát $T > 0$ theo phân phối $t_{n-1}$: $$p\text{-value} = P(t_{n-1} \ge T) = \text{t.sf}(T, n - 1)$$` },
+      { label: 'Phân biệt với hai phía', body: String.raw`Kiểm định hai phía $H_A: \mu \neq \mu_0$ mới nhân đôi thành $2 \cdot \text{t.sf}(|T|, n - 1)$.` }
+    ],
+    note: String.raw`Vì phân phối $t$ liên tục nên $P(t_{df} \ge T) = P(t_{df} > T)$.`
+  },
+  m36: {
+    steps: [
+      { label: 'Biểu diễn tác động cá thể', body: String.raw`$$\tau_i = Y_i(1) - Y_i(0)$$` },
+      { label: 'Lọc theo nhóm can thiệp $Z = 1$', body: String.raw`<code class="inline-code">tau[Z == 1].mean()</code> ước lượng trung bình trên những người thực sự nhận can thiệp: $$\text{ATT} = E\big[Y(1) - Y(0) \mid Z = 1\big]$$` }
+    ],
+    note: String.raw`Phân biệt nhanh: $\text{ATE} = E[\tau]$, $\text{ATT} = E[\tau \mid Z=1]$, $\text{ATC} = E[\tau \mid Z=0]$.`
+  },
+  m37: {
+    steps: [
+      { label: 'Định nghĩa ATE', body: String.raw`$$\text{ATE} = \frac{1}{N} \sum_{i=1}^{N} \tau_i = +5 > 0$$` },
+      { label: 'Phản ví dụ khi tác động không đồng nhất', body: String.raw`Nếu $\tau = (+12,\ +6,\ -3)$ thì $\text{ATE} = +5$ nhưng vẫn có cá thể chịu tác động âm $\tau_3 = -3$.` }
+    ],
+    note: String.raw`Không suy diễn tác động trung bình của nhóm thành tác động giống hệt nhau cho mọi cá thể.`
+  },
+  m38: {
+    steps: [
+      { label: 'Phát biểu giả định SUTVA', body: String.raw`Kết quả tiềm năng $Y_i(z_i)$ của cá thể $i$ chỉ phụ thuộc vào can thiệp mà chính $i$ nhận, không phụ thuộc vào cách gán can thiệp cho người khác (không giao thoa, no interference).` },
+      { label: 'Liên hệ tình huống', body: String.raw`Sinh viên nhóm mới chia sẻ tài liệu cho nhóm cũ làm kết quả nhóm cũ thay đổi do nhóm mới nhận can thiệp, vi phạm trực tiếp SUTVA.` }
+    ],
+    note: String.raw`Hiện tượng này trong giáo dục và y tế thường gọi là lan tỏa (spillover) hay nhiễm chéo (contamination).`
+  },
+  m39: {
+    steps: [
+      { label: 'Xác định cấp ngẫu nhiên hóa', body: String.raw`Phép bốc thăm chia nhóm (4 mới, 4 cũ) được thực hiện ở cấp <strong>lớp</strong> chứ không phải từng sinh viên.` },
+      { label: 'Đếm số đơn vị phân bổ', body: String.raw`<code class="inline-code">df["ma_lop"].nunique()</code> trả về $8$ lớp, đúng là số đơn vị thí nghiệm độc lập dùng để phân tích.` }
+    ],
+    note: String.raw`Lấy $n = 240$ sinh viên làm cỡ mẫu phân tích độc lập sẽ mắc lỗi giả lặp (pseudoreplication) trong thí nghiệm theo cụm.`
+  },
+  m40: {
+    steps: [
+      { label: 'Lập bảng $2 \times 2$ theo dữ liệu', body: String.raw`Đặt ca bệnh <code class="inline-code">case = [a, c] = [24, 16]</code> và nhóm chứng <code class="inline-code">ctrl = [b, d] = [24, 56]</code>.` },
+      { label: 'Tính odds và tỷ số odds (OR)', body: String.raw`$$\text{Odds}_{\text{case}} = \frac{a}{c}, \qquad \text{Odds}_{\text{ctrl}} = \frac{b}{d} \implies \text{OR} = \frac{a/c}{b/d} = \frac{a \cdot d}{c \cdot b}$$ Thế số: $\text{OR} = \frac{24 \times 56}{16 \times 24} = 3{,}5$.` }
+    ],
+    note: String.raw`Trong nghiên cứu bệnh chứng, không ước lượng trực tiếp nguy cơ $R_1, R_0$ hay RR được từ mẫu nên người ta dùng OR.`
+  },
+  m41: {
+    steps: [
+      { label: 'Nhận diện tử số và mẫu số', body: String.raw`$$\text{RSS} = \sum_{i=1}^{n}(y_i - \hat{y}_i)^2, \qquad \text{TSS} = \sum_{i=1}^{n}(y_i - \bar{y})^2$$` },
+      { label: 'Kết luận', body: String.raw`$$R^2 = 1 - \frac{\text{RSS}}{\text{TSS}}$$ đại lượng đo tỷ phần biến thiên của $y$ được mô hình giải thích so với mô hình hằng dự đoán bằng $\bar{y}$.` }
+    ],
+    note: String.raw`Trên dữ liệu kiểm tra ngoài mẫu, nếu mô hình dự đoán tệ hơn đường ngang $\bar{y}$ thì $R^2$ vẫn có thể âm.`
+  },
+  m42: {
+    steps: [
+      { label: 'So sánh công thức $R^2$ và RSE', body: String.raw`$$R^2 = 1 - \frac{\text{RSS}}{\text{TSS}} \quad (\text{không đơn vị}), \qquad \text{RSE} = \sqrt{\frac{\text{RSS}}{n - 2}} \quad (\text{cùng đơn vị } y)$$` },
+      { label: 'Kết luận', body: String.raw`Cùng tỷ số $\text{RSS}/\text{TSS} = 0{,}20$ vẫn có thể có $\text{RSS}$ và cỡ mẫu $n$ hoàn toàn khác nhau, dẫn tới $\text{RSE}$ khác nhau.` }
+    ],
+    note: String.raw`Ví dụ trực tiếp ở câu tự luận e10: hai mẫu đều có $R^2 = 0{,}80$ nhưng $\text{RSE}_A = 2$ giây còn $\text{RSE}_B = 3$ giây.`
+  },
+  m43: {
+    steps: [
+      { label: 'Tìm chỉ số nhỏ nhất của mảng lỗi', body: String.raw`Trong <code class="inline-code">loi = [0.84, 0.47, 0.25, 1.90, 9.70]</code>, giá trị nhỏ nhất là $0{,}25$ nằm tại chỉ số $i = 2$ (đánh số từ $0$).` },
+      { label: 'Tra ngược sang mảng bậc đa thức', body: String.raw`$$\text{bac}[\text{loi.argmin()}] = \text{bac}[2] = 4$$` }
+    ],
+    note: String.raw`Đoạn mã minh họa hiện tượng quá khớp (overfitting): khi tăng bậc lên $8$ và $12$, RMSE ngoài mẫu vọt lên $1{,}90$ và $9{,}70$.`
+  },
+  m44: {
+    steps: [
+      { label: 'Viết phương trình log-odds và odds', body: String.raw`$$\ln\!\left(\frac{p(x)}{1 - p(x)}\right) = -4 + 0{,}08x \implies \text{odds}(x) = e^{-4 + 0{,}08x}$$` },
+      { label: 'Xét khi tăng $x$ lên $x + 1$', body: String.raw`$$\text{logit}(x+1) - \text{logit}(x) = 0{,}08, \qquad \frac{\text{odds}(x+1)}{\text{odds}(x)} = \frac{e^{-4+0{,}08(x+1)}}{e^{-4+0{,}08x}} = e^{0{,}08}$$` }
+    ],
+    note: String.raw`Trong hồi quy logistic, tác động lên xác suất $p(x)$ là phi tuyến nên không tăng cố định $8$ điểm phần trăm.`
+  },
+  m45: {
+    steps: [
+      { label: 'Dịch điều kiện logic sang ma trận nhầm lẫn', body: String.raw`<code class="inline-code">nhan == 1</code> nghĩa là dự đoán dương tính ($\hat{y} = 1$ với ngưỡng $0{,}4$); <code class="inline-code">y == 0</code> nghĩa là nhãn thực tế âm tính.` },
+      { label: 'Lấy tổng biến chỉ báo', body: String.raw`$$\sum_{i=1}^{n} \mathbb{I}(\hat{y}_i = 1 \text{ và } y_i = 0) = \text{FP}$$ chính là số ca <strong>dương tính giả</strong> (False Positive).` }
+    ],
+    note: String.raw`Đối chiếu: $(\hat{y}=1, y=1)$ là TP, $(\hat{y}=0, y=1)$ là FN, $(\hat{y}=0, y=0)$ là TN.`
+  },
+
+  // ======================= PHẦN II: TỰ LUẬN (e01 -> e10) =======================
+  e01: {
+    steps: [
+      {
+        label: 'Ý 1 (0,3đ): Tìm đường hồi quy OLS',
+        body: String.raw`Tính trung bình mẫu:
+$$\bar{x} = \frac{1 + 2 + 3 + 4 + 5}{5} = 3, \qquad \bar{y} = \frac{2 + 3 + 5 + 4 + 6}{5} = 4$$
+Tính các tổng bình phương và tích chéo:
+$$S_{xx} = \sum_{i=1}^{5}(x_i - \bar{x})^2 = (-2)^2 + (-1)^2 + 0^2 + 1^2 + 2^2 = 10$$
+$$S_{xy} = \sum_{i=1}^{5}(x_i - \bar{x})(y_i - \bar{y}) = (-2)(-2) + (-1)(-1) + 0(1) + 1(0) + 2(2) = 9$$
+Hệ số hồi quy bình phương tối thiểu:
+$$b_1 = \frac{S_{xy}}{S_{xx}} = \frac{9}{10} = 0{,}9, \qquad b_0 = \bar{y} - b_1 \bar{x} = 4 - 0{,}9(3) = 1{,}3$$
+Phương trình đường hồi quy:
+$$\hat{y} = 1{,}3 + 0{,}9x$$`
+      },
+      {
+        label: 'Ý 2 (0,2đ): Giá trị dự đoán và phần dư',
+        body: String.raw`Tại $x = 3$: $\hat{y}_3 = 1{,}3 + 0{,}9(3) = 4{,}0 \implies e_3 = y_3 - \hat{y}_3 = 5 - 4{,}0 = +1{,}0$.
+
+Tại $x = 4$: $\hat{y}_4 = 1{,}3 + 0{,}9(4) = 4{,}9 \implies e_4 = y_4 - \hat{y}_4 = 4 - 4{,}9 = -0{,}9$.`
+      },
+      {
+        label: 'Ý 3 (0,3đ): So sánh tổng bình phương phần dư (SSE)',
+        body: String.raw`Năm giá trị dự đoán của đường OLS là $2{,}2;\ 3{,}1;\ 4{,}0;\ 4{,}9;\ 5{,}8$, cho 5 phần dư $-0{,}2;\ -0{,}1;\ +1{,}0;\ -0{,}9;\ +0{,}2$:
+$$\text{SSE}_{\text{OLS}} = (-0{,}2)^2 + (-0{,}1)^2 + 1{,}0^2 + (-0{,}9)^2 + 0{,}2^2 = 0{,}04 + 0{,}01 + 1 + 0{,}81 + 0{,}04 = 1{,}9$$
+Với đường $y = x + 1$, năm phần dư là $0;\ 0;\ +1;\ -1;\ 0$:
+$$\text{SSE}_{y=x+1} = 0^2 + 0^2 + 1^2 + (-1)^2 + 0^2 = 2{,}0$$
+Kết luận: $\text{SSE}_{\text{OLS}} = 1{,}9 < 2{,}0$, phù hợp với tính chất đường OLS cực tiểu hóa tổng bình phương phần dư.`
+      }
+    ],
+    note: String.raw`Kiểm tra nhanh khi làm bài thi: tổng phần dư OLS luôn bằng $0$: $-0{,}2 - 0{,}1 + 1{,}0 - 0{,}9 + 0{,}2 = 0$.`
+  },
+  e02: {
+    steps: [
+      {
+        label: 'Ý 1 (0,3đ): Các thống kê trước và sau khi sửa',
+        body: String.raw`Dãy ban đầu ($n = 10$): $4, 5, 5, 6, 6, 7, 7, 8, 8, 9$ có tổng $\sum x_i = 65$:
+$$\bar{x} = \frac{65}{10} = 6{,}5, \qquad \tilde{x} = \frac{6 + 7}{2} = 6{,}5$$
+Nửa dưới $\{4, 5, 5, 6, 6\} \implies Q_1 = 5$; nửa trên $\{7, 7, 8, 8, 9\} \implies Q_3 = 8$; suy ra $\text{IQR} = Q_3 - Q_1 = 3$.
+
+Sau khi sửa $9 \to 30$, tổng mới là $65 - 9 + 30 = 86$:
+$$\bar{x}' = \frac{86}{10} = 8{,}6$$
+Trong khi đó $\tilde{x}' = 6{,}5,\ Q_1' = 5,\ Q_3' = 8,\ \text{IQR}' = 3$ đều không thay đổi.`
+      },
+      {
+        label: 'Ý 2 (0,25đ): Hàng rào trên và kiểm tra ngoại lai',
+        body: String.raw`$$\text{Hàng rào trên} = Q_3 + 1{,}5 \cdot \text{IQR} = 8 + 1{,}5(3) = 12{,}5\text{ giây}$$
+Trước khi sửa: $9 \le 12{,}5 \implies$ không phải ngoại lai.
+
+Sau khi sửa: $30 > 12{,}5 \implies$ <strong>là ngoại lai</strong>.`
+      },
+      {
+        label: 'Ý 3 (0,25đ): Tìm giá trị ngưỡng $k$',
+        body: String.raw`Tổng 9 giá trị đầu là $65 - 9 = 56$. Ta cần:
+$$\frac{56 + k}{10} \ge 8 \iff 56 + k \ge 80 \iff k \ge 24$$
+Vậy giá trị $k$ nhỏ nhất là $k = 24$ giây.`
+      }
+    ],
+    note: String.raw`Ghi rõ quy ước chia hai nửa mẫu khi tính $Q_1, Q_3$ vì một số tài liệu dùng phương pháp nội suy khác nhau.`
+  },
+  e03: {
+    steps: [
+      {
+        label: 'Ý 1 (0,3đ): Công thức xác suất toàn phần và Bayes',
+        body: String.raw`Gọi $D$ là có bệnh ($P(D) = 0{,}10,\ P(D^c) = 0{,}90$) và $+$ là xét nghiệm dương tính:
+$$P(+) = P(D)P(+ \mid D) + P(D^c)P(+ \mid D^c) = 0{,}10(0{,}96) + 0{,}90(0{,}08) = 0{,}096 + 0{,}072 = 0{,}168$$
+$$P(D \mid +) = \frac{0{,}096}{0{,}168} = \frac{4}{7} \approx 57{,}14\%$$`
+      },
+      {
+        label: 'Ý 2 (0,25đ): Kỳ vọng và phương sai lợi nhuận 1 máy',
+        body: String.raw`Biến $X$ nhận $+1$ với xác suất $0{,}9$ và $-2$ với xác suất $0{,}1$:
+$$E(X) = 1(0{,}9) + (-2)(0{,}1) = 0{,}7\text{ triệu đồng}$$
+$$E(X^2) = 1^2(0{,}9) + (-2)^2(0{,}1) = 0{,}9 + 0{,}4 = 1{,}3$$
+$$\text{Var}(X) = E(X^2) - [E(X)]^2 = 1{,}3 - 0{,}49 = 0{,}81\ (\text{triệu đồng})^2$$`
+      },
+      {
+        label: 'Ý 3 (0,25đ): Xấp xỉ CLT cho tổng $S = \sum_{i=1}^{100} X_i$',
+        body: String.raw`Do các máy độc lập cùng phân phối:
+$$E(S) = 100 \cdot 0{,}7 = 70, \qquad \text{Var}(S) = 100 \cdot 0{,}81 = 81 \implies \text{SD}(S) = 9$$
+Theo Định lý giới hạn trung tâm (CLT):
+$$P(S < 61) \approx \Phi\!\left(\frac{61 - 70}{9}\right) = \Phi(-1) = 0{,}1587$$`
+      }
+    ],
+    note: String.raw`Dù độ nhạy xét nghiệm rất cao ($96\%$), tỷ lệ dương tính thật sau xét nghiệm vẫn chỉ $57{,}14\%$ do tỷ lệ mắc nền thấp ($10\%$).`
+  },
+  e04: {
+    steps: [
+      {
+        label: 'Ý 1 (0,45đ): Tìm $c$, viết $F(x)$, tính $E(X)$ và trung vị',
+        body: String.raw`Từ điều kiện chuẩn hóa mật độ:
+$$\int_{0}^{2} cx\,dx = c\left.\frac{x^2}{2}\right|_{0}^{2} = 2c = 1 \implies c = \frac{1}{2}$$
+Hàm phân phối tích lũy trên toàn trục số:
+$$F(x) = \begin{cases} 0 & x < 0 \\ \dfrac{x^2}{4} & 0 \le x \le 2 \\ 1 & x > 2 \end{cases}$$
+Kỳ vọng và trung vị $m$:
+$$E(X) = \int_{0}^{2} x \cdot \frac{x}{2}\,dx = \left.\frac{x^3}{6}\right|_{0}^{2} = \frac{8}{6} = \frac{4}{3}$$
+$$F(m) = \frac{m^2}{4} = \frac{1}{2} \implies m = \sqrt{2} \approx 1{,}414$$`
+      },
+      {
+        label: 'Ý 2 (0,35đ): Bất đẳng thức Chebyshev',
+        body: String.raw`Với $Y \in \{3, 5\}$ đồng xác suất $1/2$:
+$$E(Y) = \frac{3 + 5}{2} = 4, \qquad \text{Var}(Y) = \frac{1}{2}(3 - 4)^2 + \frac{1}{2}(5 - 4)^2 = 1$$
+Trung bình mẫu $M_n = \frac{1}{n}\sum_{i=1}^{n} Y_i$ có $E(M_n) = 4$ và $\text{Var}(M_n) = \frac{\text{Var}(Y)}{n} = \frac{1}{n}$. Áp dụng Chebyshev với $\varepsilon = \frac{1}{2}$:
+$$P\!\left(|M_n - 4| \ge \frac{1}{2}\right) \le \frac{\text{Var}(M_n)}{\varepsilon^2} = \frac{1/n}{(1/2)^2} = \frac{4}{n}$$
+Để cận trên không vượt quá $\frac{1}{100}$:
+$$\frac{4}{n} \le \frac{1}{100} \iff n \ge 400$$`
+      }
+    ],
+    note: String.raw`Ở ý 1, phân phối lệch trái nên trung vị $\sqrt{2} \approx 1{,}414$ lớn hơn kỳ vọng $4/3 \approx 1{,}333$.`
+  },
+  e05: {
+    steps: [
+      {
+        label: 'Ý 1 (0,3đ): Khoảng tin cậy $95\%$ cho $\mu$',
+        body: String.raw`Sai số chuẩn và bậc tự do:
+$$\text{SE} = \frac{s}{\sqrt{n}} = \frac{5}{\sqrt{25}} = 1\text{ giây}, \qquad df = n - 1 = 24$$
+Tra giá trị tới hạn $t_{0{,}025;\,24} = 2{,}064$:
+$$\text{KTC}_{95\%}: \bar{x} \pm t_{0{,}025;\,24} \cdot \text{SE} = 52 \pm 2{,}064(1) = [49{,}936;\ 54{,}064]\text{ giây}$$`
+      },
+      {
+        label: 'Ý 2 (0,3đ): Kiểm định một phía ở mức $\alpha = 5\%$',
+        body: String.raw`Giả thuyết: $H_0: \mu = 50$ và $H_A: \mu > 50$.
+$$t = \frac{\bar{x} - \mu_0}{\text{SE}} = \frac{52 - 50}{1} = 2{,}0$$
+Miền bác bỏ một phía phải có ngưỡng $t_{0{,}05;\,24} = 1{,}711$. Vì $t = 2{,}0 > 1{,}711$, ta <strong>bác bỏ $H_0$</strong>: có đủ bằng chứng ở mức $5\%$ cho thấy thời gian xử lý trung bình vượt quá $50$ giây.`
+      },
+      {
+        label: 'Ý 3 (0,2đ): Kiểm định hai phía ở mức $\alpha = 5\%$',
+        body: String.raw`Với $H_A: \mu \neq 50$, ngưỡng tới hạn là $t_{0{,}025;\,24} = 2{,}064$. Vì $|t| = 2{,}0 < 2{,}064$, ta <strong>không bác bỏ $H_0$</strong>. Quyết định thay đổi và nhất quán hoàn toàn với việc $\mu_0 = 50$ vẫn nằm trong $\text{KTC}_{95\%} = [49{,}936;\ 54{,}064]$.`
+      }
+    ],
+    note: String.raw`Mối liên hệ đối ngẫu: $\mu_0$ nằm trong khoảng tin cậy hai phía $100(1-\alpha)\%$ tương đương với việc không bác bỏ $H_0: \mu = \mu_0$ ở kiểm định hai phía mức $\alpha$.`
+  },
+  e06: {
+    steps: [
+      {
+        label: 'Ý 1 (0,25đ): Xác định $\alpha$, $\beta$ và lực kiểm định',
+        body: String.raw`Từ $\alpha = P(\text{báo động} \mid H_0)$ và $\beta = 1 - \text{Power}$:
+
+Ngưỡng A: $\alpha_A = 5\%$, lực $= 80\% \implies \beta_A = 20\%$.
+
+Ngưỡng B: $\alpha_B = 10\%$, lực $= 92\% \implies \beta_B = 8\%$.`
+      },
+      {
+        label: 'Ý 2 (0,25đ): Số ca FP và FN kỳ vọng trên $1000$ ca',
+        body: String.raw`Có $900$ ca bình thường và $100$ ca lỗi mức vừa:
+$$\text{FP}_A = 900(0{,}05) = 45, \qquad \text{FN}_A = 100(0{,}20) = 20$$
+$$\text{FP}_B = 900(0{,}10) = 90, \qquad \text{FN}_B = 100(0{,}08) = 8$$`
+      },
+      {
+        label: 'Ý 3 (0,3đ): Tính tổn thất kỳ vọng và ra quyết định',
+        body: String.raw`Trường hợp chi phí bỏ sót $c_{\text{FN}} = 10,\ c_{\text{FP}} = 1$:
+$$L_A = 45(1) + 20(10) = 245, \qquad L_B = 90(1) + 8(10) = 170 \implies \text{Chọn B}$$
+Trường hợp chi phí bỏ sót giảm còn $c_{\text{FN}} = 2,\ c_{\text{FP}} = 1$:
+$$L_A = 45(1) + 20(2) = 85, \qquad L_B = 90(1) + 8(2) = 106 \implies \text{Chọn A}$$`
+      }
+    ],
+    note: String.raw`Ngưỡng tối ưu phụ thuộc vào tỷ lệ chi phí giữa sai lầm loại I và loại II, không thể chỉ nhìn mỗi $\alpha$ hay mỗi lực kiểm định.`
+  },
+  e07: {
+    steps: [
+      {
+        label: 'Ý 1 (0,2đ): Điểm quan sát và điểm phản thực',
+        body: String.raw`Ta chỉ quan sát được $Y_i = Z_i Y_i(1) + (1 - Z_i) Y_i(0)$:
+
+A ($Z=1$): quan sát $80$, phản thực $70$. B ($Z=0$): quan sát $72$, phản thực $76$. C ($Z=1$): quan sát $68$, phản thực $70$. D ($Z=0$): quan sát $76$, phản thực $84$. E ($Z=1$): quan sát $78$, phản thực $72$.`
+      },
+      {
+        label: 'Ý 2 (0,4đ): Tính $\tau_i$, ATE, ATT, ATC và kiểm tra đẳng thức',
+        body: String.raw`Tác động cá thể $\tau_i = Y_i(1) - Y_i(0)$: A $= +10$, B $= +4$, C $= -2$, D $= +8$, E $= +6$.
+$$\text{ATE} = \frac{10 + 4 - 2 + 8 + 6}{5} = \frac{26}{5} = 5{,}2$$
+$$\text{ATT} = \frac{\tau_A + \tau_C + \tau_E}{3} = \frac{10 - 2 + 6}{3} = \frac{14}{3} \approx 4{,}67$$
+$$\text{ATC} = \frac{\tau_B + \tau_D}{2} = \frac{4 + 8}{2} = 6$$
+Kiểm tra:
+$$P(Z=1)\cdot\text{ATT} + P(Z=0)\cdot\text{ATC} = \frac{3}{5}\cdot\frac{14}{3} + \frac{2}{5}\cdot 6 = \frac{14 + 12}{5} = 5{,}2 = \text{ATE}$$`
+      },
+      {
+        label: 'Ý 3 (0,2đ): Chênh lệch quan sát thô',
+        body: String.raw`$$\bar{Y}_1 = \frac{80 + 68 + 78}{3} = \frac{226}{3} \approx 75{,}33, \qquad \bar{Y}_0 = \frac{72 + 76}{2} = 74$$
+$$\bar{Y}_1 - \bar{Y}_0 = \frac{226}{3} - 74 = \frac{4}{3} \approx 1{,}33$$
+Giá trị này thấp hơn nhiều so với $\text{ATE} = 5{,}2$ do hai nhóm khác nhau về năng lực nền trước khi nhận can thiệp.`
+      }
+    ],
+    note: String.raw`Phân tích chính xác: $\bar{Y}_1 - \bar{Y}_0 = \text{ATT} + \underbrace{E[Y(0)\mid Z=1] - E[Y(0)\mid Z=0]}_{\text{sai lệch chọn mẫu}}$.`
+  },
+  e08: {
+    steps: [
+      {
+        label: 'Ý 1 (0,4đ): So sánh thô và chuẩn hóa theo nhóm tuổi',
+        body: String.raw`Tỷ lệ hồi phục thô:
+$$R_{\text{mới}} = \frac{72 + 40}{80 + 120} = \frac{112}{200} = 56\%, \qquad R_{\text{cũ}} = \frac{171 + 22}{190 + 60} = \frac{193}{250} = 77{,}2\%$$
+Chênh lệch thô: $56\% - 77{,}2\% = -21{,}2$ điểm phần trăm.
+
+Tỷ lệ trong từng tầng tuổi:
+
+Dưới 50 tuổi: Mới $= 72/80 = 90\%$, Cũ $= 171/190 = 90\% \implies \Delta_1 = 0$.
+
+Từ 50 trở lên: Mới $= 40/120 = \frac{1}{3}$, Cũ $= 22/60 = \frac{11}{30} \implies \Delta_2 = \frac{1}{3} - \frac{11}{30} = -\frac{1}{30} \approx -3{,}33$ điểm %.
+
+Chuẩn hóa theo cơ cấu $60\% / 40\%$:
+$$\Delta_{\text{chuẩn}} = 0{,}6(0) + 0{,}4\!\left(-\frac{1}{30}\right) = -\frac{1}{75} \approx -1{,}33\text{ điểm \%}$$`
+      },
+      {
+        label: 'Ý 2 (0,4đ): Thiết kế nghiên cứu thuần tập và các chỉ số',
+        body: String.raw`Thiết kế: <strong>Nghiên cứu thuần tập</strong> (cohort study) vì theo dõi hai nhóm xác định theo trạng thái phơi nhiễm để đếm ca mắc mới.
+$$R_1 = \frac{20}{100} = 0{,}2, \qquad R_0 = \frac{20}{200} = 0{,}1$$
+$$\text{RD} = R_1 - R_0 = 0{,}1, \qquad \text{RR} = \frac{R_1}{R_0} = 2$$
+$$\text{OR} = \frac{20/80}{20/180} = \frac{180}{80} = \frac{9}{4} = 2{,}25$$`
+      }
+    ],
+    note: String.raw`Ở ý 1, nhóm phương pháp mới chứa nhiều người cao tuổi hơn ($60\%$ so với $24\%$) nên bị kéo tỷ lệ thô xuống mạnh, minh họa rõ hiệu ứng nhiễu do tuổi.`
+  },
+  e09: {
+    steps: [
+      {
+        label: 'Ý 1 (0,35đ): Tính log-odds, odds và xác suất',
+        body: String.raw`Với $\text{logit}(\hat{p}) = -4 + 0{,}08x$, $\text{odds} = e^{\text{logit}}$, $\hat{p} = \frac{\text{odds}}{1 + \text{odds}}$:
+
+Tại $x = 40$: $\text{logit} = -0{,}8$, $\text{odds} = e^{-0{,}8} \approx \frac{1}{2{,}23} \approx 0{,}448$, $\hat{p} = \frac{1}{1 + 2{,}23} \approx 0{,}310$.
+
+Tại $x = 50$: $\text{logit} = 0$, $\text{odds} = e^0 = 1$, $\hat{p} = 0{,}5$.
+
+Tại $x = 60$: $\text{logit} = +0{,}8$, $\text{odds} = e^{0{,}8} \approx 2{,}23$, $\hat{p} = \frac{2{,}23}{3{,}23} \approx 0{,}690$.`
+      },
+      {
+        label: 'Ý 2 (0,2đ): Tỷ số odds cho mỗi bước $+10$ điểm',
+        body: String.raw`$$\frac{\text{odds}(x + 10)}{\text{odds}(x)} = \frac{e^{-4 + 0{,}08(x+10)}}{e^{-4 + 0{,}08x}} = e^{0{,}8} \approx 2{,}23$$
+Cả hai bước $40 \to 50$ và $50 \to 60$ đều có tỷ số odds không đổi bằng $2{,}23$.`
+      },
+      {
+        label: 'Ý 3 (0,25đ): Tìm điểm nguyên $x$ nhỏ nhất để $\hat{p} \ge 0{,}75$',
+        body: String.raw`$$\hat{p} \ge 0{,}75 \iff \frac{\hat{p}}{1 - \hat{p}} \ge \frac{0{,}75}{0{,}25} = 3 \iff -4 + 0{,}08x \ge \ln(3) \approx 1{,}10$$
+$$0{,}08x \ge 5{,}10 \iff x \ge \frac{5{,}10}{0{,}08} = 63{,}75 \implies x_{\min} = 64$$`
+      }
+    ],
+    note: String.raw`Vì $x$ phải là số nguyên, luôn làm tròn lên $63{,}75 \to 64$ để bảo đảm $\hat{p} \ge 0{,}75$.`
+  },
+  e10: {
+    steps: [
+      {
+        label: 'Ý 1 (0,35đ): Tính $R^2$ và RSE của hai mẫu',
+        body: String.raw`Mẫu A ($n = 32,\ df = 30$):
+$$R_A^2 = 1 - \frac{120}{600} = 0{,}80, \qquad \text{RSE}_A = \sqrt{\frac{120}{32 - 2}} = \sqrt{4} = 2\text{ giây}$$
+Mẫu B ($n = 12,\ df = 10$):
+$$R_B^2 = 1 - \frac{90}{450} = 0{,}80, \qquad \text{RSE}_B = \sqrt{\frac{90}{12 - 2}} = \sqrt{9} = 3\text{ giây}$$
+$R^2$ chỉ đo tỷ lệ phương sai giải thích được (không đơn vị), còn RSE phụ thuộc quy mô tuyệt đối của RSS và bậc tự do $n - 2$.`
+      },
+      {
+        label: 'Ý 2 (0,45đ): Ma trận nhầm lẫn và tổn thất tại ngưỡng $0{,}5$ và $0{,}4$',
+        body: String.raw`Dữ liệu gồm $8$ giao dịch (nhãn thật: $1$ tại các giao dịch $\{3, 5, 6, 7, 8\}$; nhãn $0$ tại $\{1, 2, 4\}$).
+
+Tại ngưỡng $0{,}5$: dự đoán $1$ ở $\{4, 5, 6, 8\} \implies \text{TP} = 3,\ \text{FP} = 1\ (\text{gd } 4),\ \text{FN} = 2\ (\text{gd } 3, 7),\ \text{TN} = 2$.
+$$\text{Precision} = \frac{3}{4}, \qquad \text{Recall} = \frac{3}{5}, \qquad L_{0{,}5} = 1(2) + 2(10) = 22$$
+
+Tại ngưỡng $0{,}4$: giao dịch $3$ ($p = 0{,}45$) đổi sang dự đoán $1 \implies \text{TP} = 4,\ \text{FP} = 1,\ \text{FN} = 1\ (\text{gd } 7),\ \text{TN} = 2$.
+$$\text{Precision} = \frac{4}{5}, \qquad \text{Recall} = \frac{4}{5}, \qquad L_{0{,}4} = 1(2) + 1(10) = 12$$
+Kết luận: ngưỡng $0{,}4$ tốt hơn vì giảm tổn thất từ $22$ xuống $12$.`
+      }
+    ],
+    note: String.raw`Khi chi phí bỏ sót ($10$) cao gấp $5$ lần báo động giả ($2$), hạ ngưỡng giúp bắt thêm ca dương tính thật và giảm mạnh tổn thất.`
+  },
+
+  // ======================= BỔ SUNG MCQ (m46 -> m80) =======================
+  m46: {
+    steps: [
+      { label: 'Tính số lượt đo mỗi người', body: String.raw`Mỗi người có $5 + 5 + 4 = 14$ lượt đo thực tế (vì ở $28\,^\circ\text{C}$ chỉ đo $4$ lượt).` },
+      { label: 'Tính kích thước khung dữ liệu', body: String.raw`Với $40$ người tham gia và $5$ cột dữ liệu: $$\text{số hàng} = 40 \times 14 = 560 \implies \text{shape} = (560,\ 5)$$` }
+    ],
+    note: String.raw`Bảng kế hoạch đủ $5$ lượt ở cả $3$ mức mới có $40 \times 15 = 600$ hàng; đề hỏi số lượt thực có.`
+  },
+  m47: {
+    steps: [
+      { label: 'Ý nghĩa của df.dtypes', body: String.raw`Thuộc tính <code class="inline-code">dtypes</code> trả về kiểu lưu trữ máy tính của từng cột (như <code class="inline-code">int64</code>, <code class="inline-code">float64</code>, <code class="inline-code">object</code>).` },
+      { label: 'Đối chiếu vai trò thống kê', body: String.raw`Mã người dùng $101, 102, 103, 104$ vẫn là biến danh nghĩa dùng để định danh, không mang ý nghĩa độ lớn hay thứ bậc.` }
+    ],
+    note: String.raw`Nếu đổi mã thành A, B, C, D thì mọi kết quả phân tích hợp lệ (số người, tỷ lệ gia hạn) đều giữ nguyên.`
+  },
+  m48: {
+    steps: [
+      { label: 'Xác định tử số và mẫu số', body: String.raw`Tử số <code class="inline-code">t.loc["A", "được"]</code> là số hồ sơ vừa thuộc A vừa được học bổng. Mẫu số <code class="inline-code">t["được"].sum()</code> là tổng số hồ sơ được học bổng.` },
+      { label: 'Viết xác suất có điều kiện', body: String.raw`$$P(A \mid \text{được}) = \frac{n(A \cap \text{được})}{n(\text{được})}$$` }
+    ],
+    note: String.raw`Muốn tính tỷ lệ được học bổng trong A thì mẫu số phải là tổng hàng A: <code class="inline-code">t.loc["A"].sum()</code>.`
+  },
+  m49: {
+    steps: [
+      { label: 'Phân nhóm và bậc tự do', body: String.raw`Mỗi máy có $n_j = 5$ phép đo. Tham số <code class="inline-code">ddof=1</code> (Delta Degrees of Freedom) dùng mẫu số $n_j - 1 = 4$.` },
+      { label: 'Công thức phương sai mẫu', body: String.raw`$$s_j^2 = \frac{1}{5 - 1}\sum_{i=1}^{5}(x_{ij} - \bar{x}_j)^2 = \frac{1}{4}\sum_{i=1}^{5}(x_{ij} - \bar{x}_j)^2$$` }
+    ],
+    note: String.raw`Trong pandas mặc định <code class="inline-code">var()</code> dùng <code class="inline-code">ddof=1</code>; trong NumPy mặc định <code class="inline-code">np.var()</code> dùng <code class="inline-code">ddof=0</code>.`
+  },
+  m50: {
+    steps: [
+      { label: 'Tính độ thay đổi trung vị', body: String.raw`Dãy trước và sau khi sửa đều có hai phần tử giữa là $6$ và $7$ nên $\tilde{x} = \tilde{y} = 6{,}5 \implies \tilde{y} - \tilde{x} = 0$.` },
+      { label: 'Tính độ thay đổi trung bình', body: String.raw`$$\bar{y} - \bar{x} = \frac{30 - 9}{10} = \frac{21}{10} = 2{,}1\text{ giây}$$` }
+    ],
+    note: String.raw`Sai số nhỏ ở đuôi ($2.0999999999999996$) chỉ là sai số biểu diễn số thực dấu phẩy động IEEE 754.`
+  },
+  m51: {
+    steps: [
+      { label: 'Xác định số hàng sau groupby', body: String.raw`Có đúng $3$ loài chim nên <code class="inline-code">groupby("loai")</code> tạo ra $3$ hàng.` },
+      { label: 'Xác định giá trị từng hàng', body: String.raw`Hàm <code class="inline-code">.mean()</code> tính cặp $(\overline{\text{canh}}_j,\ \overline{\text{khoi\_luong}}_j)$ cho từng loài $j \in \{A, B, C\}$.` }
+    ],
+    note: String.raw`Chỉ giữ $3$ điểm trung bình sẽ làm mất thông tin về mức biến thiên nội bộ trong từng loài.`
+  },
+  m52: {
+    steps: [
+      { label: 'Bản chất biến nhị phân $0/1$', body: String.raw`Trung bình cộng của biến chỉ báo $Y \in \{0, 1\}$ trên toàn nhóm đúng bằng tỷ lệ quan sát có $Y = 1$: $$\bar{Y}_g = \frac{\sum_{i \in g} Y_i}{n_g}$$` },
+      { label: 'Tránh bẫy lọc dữ liệu', body: String.raw`Nếu lọc <code class="inline-code">df.gian_lan == 1</code> trước khi tính trung bình thì mọi dòng còn lại đều bằng $1$, làm kết quả luôn bằng $1{,}0$.` }
+    ],
+    note: String.raw`Luôn giữ toàn bộ giao dịch (cả hợp lệ lẫn gian lận) khi tính tỷ lệ hoặc nguy cơ.`
+  },
+  m53: {
+    steps: [
+      { label: 'Viết công thức hệ số góc OLS', body: String.raw`$$b_1 = \frac{S_{xy}}{S_{xx}} = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n}(x_i - \bar{x})^2}$$` },
+      { label: 'Ánh xạ sang mảng NumPy', body: String.raw`Với <code class="inline-code">u = x - x.mean()</code> và <code class="inline-code">v = y - y.mean()</code>, biểu thức tương ứng là <code class="inline-code">(u * v).sum() / (u * u).sum()</code>.` }
+    ],
+    note: String.raw`Nếu đảo mẫu số thành <code class="inline-code">(v * v).sum()</code> thì ta nhận được hệ số góc khi hồi quy $x$ theo $y$.`
+  },
+  m54: {
+    steps: [
+      { label: 'Điều kiện cực tiểu OLS theo $c$', body: String.raw`Đặt đạo hàm riêng của $S(a, b, c) = \sum (y_i - a - bx_i - cD_i)^2$ theo $c$ bằng $0$: $$\frac{\partial S}{\partial c} = -2\sum_{i} D_i e_i = 0 \implies \sum_{i} D_i e_i = 0$$` },
+      { label: 'Diễn giải theo biến chỉ báo $D$', body: String.raw`Vì $D_i = 1$ với sách bìa cứng và $D_i = 0$ với sách bìa mềm, tổng chỉ giữ phần dư của các cuốn bìa cứng.` }
+    ],
+    note: String.raw`Kết hợp với $\sum e_i = 0$, ta suy ra tổng phần dư của nhóm bìa mềm cũng bằng $0$.`
+  },
+  m55: {
+    steps: [
+      { label: 'Đếm số phần tử True của (A & B)', body: String.raw`Có đúng $6$ mối hàn được cả hai người cùng đánh dấu.` },
+      { label: 'Chia cho cỡ mẫu', body: String.raw`Hàm <code class="inline-code">.mean()</code> trên mảng Boolean dài $100$ tính tỷ lệ phần tử <code class="inline-code">True</code>: $$P(A \cap B) = \frac{6}{100} = 0{,}06$$` }
+    ],
+    note: String.raw`Phân biệt với xác suất có điều kiện: $P(A \mid B) = 6/30$ và $P(B \mid A) = 6/20$.`
+  },
+  m56: {
+    steps: [
+      { label: 'Tham số phép rút không hoàn lại', body: String.raw`Lấy $2$ viên bi khác nhau từ danh sách $15$ mã cần truyền <code class="inline-code">size=2</code> và <code class="inline-code">replace=False</code>.` },
+      { label: 'Loại phương án sai', body: String.raw`Dùng <code class="inline-code">replace=True</code> mô phỏng lấy có hoàn lại (có thể trùng một viên bi hai lần).` }
+    ],
+    note: String.raw`Dùng <code class="inline-code">np.arange(15)</code> gán mã duy nhất cho từng bi giúp dễ theo dõi từng phần tử khi mô phỏng.`
+  },
+  m57: {
+    steps: [
+      { label: 'Tính xác suất thắng trò 1', body: String.raw`Xác suất trượt mặt $6$ ở $1$ lần gieo là $5/6$, qua $4$ lần độc lập là $(5/6)^4$: $$P(\text{thắng trò 1}) = 1 - \left(\frac{5}{6}\right)^4 \approx 1 - 0{,}4823 = 0{,}5177$$` },
+      { label: 'Tính xác suất thắng trò 2', body: String.raw`Xác suất trượt cặp $(6, 6)$ ở $1$ lần gieo là $35/36$, qua $24$ lần độc lập là $(35/36)^{24}$: $$P(\text{thắng trò 2}) = 1 - \left(\frac{35}{36}\right)^{24} \approx 1 - 0{,}5086 = 0{,}4914$$` }
+    ],
+    note: String.raw`De Méré tưởng hai trò cùng xác suất vì $4/6 = 24/36$, nhưng các biến cố "ra mặt 6 ở các lượt" không xung khắc nên không được cộng trực tiếp.`
+  },
+  m58: {
+    steps: [
+      { label: 'Đếm số cặp thỏa mãn', body: String.raw`Điều kiện $\max(i, j) \le 3$ tương đương $i \in \{1, 2, 3\}$ và $j \in \{1, 2, 3\}$, cho $3 \times 3 = 9$ cặp.` },
+      { label: 'Chia cho tổng không gian mẫu', body: String.raw`$$F_M(3) = P(M \le 3) = \frac{9}{36} = \frac{1}{4}$$` }
+    ],
+    note: String.raw`Tổng quát với hai xúc xắc cân đối: $F_M(k) = P(M \le k) = k^2/36$ với $k \in \{1, \dots, 6\}$.`
+  },
+  m59: {
+    steps: [
+      { label: 'Đối chiếu quy ước SciPy', body: String.raw`Trong <code class="inline-code">scipy.stats.hypergeom(M, n, N)</code>: $M = 40$ là tổng cỡ lô, $n = 6$ là số sản phẩm lỗi trong lô, $N = 5$ là số sản phẩm rút ra không hoàn lại.` },
+      { label: 'Hàm pmf tại $k = 1$', body: String.raw`$$P(X = 1) = \frac{\binom{6}{1}\binom{34}{4}}{\binom{40}{5}}$$` }
+    ],
+    note: String.raw`Rất dễ nhầm ký hiệu giữa toán học ($N$ tổng thể, $K$ thành công, $n$ mẫu) và SciPy ($M$ tổng thể, $n$ thành công, $N$ mẫu).`
+  },
+  m60: {
+    steps: [
+      { label: 'Viết tử số và mẫu số', body: String.raw`Tử số là $P(X = 2)$, mẫu số là $1 - P(X \le 1) = P(X \ge 2)$.` },
+      { label: 'Nhận diện xác suất có điều kiện', body: String.raw`$$\frac{P(X = 2)}{P(X \ge 2)} = \frac{P(X = 2 \cap X \ge 2)}{P(X \ge 2)} = P(X = 2 \mid X \ge 2)$$` }
+    ],
+    note: String.raw`Nếu mẫu số là <code class="inline-code">1 - poisson.cdf(0, 3)</code> thì mới là điều kiện $X \ge 1$.`
+  },
+  m61: {
+    steps: [
+      { label: 'Tính phương sai của trung bình mẫu', body: String.raw`Với $n$ phép đo độc lập cùng phương sai $v$: $$\text{Var}(\bar{X}_n) = \frac{v}{n}$$` },
+      { label: 'Áp dụng bất đẳng thức Chebyshev', body: String.raw`$$P(|\bar{X}_n - \mu| \ge h) \le \frac{\text{Var}(\bar{X}_n)}{h^2} = \frac{v}{n h^2}$$ Vì xác suất không vượt quá $1$, lấy <code class="inline-code">min(1, v / (n * h**2))</code>.` }
+    ],
+    note: String.raw`Chebyshev không cần giả định phân phối chuẩn nhưng thường cho cận lỏng hơn xấp xỉ CLT.`
+  },
+  m62: {
+    steps: [
+      { label: 'Đọc tham số phân phối chuẩn', body: String.raw`<code class="inline-code">loc=10</code> là trung bình $\mu = 10$, <code class="inline-code">scale=1</code> là độ lệch chuẩn $\sigma = 1$ (đúng là dây chuyền B).` },
+      { label: 'Hiệu hàm CDF', body: String.raw`$$F_B(11) - F_B(9) = P(9 \le X_B \le 11) = \Phi(1) - \Phi(-1) \approx 0{,}6826$$` }
+    ],
+    note: String.raw`Dây chuyền A là phân phối đều trên $[8, 12]$ nên $P(9 \le X_A \le 11) = \frac{11 - 9}{12 - 8} = 0{,}50$.`
+  },
+  m63: {
+    steps: [
+      { label: 'Quy đổi tham số sang SciPy', body: String.raw`Với phân phối mũ $X \sim \text{Exp}(\lambda)$, SciPy đặt <code class="inline-code">scale = 1/λ = E(X)</code>. Ở đây $E(X) = 2$ phút nên <code class="inline-code">scale=2</code>.` },
+      { label: 'Tính xác suất đuôi phải', body: String.raw`$$P(X > 3) = \text{expon.sf}(3,\ \text{scale}=2) = e^{-3/2} = e^{-1{,}5} \approx 0{,}2231$$` }
+    ],
+    note: String.raw`Truyền nhầm <code class="inline-code">scale=0.5</code> sẽ tính cho biến có kỳ vọng $0{,}5$ phút thay vì $2$ phút.`
+  },
+  m64: {
+    steps: [
+      { label: 'Phân tích $a$ và $b$', body: String.raw`$$a = P(\text{bệnh})P(+ \mid \text{bệnh}) = 0{,}02 \times 0{,}96 = 0{,}0192$$ $$b = P(\text{không bệnh})P(+ \mid \text{không bệnh}) = 0{,}98 \times 0{,}08 = 0{,}0784$$` },
+      { label: 'Áp dụng Bayes', body: String.raw`$$\frac{b}{a + b} = \frac{P(\text{không bệnh} \cap +)}{P(+)} = P(\text{không bệnh} \mid +) \approx 80{,}33\%$$` }
+    ],
+    note: String.raw`Đây là tỷ lệ dương tính giả trong số ca dương (FDR), khác hẳn tỷ lệ dương tính trong người khỏe ($8\%$).`
+  },
+  m65: {
+    steps: [
+      { label: 'Biểu diễn tổng lợi nhuận $S$ theo số máy lỗi $K$', body: String.raw`Có $K$ máy lỗi (lỗ $2$ triệu/máy) và $100 - K$ máy tốt (lãi $1$ triệu/máy): $$S = (100 - K)\cdot 1 + K\cdot(-2) = 100 - 3K$$` },
+      { label: 'Ý nghĩa điều kiện', body: String.raw`Biểu thức <code class="inline-code">((100 - 3 * K) < 61).mean()</code> lấy tỷ lệ trong $10\,000$ lô mô phỏng có tổng lợi nhuận dưới $61$ triệu đồng.` }
+    ],
+    note: String.raw`Điều kiện $100 - 3K < 61$ tương đương $K > 13$.`
+  },
+  m66: {
+    steps: [
+      { label: 'Khôi phục đầy đủ cỡ mẫu $n$', body: String.raw`Hàm <code class="inline-code">np.repeat(w, f)</code> lặp từng mức khối lượng theo tần số để tạo mảng <code class="inline-code">x</code> có đủ $n = \sum f_i = 10$ con chuột.` },
+      { label: 'Công thức sai số chuẩn', body: String.raw`$$\text{SE} = \frac{s}{\sqrt{n}} = \frac{\text{x.std(ddof=1)}}{\sqrt{\text{x.size}}}$$` }
+    ],
+    note: String.raw`Tính <code class="inline-code">std</code> trực tiếp trên <code class="inline-code">w</code> sẽ bỏ qua trọng số tần số <code class="inline-code">f</code>.`
+  },
+  m67: {
+    steps: [
+      { label: 'Phân biệt hai loại sai số', body: String.raw`Công thức biên sai số $z^*\sqrt{\hat{p}(1-\hat{p})/n}$ chỉ đo sai số ngẫu nhiên do lấy mẫu.` },
+      { label: 'Hạn chế của mẫu tự nguyện', body: String.raw`Người tự nguyện trả lời có thể khác biệt hệ thống với người không trả lời; tăng cỡ mẫu hay tăng $z^*$ đều không loại bỏ được sai lệch tự chọn.` }
+    ],
+    note: String.raw`Luôn kiểm tra cơ chế thu thập mẫu trước khi tin tưởng khoảng tin cậy hay giá trị $p$.`
+  },
+  m68: {
+    steps: [
+      { label: 'Xác định đơn vị độc lập', body: String.raw`Hai lượt đo trên cùng một máy có thể tương quan; chỉ có $4$ máy là độc lập với nhau.` },
+      { label: 'Bootstrap theo cụm (cluster bootstrap)', body: String.raw`Lấy mẫu lại có hoàn lại ở cấp đơn vị độc lập ($4$ máy) và mang theo toàn bộ $2$ lượt đo bên trong mỗi máy được chọn.` }
+    ],
+    note: String.raw`Rút rời $8$ lượt đo sẽ phá vỡ cấu trúc phụ thuộc và làm sai số chuẩn bootstrap bị ước lượng quá nhỏ.`
+  },
+  m69: {
+    steps: [
+      { label: 'Đọc mức phân vị', body: String.raw`Mức $0{,}025$ là phân vị $2{,}5\%$ và $0{,}975$ là phân vị $97{,}5\%$, bao phủ đúng $95\%$ ở giữa phân phối.` },
+      { label: 'Ý nghĩa trong bootstrap', body: String.raw`Hai giá trị này tạo khoảng tin cậy bootstrap theo phương pháp phân vị $95\%$ cho trung vị tổng thể (khi số lần lặp $B$ đủ lớn).` }
+    ],
+    note: String.raw`Trong thực tế thường dùng $B \ge 1000$ hoặc $10\,000$ lần lặp chứ không chỉ $5$ lần.`
+  },
+  m70: {
+    steps: [
+      { label: 'Logic kiểm định giả thuyết', body: String.raw`Không bác bỏ $H_0$ chỉ có nghĩa là quan sát chưa đủ bất thường so với $p_0 = 0{,}60$ để vượt ngưỡng $\alpha = 5\%$.` },
+      { label: 'Tránh kết luận quá mức', body: String.raw`Ta không thể kết luận chắc chắn $p = 0{,}60$ hay $p < 0{,}60$, và cũng không được gán xác suất $95\%$ cho $H_0$.` }
+    ],
+    note: String.raw`Viết chuẩn: "Chưa đủ bằng chứng thống kê ở mức $5\%$ để kết luận tỷ lệ hoàn tất vượt $60\%$."`
+  },
+  m71: {
+    steps: [
+      { label: 'Tính số ca FP và FN kỳ vọng', body: String.raw`$$\text{fp} = 900 \times [0{,}05;\ 0{,}10] = [45;\ 90]$$ $$\text{fn} = 100 \times (1 - [0{,}80;\ 0{,}92]) = [20;\ 8]$$` },
+      { label: 'Tính tổn thất kỳ vọng', body: String.raw`$$L = \text{fp} + 10\cdot\text{fn} = [45 + 200;\ 90 + 80] = [245;\ 170]$$` }
+    ],
+    note: String.raw`Ngưỡng B có tổn thất thấp hơn ($170 < 245$) dù $\alpha$ cao hơn ($10\%$ so với $5\%$) vì tránh được nhiều ca bỏ sót đắt đỏ.`
+  },
+  m72: {
+    steps: [
+      { label: 'Đọc bảng chéo năm học và phương pháp', body: String.raw`Ở tầng năm nhất chỉ có $2$ sinh viên và cả hai đều dùng phương pháp "mới" (ô "cũ" bằng $0$).` },
+      { label: 'Phân biệt mẫu nhỏ và vi phạm tổng thể', body: String.raw`Chỉ từ $2$ quan sát mà chưa biết cơ chế phân bổ, chưa đủ căn cứ khẳng định xác suất chọn "cũ" trong tổng thể năm nhất bằng $0$.` }
+    ],
+    note: String.raw`Kiểm tra tính chồng lấn (positivity) cần kết hợp cả bảng dữ liệu lẫn quy định phân bổ thực tế.`
+  },
+  m73: {
+    steps: [
+      { label: 'Chọn đúng cỡ mẫu và không lặp', body: String.raw`Cần gán đúng $40$ sinh viên khác nhau trong $80$ sinh viên vào nhóm mới: <code class="inline-code">rng.choice(ids, size=40, replace=False)</code>.` },
+      { label: 'Tránh sai lệch chọn thứ tự', body: String.raw`Cắt lát <code class="inline-code">ids[:40]</code> không hề ngẫu nhiên nếu danh sách đã xếp theo thứ tự ghi danh hay điểm số.` }
+    ],
+    note: String.raw`Dùng <code class="inline-code">replace=True</code> có thể rút trùng một mã sinh viên nhiều lần, làm sai số lượng thực tế.`
+  },
+  m74: {
+    steps: [
+      { label: 'Công thức tỷ lệ gộp theo nhóm điều trị', body: String.raw`$$R_g = \frac{\sum_{s \in g} v_s}{\sum_{s \in g} n_s}$$` },
+      { label: 'Lý do loại trung bình tỷ lệ tầng', body: String.raw`Lệnh <code class="inline-code">(df.v / df.n).mean()</code> gán trọng số bằng nhau cho mọi tầng bất kể cỡ tầng khác nhau và còn trộn cả hai nhóm điều trị.` }
+    ],
+    note: String.raw`Tổng hợp tỷ lệ nhiều tầng luôn cộng riêng tử số và cộng riêng mẫu số trước khi chia.`
+  },
+  m75: {
+    steps: [
+      { label: 'Tính tổng số sinh viên mỗi khối', body: String.raw`Khối cao có $4 \times 30 = 120$ sinh viên; khối thấp có $6 \times 30 = 180$ sinh viên.` },
+      { label: 'Quy đổi trọng số', body: String.raw`$$\frac{120}{300} = \frac{4}{10}, \qquad \frac{180}{300} = \frac{6}{10}$$ Đúng là trọng số $[4, 6]$ của $10$ lớp tham gia.` }
+    ],
+    note: String.raw`Nếu áp dụng sang quần thể mới có $70\%$ khối cao thì phải đổi trọng số sang $[0{,}7,\ 0{,}3]$.`
+  },
+  m76: {
+    steps: [
+      { label: 'Tính hai tỷ lệ hoàn tất', body: String.raw`$$\hat{p}_A = \frac{90}{1200} = 0{,}075\ (7{,}5\%), \qquad \hat{p}_B = \frac{126}{1200} = 0{,}105\ (10{,}5\%)$$` },
+      { label: 'Tính hiệu <code class="inline-code">np.diff</code>', body: String.raw`<code class="inline-code">np.diff([0.075, 0.105])[0]</code> $= 0{,}105 - 0{,}075 = 0{,}03$. Nhân $100$ cho <strong>$3$ điểm phần trăm</strong>.` }
+    ],
+    note: String.raw`Phân biệt rạch ròi: tăng tuyệt đối là $3$ điểm phần trăm, còn tăng tương đối là $3\%/7{,}5\% = 40\%$.`
+  },
+  m77: {
+    steps: [
+      { label: 'Mở rộng bảng tần số về dữ liệu cá nhân', body: String.raw`<code class="inline-code">idx = df.index.repeat(df["f"])</code> lặp chỉ số mỗi hàng đúng bằng số người <code class="inline-code">f</code> trong hàng đó (tạo đủ $12$ chỉ số).` },
+      { label: 'Tính tương quan trên 2 cột điểm và lương', body: String.raw`<code class="inline-code">df.loc[idx, ["x", "y"]].corr()</code> tính ma trận tương quan Pearson đúng trọng số tần số.` }
+    ],
+    note: String.raw`Tính trực tiếp <code class="inline-code">df[["x", "y"]].corr()</code> sẽ coi sai rằng $4$ dòng dữ liệu đều có trọng số ngang nhau.`
+  },
+  m78: {
+    steps: [
+      { label: 'Công thức RSE cho hồi quy đơn', body: String.raw`Với mô hình $y = b_0 + b_1 x$ có $2$ tham số được ước lượng, bậc tự do phần dư là $\nu = n - 2$: $$\text{RSE} = \sqrt{\frac{\text{RSS}}{\nu}}$$` },
+      { label: 'Kiểm tra kết quả', body: String.raw`Mẫu A: $\sqrt{120/30} = 2$; Mẫu B: $\sqrt{90/10} = 3$.` }
+    ],
+    note: String.raw`Chia cho $n$ thay vì $n - 2$ sẽ đánh giá thấp sai số chuẩn phần dư, đặc biệt rõ khi $n$ nhỏ.`
+  },
+  m79: {
+    steps: [
+      { label: 'Đảo ngược hàm logit', body: String.raw`$$\ln\!\left(\frac{p}{1 - p}\right) = \eta \iff \frac{p}{1 - p} = e^{\eta} \iff p = \frac{e^{\eta}}{1 + e^{\eta}} = \frac{1}{1 + e^{-\eta}}$$` },
+      { label: 'Chuyển sang mã NumPy', body: String.raw`<code class="inline-code">1 / (1 + np.exp(-eta))</code> luôn trả về xác suất nằm trong $(0, 1)$.` }
+    ],
+    note: String.raw`Bẫy hay gặp: viết thiếu dấu trừ thành <code class="inline-code">1 / (1 + np.exp(eta))</code> sẽ cho xác suất $1 - p$ ngược lại.`
+  },
+  m80: {
+    steps: [
+      { label: 'Tính đơn điệu của tập dự đoán dương', body: String.raw`Nếu ngưỡng mới $\tau_2 < \tau_1$ thì mọi quan sát thỏa mãn $p_i \ge \tau_1$ đều thỏa mãn $p_i \ge \tau_2$: $$\{i : p_i \ge \tau_1\} \subseteq \{i : p_i \ge \tau_2\}$$` },
+      { label: 'Hệ quả', body: String.raw`Số ca gán nhãn $1$ (cả TP và FP) đều không giảm, do đó Recall không giảm; tuy nhiên Precision và tổn thất có thể tăng hoặc giảm.` }
+    ],
+    note: String.raw`Ở câu tự luận e10, hạ ngưỡng từ $0{,}5$ xuống $0{,}4$ làm TP tăng $3 \to 4$ và FP giữ nguyên $1$, khiến Precision tình cờ tăng.`
+  },
+
+  // ======================= BỔ SUNG TỰ LUẬN (e11 -> e15) =======================
+  e11: {
+    steps: [
+      {
+        label: 'Ý 1 (0,25đ): Khôi phục ngoài miền Bắc',
+        body: String.raw`Lấy hàng "Toàn bộ" trừ hàng "Miền Bắc" cho từng thiết bị:
+
+Điện thoại ngoài miền Bắc: $24 - 2 = 22$ vụ trên $800 - 200 = 600$ giao dịch.
+
+Máy tính ngoài miền Bắc: $4 - 2 = 2$ vụ trên $400 - 100 = 300$ giao dịch.`
+      },
+      {
+        label: 'Ý 2 (0,4đ): So sánh tỷ lệ gian lận ở từng phạm vi',
+        body: String.raw`Toàn bộ: Điện thoại $= \frac{24}{800} = 3\%$, Máy tính $= \frac{4}{400} = 1\%$ (Điện thoại cao hơn).
+
+Ngoài miền Bắc: Điện thoại $= \frac{22}{600} = \frac{11}{300} \approx 3{,}67\%$, Máy tính $= \frac{2}{300} \approx 0{,}67\%$ (Điện thoại cao hơn).
+
+Miền Bắc: Điện thoại $= \frac{2}{200} = 1\%$, Máy tính $= \frac{2}{100} = 2\%$ (<strong>Máy tính cao hơn</strong>, ngược hướng so với toàn bộ và ngoài miền Bắc).`
+      },
+      {
+        label: 'Ý 3 (0,15đ): Khi lọc bỏ giao dịch hợp lệ',
+        body: String.raw`Lọc bỏ giao dịch hợp lệ làm mất mẫu số (tổng số giao dịch theo từng cặp vùng và thiết bị), nên không thể tính tỷ lệ hay nguy cơ gian lận mà chỉ còn đếm được số vụ gian lận.`
+      }
+    ],
+    note: String.raw`Đây là ví dụ minh họa lý do phải phân tầng trước khi kết luận từ bảng gộp.`
+  },
+  e12: {
+    steps: [
+      {
+        label: 'Ý 1 (0,5đ): Xác suất có điều kiện của $X \sim \text{Poisson}(3)$',
+        body: String.raw`Dùng $P(X = k) = e^{-3}\frac{3^k}{k!}$:
+$$P(X = 0) = e^{-3}, \qquad P(X = 1) = 3e^{-3}, \qquad P(X = 2) = \frac{9}{2}e^{-3} = 4{,}5\,e^{-3}$$
+$$P(X \ge 1) = 1 - e^{-3}, \qquad P(X \ge 2) = 1 - 4e^{-3}$$
+Tính hai xác suất có điều kiện:
+$$P(X = 2 \mid X \ge 1) = \frac{4{,}5\,e^{-3}}{1 - e^{-3}}, \qquad P(X = 2 \mid X \ge 2) = \frac{4{,}5\,e^{-3}}{1 - 4e^{-3}}$$
+Vì cùng tử số dương và $1 - 4e^{-3} < 1 - e^{-3}$ nên $P(X = 2 \mid X \ge 2) > P(X = 2 \mid X \ge 1)$.`
+      },
+      {
+        label: 'Ý 2 (0,3đ): Có hoàn lại và không hoàn lại',
+        body: String.raw`Có hoàn lại: $X \sim \text{Binomial}(5,\ \frac{6}{40}) = \text{Binomial}(5,\ 0{,}15)$:
+$$P(X = 1) = \binom{5}{1}(0{,}15)^1(0{,}85)^4$$
+Không hoàn lại: $X \sim \text{Hypergeometric}(N = 40,\ K = 6,\ n = 5)$:
+$$P(X = 1) = \frac{\binom{6}{1}\binom{34}{4}}{\binom{40}{5}}$$`
+      }
+    ],
+    note: String.raw`Khi kiểm tra có điều kiện trên biến cố $A$ nào thì luôn phải chia lại cho $P(A)$ thay vì dùng nguyên PMF ban đầu.`
+  },
+  e13: {
+    steps: [
+      {
+        label: 'Ý 1 (0,4đ): Phân phối bootstrap chính xác trên $(1, 1, 4)$',
+        body: String.raw`Hai vị trí mang giá trị $1$ vẫn phải đếm riêng nên có $3^3 = 27$ dãy có thứ tự đồng khả năng. Số lần rút trúng vị trí giá trị $4$ là $K \sim \text{Binomial}(3,\ 1/3)$:
+$$\begin{aligned}
+K = 0:&\quad \bar{X}^* = 1,\quad P = \frac{8}{27} \\
+K = 1:&\quad \bar{X}^* = 2,\quad P = \frac{12}{27} \\
+K = 2:&\quad \bar{X}^* = 3,\quad P = \frac{6}{27} \\
+K = 3:&\quad \bar{X}^* = 4,\quad P = \frac{1}{27}
+\end{aligned}$$
+Kỳ vọng trung bình bootstrap:
+$$E(\bar{X}^*) = \frac{8(1) + 12(2) + 6(3) + 1(4)}{27} = \frac{54}{27} = 2 = \bar{x}$$`
+      },
+      {
+        label: 'Ý 2 (0,4đ): Giá trị $p$ một phía và hai phía khi tung xu',
+        body: String.raw`Tổng số dãy có ít nhất $16$ mặt ngửa:
+$$4845 + 1140 + 190 + 20 + 1 = 6196$$
+Giá trị $p$ một phía ($H_A: p > 1/2$):
+$$p_{\text{1 phía}} = \frac{6196}{1\,048\,576} \approx 0{,}00591 < 0{,}01 \implies \text{Bác bỏ } H_0$$
+Do đối xứng quanh $10$, đuôi trái $\{0, 1, 2, 3, 4\}$ cũng có $6196$ dãy:
+$$p_{\text{2 phía}} = \frac{2 \times 6196}{1\,048\,576} = \frac{12\,392}{1\,048\,576} \approx 0{,}01182 > 0{,}01 \implies \text{Không bác bỏ } H_0$$`
+      }
+    ],
+    note: String.raw`Ví dụ cho thấy rõ vì sao phải xác định trước kiểm định một phía hay hai phía trước khi xem dữ liệu.`
+  },
+  e14: {
+    steps: [
+      {
+        label: 'Ý 1 (0,25đ): Tỷ lệ hoàn tất và mức tăng',
+        body: String.raw`$$\hat{p}_A = \frac{90}{1200} = 0{,}075\ (7{,}5\%), \qquad \hat{p}_B = \frac{126}{1200} = 0{,}105\ (10{,}5\%)$$
+Chênh lệch tuyệt đối: $\hat{p}_B - \hat{p}_A = 0{,}03 = 3$ điểm phần trăm.
+
+Mức tăng tương đối so với A: $\frac{0{,}03}{0{,}075} = 0{,}40 = 40\%$.`
+      },
+      {
+        label: 'Ý 2 (0,25đ): Giả thuyết, tỷ lệ gộp và điều kiện xấp xỉ',
+        body: String.raw`Giả thuyết: $H_0: p_A = p_B$ và $H_A: p_A \neq p_B$.
+$$\hat{p}_{\text{pool}} = \frac{90 + 126}{1200 + 1200} = \frac{216}{2400} = 0{,}09$$
+Số kỳ vọng mỗi nhóm dưới $H_0$: hoàn tất $1200(0{,}09) = 108 \ge 10$; không hoàn tất $1200(0{,}91) = 1092 \ge 10$. Điều kiện xấp xỉ chuẩn thỏa mãn.`
+      },
+      {
+        label: 'Ý 3 (0,3đ): Sai số chuẩn gộp, thống kê $z$ và kết luận',
+        body: String.raw`$$\text{SE}_{\text{pool}} = \sqrt{0{,}09 \cdot 0{,}91 \cdot \left(\frac{1}{1200} + \frac{1}{1200}\right)} = \sqrt{0{,}0001365} \approx 0{,}01168$$
+$$z = \frac{0{,}105 - 0{,}075}{0{,}01168} \approx 2{,}57$$
+Vì $|z| = 2{,}57 > 1{,}96$, ta <strong>bác bỏ $H_0$</strong> ở mức ý nghĩa $5\%$ và kết luận hai giao diện có tỷ lệ hoàn tất khác nhau.`
+      }
+    ],
+    note: String.raw`Khi kiểm định $H_0: p_A = p_B$ bắt buộc dùng tỷ lệ gộp $\hat{p}_{\text{pool}}$ để tính sai số chuẩn, không dùng riêng $\hat{p}_A, \hat{p}_B$.`
+  },
+  e15: {
+    steps: [
+      {
+        label: 'Ý 1 (0,45đ): Tính TSS, RSS và $R^2$ cho Mô hình A và B',
+        body: String.raw`Trung bình khối lượng thật $\bar{y} = \frac{3 + 5 + 4 + 6 + 7}{5} = 5\text{ kg}$:
+$$\text{TSS} = (-2)^2 + 0^2 + (-1)^2 + 1^2 + 2^2 = 10\text{ kg}^2$$
+Mô hình A có phần dư $(+0{,}4;\ -0{,}4;\ -0{,}3;\ +0{,}5;\ -0{,}2)$:
+$$\text{RSS}_A = 0{,}16 + 0{,}16 + 0{,}09 + 0{,}25 + 0{,}04 = 0{,}70\text{ kg}^2 \implies R_A^2 = 1 - \frac{0{,}70}{10} = 0{,}93$$
+Mô hình B có phần dư $(-1;\ 0;\ -1;\ +1;\ +1)$:
+$$\text{RSS}_B = 1 + 0 + 1 + 1 + 1 = 4{,}0\text{ kg}^2 \implies R_B^2 = 1 - \frac{4{,}0}{10} = 0{,}60$$`
+      },
+      {
+        label: 'Ý 2 (0,35đ): Nhận diện quá khớp và tính RSS ngoài mẫu',
+        body: String.raw`Xét theo thứ tự bậc $1 \to 2 \to 4 \to 8 \to 12$, bước đầu tiên RMSE huấn luyện giảm nhưng RMSE ngoài mẫu tăng là <strong>từ bậc $4$ sang bậc $8$</strong> (huấn luyện: $0{,}22 \to 0{,}09$; ngoài mẫu: $0{,}25 \to 1{,}90$).
+
+Với $n = 100$ quan sát ngoài mẫu, $\text{RSS} = n \cdot \text{RMSE}^2$:
+$$\text{RSS}_4 = 100 \times 0{,}25^2 = 6{,}25\text{ giây}^2, \qquad \text{RSS}_8 = 100 \times 1{,}90^2 = 361\text{ giây}^2$$
+Sai số RMSE tăng thêm $1{,}90 - 0{,}25 = 1{,}65$ giây.`
+      }
+    ],
+    note: String.raw`Không chọn mô hình theo lỗi huấn luyện thấp nhất; bậc $12$ có RMSE huấn luyện $0{,}02$ nhưng ngoài mẫu vọt lên $9{,}70$ là quá khớp nặng.`
+  }
+};
