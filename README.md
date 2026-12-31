@@ -39,4 +39,4 @@ Web luyện thi trực tuyến: https://alfghahoound09.github.io/MAT1052/
 - Mỗi đề rút 30 câu trắc nghiệm cân bằng 4 khối tuần (Tuần 1-4: 8, Tuần 5-8: 8, Tuần 9-12: 7, Tuần 13-15: 7) và 5 câu tự luận (1 câu mỗi nhóm), không lặp lại đề liền trước.
 - Chế độ **Thi thử** ẩn giải thích tới khi nộp bài; chế độ **Ôn tập** hiện nút xem giải thích chi tiết ở từng câu.
 - Công thức toán hiển thị bằng KaTeX khi có mạng và tự chuyển về HTML sẵn có khi offline.
-- Lưu lịch sử thi thử vào `localStorage`, xuất file JSON và lọc làm lại các câu sai hoặc chưa làm.
+- Lưu lịch sử thi thử tự động khi nộp bài vào `localStorage`, xem lại đúng đề đã làm kèm lọc câu sai/chưa làm/đúng, xuất file JSON và lọc làm lại các câu sai hoặc chưa làm.
