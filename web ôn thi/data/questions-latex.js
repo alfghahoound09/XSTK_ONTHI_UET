@@ -292,6 +292,144 @@ print(z * np.sqrt(0.25 * 0.75 / n))</pre>`,
       String.raw`<code class="inline-code">np.exp(eta)</code>`
     ]
   },
+  m81: {
+    question: String.raw`Xét đoạn mã:<pre class="code-block">rng = np.random.default_rng(2026)
+gieo = rng.integers(1, 7, size=(100_000, 4))
+thang = (gieo == 6).any(axis=1)
+print(thang.mean())</pre>Mỗi hàng của <code class="inline-code">gieo</code> là $4$ lần gieo một xúc xắc; <code class="inline-code">.any(axis=1)</code> cho <code class="inline-code">True</code> nếu hàng có ít nhất một mặt $6$. Giá trị in ra gần nhất với số nào?`,
+    options: [String.raw`$\approx 0{,}518$`, String.raw`$\approx 0{,}167$`, String.raw`$\approx 0{,}667$`, String.raw`$\approx 0{,}482$`]
+  },
+  m82: {
+    question: String.raw`Một sinh viên chạy <code class="inline-code">m2 = smf.ols("flipper_length_mm ~ bill_length_mm + species", data=penguins).fit()</code> và nhận được:<pre class="code-block">Intercept           147.951
+species[T.Chinstrap] -5.004
+species[T.Gentoo]    17.799
+bill_length_mm        1.083</pre>Dự đoán chiều dài cánh bơi của một cá thể <strong>Gentoo</strong> có <code class="inline-code">bill_length_mm = 43</code> là bao nhiêu?`,
+    options: [String.raw`$\approx 212{,}3\text{ mm}$`, String.raw`$\approx 194{,}5\text{ mm}$`, String.raw`$\approx 165{,}8\text{ mm}$`, String.raw`$\approx 189{,}5\text{ mm}$`]
+  },
+  m83: {
+    question: String.raw`Tỷ lệ đơn hàng tại một quầy cà phê (mỗi đơn một cốc):<table class="data-table"><tr><th>Loại</th><th>Nhỏ</th><th>Vừa</th><th>Lớn</th></tr><tr><td>Thông thường</td><td>$14\%$</td><td>$20\%$</td><td>$26\%$</td></tr><tr><td>Khử caffeine</td><td>$20\%$</td><td>$10\%$</td><td>$10\%$</td></tr></table>Chọn ngẫu nhiên một đơn hàng. Gọi $N$ là "cốc nhỏ", $D$ là "khử caffeine". Tính $P(D \mid N)$.`,
+    options: [String.raw`$\approx 0{,}588$`, String.raw`$0{,}2$`, String.raw`$0{,}5$`, String.raw`$0{,}34$`]
+  },
+  m84: {
+    question: String.raw`An mời hai người bạn; mỗi người độc lập tung đồng xu cân đối để quyết định có đến không. Chiếc bánh được chia đều cho An và những người có mặt. Gọi $N$ là số bạn đến và $X = \frac{1}{N + 1}$ là phần bánh của An. Phát biểu nào đúng?`,
+    options: [
+      String.raw`$E(X) = \frac{7}{12}$, khác với $\frac{1}{E(N + 1)} = \frac{1}{2}$`,
+      String.raw`$E(X) = \frac{1}{3}$ vì trung bình có ba người`,
+      String.raw`$E(X) = \frac{1}{2} = \frac{1}{E(N + 1)}$`,
+      String.raw`$E(X) = \frac{11}{18}$`
+    ]
+  },
+  m85: {
+    question: String.raw`Tính hệ số tương quan Pearson của năm cặp $(x, y)$: $(1, 2),\ (2, 4),\ (3, 5),\ (4, 4),\ (5, 5)$.`,
+    options: [String.raw`$\approx 0{,}775$`, String.raw`$0{,}6$`, String.raw`$\approx 0{,}548$`, String.raw`$\approx 0{,}866$`]
+  },
+  m86: {
+    question: String.raw`Hai thuật toán M1 và M2 được thử trên tác vụ dễ và khó:<table class="data-table"><tr><th>Độ khó</th><th>M1 (thành công/tổng)</th><th>M2 (thành công/tổng)</th></tr><tr><td>Dễ</td><td>$90/100$</td><td>$19/20$</td></tr><tr><td>Khó</td><td>$5/20$</td><td>$30/100$</td></tr></table>Phát biểu nào đúng?`,
+    options: [
+      String.raw`M2 có tỷ lệ cao hơn trong từng nhóm, nhưng khi gộp $\text{M1} \approx 79{,}2\%$ còn $\text{M2} \approx 40{,}8\%$, vì M1 xử lý chủ yếu tác vụ dễ`,
+      String.raw`M2 cao hơn trong từng nhóm nên M2 cũng cao hơn khi gộp`,
+      String.raw`Bảng chứng minh M1 là thuật toán tốt hơn về mặt nhân quả`,
+      String.raw`M1 có tỷ lệ cao hơn trong cả hai nhóm và khi gộp`
+    ]
+  },
+  m88: {
+    question: String.raw`Số yêu cầu đến máy chủ trong một phút có phân phối $\text{Poisson}(6)$. Xác suất có <strong>ít nhất $10$ yêu cầu</strong> trong một phút xấp xỉ bao nhiêu?`,
+    options: [String.raw`$\approx 0{,}084$`, String.raw`$\approx 0{,}041$`, String.raw`$\approx 0{,}916$`, String.raw`$\approx 0{,}130$`]
+  },
+  m89: {
+    question: String.raw`Số sản phẩm lỗi $X$ trong một thùng có hàm phân phối tích lũy: $F(x) = 0$ ($x < 0$); $0{,}06$ ($0 \le x < 1$); $0{,}19$ ($1 \le x < 2$); $0{,}39$ ($2 \le x < 3$); $0{,}67$ ($3 \le x < 4$); $0{,}92$ ($4 \le x < 5$); $0{,}97$ ($5 \le x < 6$); $1$ ($x \ge 6$). Tính $P(X = 2)$.`,
+    options: [String.raw`$0{,}20$`, String.raw`$0{,}39$`, String.raw`$0{,}19$`, String.raw`$0{,}28$`]
+  },
+  m90: {
+    question: String.raw`Xúc xắc B có xác suất các mặt $1, \dots, 6$ lần lượt là $0{,}1;\ 0{,}3;\ 0{,}1;\ 0{,}2;\ 0{,}1;\ 0{,}2$ (kỳ vọng $3{,}5$). Phương sai của số chấm là bao nhiêu?`,
+    options: [String.raw`$2{,}85$`, String.raw`$\approx 2{,}917$`, String.raw`$15{,}1$`, String.raw`$\approx 1{,}688$`]
+  },
+  m91: {
+    question: String.raw`Số sản phẩm đạt chuẩn $X$ trong một cặp có $E(X) = 1{,}6$ và $\text{Var}(X) = 0{,}32$. Chi phí xử lý là $C = 50 + 20X$ (nghìn đồng). Kỳ vọng và <strong>độ lệch chuẩn</strong> của $C$ là bao nhiêu?`,
+    options: [
+      String.raw`$E(C) = 82$; $\text{SD}(C) \approx 11{,}31$ nghìn đồng`,
+      String.raw`$E(C) = 32$; $\text{SD}(C) \approx 11{,}31$ nghìn đồng`,
+      String.raw`$E(C) = 82$; $\text{SD}(C) \approx 61{,}31$ nghìn đồng`,
+      String.raw`$E(C) = 82$; $\text{SD}(C) = 128$ nghìn đồng`
+    ]
+  },
+  m93: {
+    question: String.raw`Ba bộ pin được đo nhiệt độ ($^\circ\text{C}$), số lần đo không bằng nhau: P1: $10,\ 14$; P2: $20,\ 20,\ 20,\ 20$; P3: $30$. Gọi $T_1$ là trung bình của ba trung bình theo pin, $T_2$ là trung bình của toàn bộ $7$ phép đo. Phát biểu nào đúng?`,
+    options: [
+      String.raw`$T_1 \approx 20{,}67$ (mỗi pin có trọng số bằng nhau); $T_2 \approx 19{,}14$ (mỗi phép đo có trọng số bằng nhau)`,
+      String.raw`$T_1 = T_2 \approx 19{,}14$ vì cùng dùng một dữ liệu`,
+      String.raw`$T_1 \approx 19{,}14$ (mỗi pin có trọng số bằng nhau); $T_2 \approx 20{,}67$ (mỗi phép đo có trọng số bằng nhau)`,
+      String.raw`$T_1 \approx 20{,}67$ và $T_2 \approx 20{,}67$; chênh lệch chỉ do làm tròn`
+    ]
+  },
+  m94: {
+    question: String.raw`Mô hình OpenIntro cho sách: $\widehat{\text{weight}} = 197{,}96 + 0{,}72\cdot\text{volume} - 184{,}05\cdot I(\text{pb})$, trong đó $I(\text{pb}) = 1$ nếu bìa mềm, $0$ nếu bìa cứng. Diễn giải đúng của hệ số <strong>$-184{,}05$</strong> là gì?`,
+    options: [
+      String.raw`Giữ thể tích cố định, sách bìa mềm được mô hình khớp nhẹ hơn sách bìa cứng khoảng $184{,}05\text{ g}$`,
+      String.raw`Mỗi $\text{cm}^3$ thể tích làm sách bìa mềm nhẹ đi $184{,}05\text{ g}$`,
+      String.raw`Đổi bìa cứng thành bìa mềm sẽ làm cuốn sách nhẹ đi $184{,}05\text{ g}$`,
+      String.raw`Sách bìa mềm luôn nhẹ hơn sách bìa cứng đúng $184{,}05\text{ g}$`
+    ]
+  },
+  m95: {
+    question: String.raw`Tính độ lệch chuẩn mẫu (mẫu số $n - 1$) của dữ liệu: <strong>$2,\ 4,\ 4,\ 6,\ 9$</strong>.`,
+    options: [String.raw`$\approx 2{,}646$`, String.raw`$7$`, String.raw`$\approx 2{,}366$`, String.raw`$5{,}6$`]
+  },
+  m96: {
+    question: String.raw`Mỗi email là thư rác với xác suất $0{,}2$, độc lập. $X$ là số thư rác trong $10$ email. Lệnh SciPy nào tính <strong>$P(X \le 1)$</strong>?`,
+    options: [
+      String.raw`<code class="inline-code">stats.binom.cdf(1, n=10, p=0.2)</code>`,
+      String.raw`<code class="inline-code">stats.binom.sf(1, n=10, p=0.2)</code>`,
+      String.raw`<code class="inline-code">stats.binom.pmf(1, n=10, p=0.2)</code>`,
+      String.raw`<code class="inline-code">stats.binom.cdf(1, n=10, p=0.8)</code>`
+    ]
+  },
+  m98: {
+    question: String.raw`Một mẫu $n = 10$ có trung bình $50$ và độ lệch chuẩn mẫu $s = 6$. Thêm quan sát thứ $11$ có giá trị đúng bằng $50$. Trung bình và $\text{SD}$ mẫu mới là bao nhiêu?`,
+    options: [
+      String.raw`Trung bình $50$; $\text{SD} \approx 5{,}69$`,
+      String.raw`Trung bình $\approx 45{,}45$; $\text{SD} \approx 5{,}69$`,
+      String.raw`Trung bình $50$; $\text{SD} = 6$`,
+      String.raw`Trung bình $50$; $\text{SD} \approx 6{,}32$`
+    ]
+  },
+  m99: {
+    question: String.raw`Mỗi máy ảnh vượt qua kiểm tra với xác suất $0{,}8$, độc lập. Số máy ảnh <strong>nhỏ nhất</strong> cần kiểm tra để xác suất có ít nhất một máy không vượt qua đạt tối thiểu $95\%$ là bao nhiêu?`,
+    options: [String.raw`$14$`, String.raw`$15$`, String.raw`$5$`, String.raw`$13$`]
+  },
+  m101: {
+    question: String.raw`Dữ liệu ($n = 12$): $2,\ 5,\ 6,\ 7,\ 7,\ 8,\ 9,\ 10,\ 11,\ 12,\ 13,\ 30$. Quy ước: với $n$ chẵn, $Q_1$ và $Q_3$ là trung vị của hai nửa dữ liệu; boxplot dùng hàng rào $Q_1 - 1{,}5\cdot\text{IQR}$ và $Q_3 + 1{,}5\cdot\text{IQR}$. <strong>Đầu râu trên</strong> của boxplot nằm ở giá trị nào?`,
+    options: [String.raw`$13$`, String.raw`$19$`, String.raw`$30$`, String.raw`$11{,}5$`]
+  },
+  m102: {
+    question: String.raw`Thiết bị được mã hóa theo bảo hành ($1$ = còn, $0$ = hết) và mức bảo trì $N$ (nhẹ), $T$ (trung bình), $G$ (nghiêm trọng), ví dụ "1T". Gọi $A$ là biến cố "cần bảo trì nghiêm trọng", $B$ là biến cố "hết bảo hành". Biến cố $A \cup B$ gồm bao nhiêu kết quả?`,
+    options: [String.raw`$4$`, String.raw`$2$`, String.raw`$6$`, String.raw`$3$`]
+  },
+  m105: {
+    question: String.raw`Bảng Lending Club ($10\,000$ hồ sơ vay):<table class="data-table"><tr><th>Kiểu hồ sơ</th><th>Thuê nhà</th><th>Có thế chấp</th><th>Sở hữu</th><th>Tổng</th></tr><tr><td>Joint</td><td>$362$</td><td>$950$</td><td>$183$</td><td>$1495$</td></tr><tr><td>Individual</td><td>$3496$</td><td>$3839$</td><td>$1170$</td><td>$8505$</td></tr><tr><td>Tổng</td><td>$3858$</td><td>$4789$</td><td>$1353$</td><td>$10000$</td></tr></table>Tỷ lệ người thuê nhà <strong>trong nhóm hồ sơ Joint</strong> là bao nhiêu?`,
+    options: [String.raw`$\approx 24{,}2\%$`, String.raw`$\approx 41{,}1\%$`, String.raw`$\approx 9{,}4\%$`, String.raw`$\approx 3{,}6\%$`]
+  },
+  m106: {
+    question: String.raw`Hộp I có $6$ bi đỏ, $4$ bi xanh; hộp II có $7$ bi đỏ, $3$ bi xanh. Lấy ngẫu nhiên một viên từ hộp I bỏ sang hộp II, rồi lấy ngẫu nhiên một viên từ hộp II bỏ về hộp I. Xác suất số bi mỗi màu trong hộp I trở lại như ban đầu là bao nhiêu?`,
+    options: [String.raw`$\approx 0{,}582$`, String.raw`$0{,}52$`, String.raw`$\approx 0{,}145$`, String.raw`$\approx 0{,}436$`]
+  },
+  m107: {
+    question: String.raw`Một bình có $6$ bi trắng và $9$ bi đen. Rút lần lượt $4$ viên <strong>không hoàn lại</strong>. Xác suất <strong>hai viên đầu trắng và hai viên cuối đen</strong> là bao nhiêu?`,
+    options: [String.raw`$\approx 0{,}066$`, String.raw`$\approx 0{,}396$`, String.raw`$\approx 0{,}096$`, String.raw`$\approx 0{,}026$`]
+  },
+  m108: {
+    question: String.raw`Một lô $40$ sản phẩm có $6$ sản phẩm không đạt chuẩn. Chọn ngẫu nhiên $5$ sản phẩm không hoàn lại. Xác suất có <strong>đúng $1$ sản phẩm không đạt chuẩn</strong> xấp xỉ bao nhiêu?`,
+    options: [String.raw`$\approx 0{,}423$`, String.raw`$\approx 0{,}577$`, String.raw`$\approx 0{,}392$`, String.raw`$\approx 0{,}150$`]
+  },
+  m109: {
+    question: String.raw`So sánh $X \sim \text{Binomial}(20,\ 0{,}3)$ với $Y \sim \text{Hypergeometric}(N = 30,\ K = 6,\ n = 5)$. Phát biểu nào đúng?`,
+    options: [
+      String.raw`$E(X) = 6,\ \text{Var}(X) = 4{,}2$; $E(Y) = 1,\ \text{Var}(Y) \approx 0{,}690$`,
+      String.raw`$E(X) = 6,\ \text{Var}(X) = 6$; $E(Y) = 1,\ \text{Var}(Y) = 1$`,
+      String.raw`$E(X) = 6,\ \text{Var}(X) = 4{,}2$; $E(Y) = 6,\ \text{Var}(Y) \approx 0{,}690$`,
+      String.raw`$E(X) = 6,\ \text{Var}(X) = 4{,}2$; $E(Y) = 1,\ \text{Var}(Y) = 0{,}8$`
+    ]
+  },
 
   // ======================= PHẦN II: TỰ LUẬN =======================
   e01: {

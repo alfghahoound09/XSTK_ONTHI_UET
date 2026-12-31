@@ -947,5 +947,221 @@ Sai số RMSE tăng thêm $1{,}90 - 0{,}25 = 1{,}65$ giây.`
       }
     ],
     note: String.raw`Không chọn mô hình theo lỗi huấn luyện thấp nhất; bậc $12$ có RMSE huấn luyện $0{,}02$ nhưng ngoài mẫu vọt lên $9{,}70$ là quá khớp nặng.`
+  },
+
+  // ======================= BỔ SUNG ĐỀ GIỮA KỲ LỚP 19 (m81 -> m109) =======================
+  m81: {
+    steps: [
+      { label: 'Hiểu đoạn mã mô phỏng', body: String.raw`Mỗi hàng trong $100\,000$ hàng mô phỏng $4$ lần gieo xúc xắc. <code class="inline-code">(gieo == 6).any(axis=1)</code> trả về <code class="inline-code">True</code> nếu có ít nhất một mặt $6$ (trò 1 của De Méré).` },
+      { label: 'Tính xác suất lý thuyết', body: String.raw`$$P(\text{thắng}) = 1 - P(\text{không ra } 6\text{ cả } 4\text{ lần}) = 1 - \left(\frac{5}{6}\right)^4 = 1 - \frac{625}{1296} = \frac{671}{1296} \approx 0{,}5177 \approx 0{,}518$$` }
+    ],
+    note: String.raw`Với $100\,000$ lần lặp, trung bình mô phỏng hội tụ rất sát giá trị lý thuyết $0{,}518$.`
+  },
+  m82: {
+    steps: [
+      { label: 'Viết phương trình cho loài Gentoo', body: String.raw`Loài tham chiếu là Adelie (bị ẩn). Với cá thể Gentoo, $I(\text{Gentoo}) = 1$ và $I(\text{Chinstrap}) = 0$: $$\widehat{\text{flipper}} = 147{,}951 + 17{,}799 + 1{,}083 \times \text{bill\_length\_mm}$$` },
+      { label: 'Thay bill_length_mm = 43', body: String.raw`$$\widehat{\text{flipper}} = 165{,}750 + 1{,}083 \times 43 = 165{,}750 + 46{,}569 = 212{,}319 \approx 212{,}3\text{ mm}$$` }
+    ],
+    note: String.raw`Không cộng hệ số <code class="inline-code">species[T.Chinstrap]</code> vào khi dự đoán cá thể Gentoo.`
+  },
+  m83: {
+    steps: [
+      { label: 'Tính xác suất biên $P(N)$', body: String.raw`Cộng cột "Nhỏ": $$P(N) = 14\% + 20\% = 34\%$$` },
+      { label: 'Tính xác suất có điều kiện $P(D \mid N)$', body: String.raw`$$P(D \mid N) = \frac{P(D \cap N)}{P(N)} = \frac{20\%}{34\%} = \frac{10}{17} \approx 0{,}588$$` }
+    ],
+    note: String.raw`Chú ý mẫu số là tổng cột "Nhỏ" ($34\%$), không phải tổng hàng "Khử caffeine" ($40\%$).`
+  },
+  m84: {
+    steps: [
+      { label: 'Lập phân phối của $N \sim \text{Binomial}(2,\ 0{,}5)$', body: String.raw`$$P(N=0) = \frac{1}{4},\quad P(N=1) = \frac{1}{2},\quad P(N=2) = \frac{1}{4}$$ Phần bánh tương ứng $X = \frac{1}{N+1}$ nhận $1,\ \frac{1}{2},\ \frac{1}{3}$.` },
+      { label: 'Tính $E(X)$ và so với $\frac{1}{E(N+1)}$', body: String.raw`$$E(X) = 1\cdot\frac{1}{4} + \frac{1}{2}\cdot\frac{1}{2} + \frac{1}{3}\cdot\frac{1}{4} = \frac{3 + 3 + 1}{12} = \frac{7}{12} \approx 0{,}583$$ Trong khi đó $E(N + 1) = 2 \implies \frac{1}{E(N+1)} = \frac{1}{2} \neq \frac{7}{12}$.` }
+    ],
+    note: String.raw`Với hàm phi tuyến $g(N) = \frac{1}{N+1}$, nói chung $E[g(N)] \neq g(E[N])$ (đây là minh họa bất đẳng thức Jensen).`
+  },
+  m85: {
+    steps: [
+      { label: 'Tính trung bình và các tổng độ lệch', body: String.raw`$\bar{x} = \frac{1+2+3+4+5}{5} = 3$, $\bar{y} = \frac{2+4+5+4+5}{5} = 4$.
+$$S_{xx} = (-2)^2 + (-1)^2 + 0^2 + 1^2 + 2^2 = 10$$
+$$S_{yy} = (-2)^2 + 0^2 + 1^2 + 0^2 + 1^2 = 6$$
+$$S_{xy} = (-2)(-2) + (-1)(0) + 0(1) + 1(0) + 2(1) = 6$$` },
+      { label: 'Tính hệ số tương quan Pearson', body: String.raw`$$r = \frac{S_{xy}}{\sqrt{S_{xx} S_{yy}}} = \frac{6}{\sqrt{10 \times 6}} = \frac{6}{\sqrt{60}} = \sqrt{\frac{3}{5}} \approx 0{,}775$$` }
+    ],
+    note: String.raw`Mẹo kiểm tra nhanh: $r^2 = \frac{S_{xy}^2}{S_{xx}S_{yy}} = \frac{36}{60} = 0{,}6$, nên $r = \sqrt{0{,}6} \approx 0{,}775$.`
+  },
+  m86: {
+    steps: [
+      { label: 'So sánh trong từng nhóm độ khó', body: String.raw`Dễ: $\text{M1} = \frac{90}{100} = 90\% < \text{M2} = \frac{19}{20} = 95\%$.
+
+Khó: $\text{M1} = \frac{5}{20} = 25\% < \text{M2} = \frac{30}{100} = 30\%$.` },
+      { label: 'So sánh khi gộp hai nhóm', body: String.raw`$$\text{M1}_{\text{gộp}} = \frac{90 + 5}{100 + 20} = \frac{95}{120} \approx 79{,}2\%, \qquad \text{M2}_{\text{gộp}} = \frac{19 + 30}{20 + 100} = \frac{49}{120} \approx 40{,}8\%$$ M1 vượt xa khi gộp vì làm chủ yếu bài dễ ($100/120$).` }
+    ],
+    note: String.raw`Đây là nghịch lý Simpson: thứ tự bị đảo ngược khi gộp dữ liệu có cơ cấu độ khó lệch nhau.`
+  },
+  m87: {
+    steps: [
+      { label: 'Tác dụng của từng phương thức', body: String.raw`<code class="inline-code">.query("log_bodywt > 12")</code> chỉ giữ lại các dòng thỏa mãn điều kiện lọc. <code class="inline-code">.sort_values(...)</code> chỉ đổi vị trí các hàng.` },
+      { label: 'Kết luận', body: String.raw`Chỉ bước <code class="inline-code">.query("log_bodywt > 12")</code> làm giảm số hàng.` }
+    ],
+    note: String.raw`Cả hai đều trả về DataFrame mới (không ghi đè bảng <code class="inline-code">msleep</code> gốc).`
+  },
+  m88: {
+    steps: [
+      { label: 'Dùng biến cố đối cho $X \sim \text{Poisson}(6)$', body: String.raw`$$P(X \ge 10) = 1 - P(X \le 9) = 1 - \sum_{k=0}^{9} e^{-6}\frac{6^k}{k!}$$` },
+      { label: 'Giá trị xấp xỉ', body: String.raw`Vì $\sum_{k=0}^{9} e^{-6}\frac{6^k}{k!} \approx 0{,}9161$ nên: $$P(X \ge 10) \approx 1 - 0{,}9161 = 0{,}0839 \approx 0{,}084$$` }
+    ],
+    note: String.raw`Trong SciPy ta tính trực tiếp bằng <code class="inline-code">stats.poisson.sf(9, mu=6)</code> (nhớ dùng $9$ thay vì $10$).`
+  },
+  m89: {
+    steps: [
+      { label: 'Công thức bước nhảy của CDF rời rạc', body: String.raw`Với biến ngẫu nhiên nhận giá trị nguyên: $$P(X = k) = F(k) - F(k - 1)$$` },
+      { label: 'Thay $k = 2$', body: String.raw`$$P(X = 2) = F(2) - F(1) = 0{,}39 - 0{,}19 = 0{,}20$$` }
+    ],
+    note: String.raw`Hàm CDF liên tục bên phải nên $F(2) = 0{,}39$ (đoạn $2 \le x < 3$) và $F(1) = 0{,}19$ (đoạn $1 \le x < 2$).`
+  },
+  m90: {
+    steps: [
+      { label: 'Tính mô-men bậc hai $E(X^2)$', body: String.raw`$$E(X^2) = 1^2(0{,}1) + 2^2(0{,}3) + 3^2(0{,}1) + 4^2(0{,}2) + 5^2(0{,}1) + 6^2(0{,}2) = 0{,}1 + 1{,}2 + 0{,}9 + 3{,}2 + 2{,}5 + 7{,}2 = 15{,}1$$` },
+      { label: 'Tính phương sai $\text{Var}(X)$', body: String.raw`$$\text{Var}(X) = E(X^2) - [E(X)]^2 = 15{,}1 - 3{,}5^2 = 15{,}1 - 12{,}25 = 2{,}85$$` }
+    ],
+    note: String.raw`Xúc xắc cân đối có phương sai $\frac{35}{12} \approx 2{,}917$; đừng chọn nhầm đáp án nhiễu này.`
+  },
+  m91: {
+    steps: [
+      { label: 'Tính kỳ vọng và phương sai của $C = 50 + 20X$', body: String.raw`$$E(C) = 50 + 20(1{,}6) = 82\text{ nghìn đồng}$$ $$\text{Var}(C) = 20^2 \cdot \text{Var}(X) = 400 \times 0{,}32 = 128\ (\text{nghìn đồng})^2$$` },
+      { label: 'Lấy căn bậc hai để ra độ lệch chuẩn', body: String.raw`$$\text{SD}(C) = \sqrt{128} = 8\sqrt{2} \approx 11{,}31\text{ nghìn đồng}$$` }
+    ],
+    note: String.raw`Bẫy rất phổ biến: đọc vội chọn $128$ (là phương sai) thay vì $\sqrt{128} \approx 11{,}31$ (là độ lệch chuẩn).`
+  },
+  m92: {
+    steps: [
+      { label: 'Ý nghĩa thuộc tính .shape', body: String.raw`<code class="inline-code">penguins.shape</code> trả về cặp <code class="inline-code">(số hàng, số cột)</code> là $(344,\ 8)$.` },
+      { label: 'Giới hạn suy diễn', body: String.raw`Riêng hai con số này không cho biết mỗi hàng là một cá thể, một lần đo lặp hay có bao nhiêu loài.` }
+    ],
+    note: String.raw`Luôn phải xem mô tả dữ liệu hoặc các cột định danh để biết đơn vị quan sát.`
+  },
+  m93: {
+    steps: [
+      { label: 'Tính $T_1$ (mỗi pin trọng số bằng nhau)', body: String.raw`Trung bình từng pin: $\bar{x}_1 = 12$, $\bar{x}_2 = 20$, $\bar{x}_3 = 30$: $$T_1 = \frac{12 + 20 + 30}{3} = \frac{62}{3} \approx 20{,}67\,^\circ\text{C}$$` },
+      { label: 'Tính $T_2$ (mỗi phép đo trọng số bằng nhau)', body: String.raw`$$T_2 = \frac{10 + 14 + 20 + 20 + 20 + 20 + 30}{7} = \frac{134}{7} \approx 19{,}14\,^\circ\text{C}$$` }
+    ],
+    note: String.raw`Khi số phép đo giữa các đơn vị không đều, trung bình của trung bình ($T_1$) thường khác trung bình gộp ($T_2$).`
+  },
+  m94: {
+    steps: [
+      { label: 'Đọc hiệu ứng của biến chỉ báo $I(\text{pb})$', body: String.raw`Cùng một giá trị <code class="inline-code">volume</code>, khi $I(\text{pb})$ chuyển từ $0$ (bìa cứng) sang $1$ (bìa mềm), giá trị dự đoán thay đổi $-184{,}05\text{ g}$.` },
+      { label: 'Diễn giải đúng phạm vi', body: String.raw`Đây là chênh lệch <strong>trung bình được mô hình khớp</strong> khi giữ thể tích cố định, không khẳng định mọi cuốn đều chênh đúng $184{,}05\text{ g}$ và không phải kết luận nhân quả.` }
+    ],
+    note: String.raw`Tránh dùng động từ nhân quả như "làm nhẹ đi" cho mô hình hồi quy trên dữ liệu quan sát.`
+  },
+  m95: {
+    steps: [
+      { label: 'Tính trung bình và tổng bình phương độ lệch', body: String.raw`$$\bar{x} = \frac{2 + 4 + 4 + 6 + 9}{5} = 5$$ $$\sum_{i=1}^{5}(x_i - \bar{x})^2 = (-3)^2 + (-1)^2 + (-1)^2 + 1^2 + 4^2 = 9 + 1 + 1 + 1 + 16 = 28$$` },
+      { label: 'Chia cho $n - 1 = 4$ và lấy căn', body: String.raw`$$s^2 = \frac{28}{5 - 1} = 7 \implies s = \sqrt{7} \approx 2{,}646$$` }
+    ],
+    note: String.raw`Chú ý các đáp án nhiễu: $7$ là phương sai mẫu $s^2$, $5{,}6 = 28/5$ là phương sai tổng thể $\sigma^2$, và $2{,}366 = \sqrt{5{,}6}$.`
+  },
+  m96: {
+    steps: [
+      { label: 'Chọn hàm và tham số đúng', body: String.raw`Số thư rác $X \sim \text{Binomial}(n = 10,\ p = 0{,}2)$. Xác suất tích lũy $P(X \le 1)$ dùng <code class="inline-code">cdf(1, n=10, p=0.2)</code>.` },
+      { label: 'Loại đáp án nhiễu', body: String.raw`<code class="inline-code">sf(1)</code> tính $P(X > 1)$, <code class="inline-code">pmf(1)</code> tính $P(X = 1)$, còn <code class="inline-code">p=0.8</code> là xác suất thư không phải rác.` }
+    ],
+    note: String.raw`Ghi nhớ bộ ba SciPy: <code class="inline-code">pmf(k) = P(X=k)</code>, <code class="inline-code">cdf(k) = P(X<=k)</code>, <code class="inline-code">sf(k) = P(X>k)</code>.`
+  },
+  m97: {
+    steps: [
+      { label: 'Lọc điều kiện cpu >= 50', body: String.raw`Các hàng còn lại là: id $1$ (A, True), id $3$ (A, False), id $5$ (B, False), id $6$ (B, True).` },
+      { label: 'Tính thống kê cho nhóm B', body: String.raw`Nhóm B có $n = 2$ hàng (` + String.raw`id 5, 6` + String.raw`) với $1$ giá trị <code class="inline-code">True</code> và $1$ giá trị <code class="inline-code">False</code>: $$\text{p\_slow} = \frac{0 + 1}{2} = 0{,}5$$` }
+    ],
+    note: String.raw`Dòng id $4$ thuộc nhóm B nhưng có <code class="inline-code">cpu = 45 < 50</code> nên đã bị loại ở bước <code class="inline-code">.query(...)</code>.`
+  },
+  m98: {
+    steps: [
+      { label: 'Trung bình và tổng bình phương độ lệch cũ', body: String.raw`Thêm giá trị $x_{11} = 50 = \bar{x}$ giữ nguyên trung bình $\bar{x}_{\text{mới}} = 50$ và giữ nguyên tổng bình phương độ lệch: $$\text{SS} = (n - 1)s^2 = 9 \times 6^2 = 324$$` },
+      { label: 'Tính SD mẫu mới với $n_{\text{mới}} = 11$', body: String.raw`$$s_{\text{mới}} = \sqrt{\frac{324}{11 - 1}} = \sqrt{32{,}4} \approx 5{,}69$$` }
+    ],
+    note: String.raw`Thêm một điểm nằm đúng tại trung bình luôn làm độ lệch chuẩn mẫu giảm nhẹ do mẫu số tăng từ $n-1$ lên $n$.`
+  },
+  m99: {
+    steps: [
+      { label: 'Thiết lập bất phương trình theo biến cố đối', body: String.raw`$$P(\text{ít nhất 1 máy trượt}) = 1 - 0{,}8^n \ge 0{,}95 \iff 0{,}8^n \le 0{,}05$$` },
+      { label: 'Kiểm tra giá trị nguyên $n$', body: String.raw`$$0{,}8^{13} \approx 0{,}0550 > 0{,}05, \qquad 0{,}8^{14} \approx 0{,}0440 \le 0{,}05$$ Vậy cần ít nhất $n = 14$ máy ảnh.` }
+    ],
+    note: String.raw`Giải bằng logarit: $n \ge \frac{\ln(0{,}05)}{\ln(0{,}8)} \approx 13{,}425 \implies n_{\min} = 14$.`
+  },
+  m100: {
+    steps: [
+      { label: 'Tính giá trị dự đoán $\hat{y}$', body: String.raw`$$\hat{y} = 64{,}7960 - 0{,}6215 \times 81{,}0 = 64{,}7960 - 50{,}3415 = 14{,}4545$$` },
+      { label: 'Tính phần dư $e = y - \hat{y}$', body: String.raw`$$e = 10{,}3 - 14{,}4545 = -4{,}1545 \approx -4{,}2$$` }
+    ],
+    note: String.raw`Chú ý dấu phần dư là <strong>thực tế trừ dự đoán</strong> ($y - \hat{y}$), nên kết quả âm chứ không phải $+4{,}2$.`
+  },
+  m101: {
+    steps: [
+      { label: 'Tính $Q_1, Q_3, \text{IQR}$ và hàng rào trên', body: String.raw`Chia $12$ giá trị thành hai nửa: $\{2, 5, 6, 7, 7, 8\}$ và $\{9, 10, 11, 12, 13, 30\}$.
+$$Q_1 = \frac{6 + 7}{2} = 6{,}5, \qquad Q_3 = \frac{11 + 12}{2} = 11{,}5, \qquad \text{IQR} = 5$$
+$$\text{Hàng rào trên} = 11{,}5 + 1{,}5 \times 5 = 19$$` },
+      { label: 'Xác định đầu râu trên', body: String.raw`Đầu râu trên kéo tới <strong>quan sát thực tế lớn nhất còn nằm trong hàng rào</strong> ($x_i \le 19$). Vì $30 > 19$ (ngoại lai), đầu râu trên dừng tại $13$.` }
+    ],
+    note: String.raw`Đầu râu không dừng ở giá trị hàng rào $19$ mà dừng ở điểm dữ liệu lớn nhất $\le 19$.`
+  },
+  m102: {
+    steps: [
+      { label: 'Liệt kê không gian mẫu và hai biến cố', body: String.raw`Có $2 \times 3 = 6$ mã: $\{1N, 1T, 1G, 0N, 0T, 0G\}$.
+$$A = \{1G,\ 0G\}, \qquad B = \{0N,\ 0T,\ 0G\}$$` },
+      { label: 'Lấy hợp $A \cup B$', body: String.raw`$$A \cup B = \{1G,\ 0N,\ 0T,\ 0G\}$$ Tổng cộng có $4$ kết quả (tránh đếm trùng $0G$).` }
+    ],
+    note: String.raw`Áp dụng quy tắc cộng: $|A \cup B| = |A| + |B| - |A \cap B| = 2 + 3 - 1 = 4$.`
+  },
+  m103: {
+    steps: [
+      { label: 'Nhận diện đại lượng', body: String.raw`<code class="inline-code">np.sum(x * p)</code> chính là công thức kỳ vọng rời rạc $E(X) = \sum x_i p_i$.` },
+      { label: 'Thay số', body: String.raw`$$E(X) = (0 + 1 + 2 + 3 + 4) \times 0{,}2 = 10 \times 0{,}2 = 2$$` }
+    ],
+    note: String.raw`Với phân phối đều rời rạc trên $\{0, 1, 2, 3, 4\}$, kỳ vọng đúng bằng trung điểm $\frac{0 + 4}{2} = 2$.`
+  },
+  m104: {
+    steps: [
+      { label: 'Xác định kiểu biến và biểu đồ', body: String.raw`<code class="inline-code">body_mass_g</code> là biến số liên tục; để xem hình dạng phân phối một biến số liên tục cần dùng biểu đồ tần suất (histogram).` },
+      { label: 'Loại các phương án sai', body: String.raw`<code class="inline-code">geom_bar()</code> dành cho biến phân loại, <code class="inline-code">geom_line()</code> cho dữ liệu theo thứ tự/thời gian, và vẽ <code class="inline-code">(x, x)</code> bằng <code class="inline-code">geom_point()</code> chỉ cho đường chéo $y = x$.` }
+    ],
+    note: String.raw`Trong plotnine, tham số <code class="inline-code">binwidth=250</code> chia khối lượng thành các lớp rộng $250\text{ g}$.`
+  },
+  m105: {
+    steps: [
+      { label: 'Chọn đúng mẫu số có điều kiện', body: String.raw`Cụm "trong nhóm hồ sơ Joint" nghĩa là cố định hàng Joint với tổng số hồ sơ là $1495$.` },
+      { label: 'Tính tỷ lệ', body: String.raw`$$P(\text{Thuê nhà} \mid \text{Joint}) = \frac{362}{1495} \approx 0{,}2421 = 24{,}2\%$$` }
+    ],
+    note: String.raw`Tránh chia cho $3858$ ($9{,}4\%$) hay cho $10\,000$ ($3{,}6\%$) vì đó là các mẫu số khác.`
+  },
+  m106: {
+    steps: [
+      { label: 'Điều kiện để số bi mỗi màu giữ nguyên', body: String.raw`Số bi mỗi màu ở hộp I trở lại ban đầu khi và chỉ khi viên lấy về từ hộp II <strong>cùng màu</strong> với viên đã bỏ sang từ hộp I.` },
+      { label: 'Áp dụng xác suất toàn phần', body: String.raw`Nếu chuyển Đỏ (6/10), hộp II thành (8 Đỏ, 3 Xanh); nếu chuyển Xanh (4/10), hộp II thành (7 Đỏ, 4 Xanh):
+$$P = \frac{6}{10}\cdot\frac{8}{11} + \frac{4}{10}\cdot\frac{4}{11} = \frac{48 + 16}{110} = \frac{64}{110} \approx 0{,}582$$` }
+    ],
+    note: String.raw`Không quên tổng số bi ở hộp II tăng từ $10$ lên $11$ trước khi rút ngược lại.`
+  },
+  m107: {
+    steps: [
+      { label: 'Áp dụng quy tắc nhân đúng thứ tự', body: String.raw`Cần xảy ra đúng dãy có thứ tự $(\text{Trắng},\ \text{Trắng},\ \text{Đen},\ \text{Đen})$ khi rút không hoàn lại từ $6$ trắng, $9$ đen (tổng $15$):
+$$P = \frac{6}{15} \cdot \frac{5}{14} \cdot \frac{9}{13} \cdot \frac{8}{12} = \frac{2160}{32\,760} = \frac{6}{91} \approx 0{,}0659 \approx 0{,}066$$` }
+    ],
+    note: String.raw`Đáp án nhiễu $0{,}396 = \binom{4}{2} \cdot \frac{6}{91}$ là xác suất có $2$ trắng và $2$ đen <strong>không xét thứ tự</strong>.`
+  },
+  m108: {
+    steps: [
+      { label: 'Nhận diện phân phối siêu bội', body: String.raw`Lấy $n = 5$ không hoàn lại từ lô $N = 40$ có $K = 6$ sản phẩm lỗi: $X \sim \text{Hypergeometric}(40,\ 6,\ 5)$.` },
+      { label: 'Tính $P(X = 1)$', body: String.raw`$$P(X = 1) = \frac{\binom{6}{1}\binom{34}{4}}{\binom{40}{5}} = \frac{6 \times 46\,376}{658\,008} = \frac{278\,256}{658\,008} \approx 0{,}4229 \approx 0{,}423$$` }
+    ],
+    note: String.raw`Trong SciPy ta gọi <code class="inline-code">stats.hypergeom.pmf(1, 40, 6, 5)</code>.`
+  },
+  m109: {
+    steps: [
+      { label: 'Kỳ vọng và phương sai của $X \sim \text{Binomial}(20,\ 0{,}3)$', body: String.raw`$$E(X) = np = 20(0{,}3) = 6, \qquad \text{Var}(X) = np(1 - p) = 6(0{,}7) = 4{,}2$$` },
+      { label: 'Kỳ vọng và phương sai của $Y \sim \text{Hypergeom}(30,\ 6,\ 5)$', body: String.raw`Đặt $p = \frac{K}{N} = \frac{6}{30} = 0{,}2$:
+$$E(Y) = np = 5(0{,}2) = 1$$
+$$\text{Var}(Y) = np(1 - p)\cdot\frac{N - n}{N - 1} = 5(0{,}2)(0{,}8)\cdot\frac{25}{29} = \frac{20}{29} \approx 0{,}690$$` }
+    ],
+    note: String.raw`Đáp án nhiễu $0{,}8$ bỏ quên hệ số hiệu chỉnh tổng thể hữu hạn $\frac{N - n}{N - 1} = \frac{25}{29}$.`
   }
 };

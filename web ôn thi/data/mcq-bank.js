@@ -1,5 +1,5 @@
 // =========================================================================
-// NGÂN HÀNG CÂU HỎI TRẮC NGHIỆM (MCQ_BANK - 80 CÂU: 44 early, 36 late)
+// NGÂN HÀNG CÂU HỎI TRẮC NGHIỆM (MCQ_BANK - 109 CÂU: 73 early, 36 late)
 // Cấu trúc mỗi câu:
 //   id:          Mã duy nhất (vd: 'm01')
 //   group:       'early' (Tuần 1-8, mỗi đề rút 16 câu) | 'late' (Tuần 9-15, mỗi đề rút 14 câu)
@@ -977,5 +977,265 @@ const MCQ_BANK = [
     ],
     answer: 0,
     explanation: 'Hạ ngưỡng chỉ mở rộng tập {p<sub>i</sub> &ge; ngưỡng} nên số dự đoán lớp 1 chỉ có thể giữ nguyên hoặc tăng; Precision và tổn thất còn phụ thuộc các ca chuyển đổi.'
+  },
+
+  // --- BỔ SUNG ĐỦ ĐỀ GIỮA KỲ LỚP 19 (HK I 2026-2027) ---
+  {
+    id: 'm81', group: 'early', tag: 'Tuần 5 · Đề GK',
+    question: 'Xét đoạn mã:<pre class="code-block">rng = np.random.default_rng(2026)\ngieo = rng.integers(1, 7, size=(100_000, 4))\nthang = (gieo == 6).any(axis=1)\nprint(thang.mean())</pre>Mỗi hàng của <code class="inline-code">gieo</code> là 4 lần gieo một xúc xắc; <code class="inline-code">.any(axis=1)</code> cho <code class="inline-code">True</code> nếu hàng có ít nhất một mặt 6. Giá trị in ra gần nhất với số nào?',
+    options: ['&approx; 0,518', '&approx; 0,167', '&approx; 0,667', '&approx; 0,482'],
+    answer: 0,
+    explanation: 'Theo biến cố đối: P(có ít nhất một mặt 6 trong 4 lần) = 1 &minus; (5/6)<sup>4</sup> &approx; <strong>0,518</strong>.'
+  },
+  {
+    id: 'm82', group: 'early', tag: 'Tuần 4 · Đề GK',
+    question: 'Một sinh viên chạy <code class="inline-code">m2 = smf.ols("flipper_length_mm ~ bill_length_mm + species", data=penguins).fit()</code> và nhận được:<pre class="code-block">Intercept           147.951\nspecies[T.Chinstrap] -5.004\nspecies[T.Gentoo]    17.799\nbill_length_mm        1.083</pre>Dự đoán chiều dài cánh bơi của một cá thể <strong>Gentoo</strong> có <code class="inline-code">bill_length_mm = 43</code> là bao nhiêu?',
+    options: ['&approx; 212,3 mm', '&approx; 194,5 mm', '&approx; 165,8 mm', '&approx; 189,5 mm'],
+    answer: 0,
+    explanation: 'Thay I(Gentoo) = 1, I(Chinstrap) = 0, bill_length_mm = 43: 147,951 + 17,799 + 1,083 &times; 43 = <strong>212,319 &approx; 212,3 mm</strong>.'
+  },
+  {
+    id: 'm83', group: 'early', tag: 'Tuần 5 · Đề GK',
+    question: 'Tỷ lệ đơn hàng tại một quầy cà phê (mỗi đơn một cốc):<table class="data-table"><tr><th>Loại</th><th>Nhỏ</th><th>Vừa</th><th>Lớn</th></tr><tr><td>Thông thường</td><td>14%</td><td>20%</td><td>26%</td></tr><tr><td>Khử caffeine</td><td>20%</td><td>10%</td><td>10%</td></tr></table>Chọn ngẫu nhiên một đơn hàng. Gọi N là "cốc nhỏ", D là "khử caffeine". Tính P(D | N).',
+    options: ['&approx; 0,588', '0,2', '0,5', '0,34'],
+    answer: 0,
+    explanation: 'P(N) = 14% + 20% = 34%, P(D &cap; N) = 20% &rArr; P(D | N) = 20 / 34 &approx; <strong>0,588</strong>.'
+  },
+  {
+    id: 'm84', group: 'early', tag: 'Tuần 7 · Đề GK',
+    question: 'An mời hai người bạn; mỗi người độc lập tung đồng xu cân đối để quyết định có đến không. Chiếc bánh được chia đều cho An và những người có mặt. Gọi N là số bạn đến và X = 1/(N + 1) là phần bánh của An. Phát biểu nào đúng?',
+    options: [
+      'E(X) = 7/12, khác với 1/E(N + 1) = 1/2',
+      'E(X) = 1/3 vì trung bình có ba người',
+      'E(X) = 1/2 = 1/E(N + 1)',
+      'E(X) = 11/18'
+    ],
+    answer: 0,
+    explanation: 'N nhận 0, 1, 2 với xác suất 1/4, 1/2, 1/4. Do đó E(X) = (1/4)(1) + (1/2)(1/2) + (1/4)(1/3) = <strong>7/12</strong> &ne; 1/2.'
+  },
+  {
+    id: 'm85', group: 'early', tag: 'Tuần 4 · Đề GK',
+    question: 'Tính hệ số tương quan Pearson của năm cặp (x, y): (1, 2), (2, 4), (3, 5), (4, 4), (5, 5).',
+    options: ['&approx; 0,775', '0,6', '&approx; 0,548', '&approx; 0,866'],
+    answer: 0,
+    explanation: 'x&#772; = 3, y&#772; = 4; S<sub>xx</sub> = 10, S<sub>yy</sub> = 6, S<sub>xy</sub> = 6 &rArr; r = 6 / &radic;(10 &times; 6) = 6 / &radic;60 &approx; <strong>0,775</strong>.'
+  },
+  {
+    id: 'm86', group: 'early', tag: 'Tuần 3 · Đề GK',
+    question: 'Hai thuật toán M1 và M2 được thử trên tác vụ dễ và khó:<table class="data-table"><tr><th>Độ khó</th><th>M1 (thành công/tổng)</th><th>M2 (thành công/tổng)</th></tr><tr><td>Dễ</td><td>90/100</td><td>19/20</td></tr><tr><td>Khó</td><td>5/20</td><td>30/100</td></tr></table>Phát biểu nào đúng?',
+    options: [
+      'M2 có tỷ lệ cao hơn trong từng nhóm, nhưng khi gộp M1 &approx; 79,2% còn M2 &approx; 40,8%, vì M1 xử lý chủ yếu tác vụ dễ',
+      'M2 cao hơn trong từng nhóm nên M2 cũng cao hơn khi gộp',
+      'Bảng chứng minh M1 là thuật toán tốt hơn về mặt nhân quả',
+      'M1 có tỷ lệ cao hơn trong cả hai nhóm và khi gộp'
+    ],
+    answer: 0,
+    explanation: 'Dễ: M1 90% &lt; M2 95%; Khó: M1 25% &lt; M2 30%. Gộp: M1 = 95/120 &approx; 79,2% &gt; M2 = 49/120 &approx; 40,8% (Nghịch lý Simpson).'
+  },
+  {
+    id: 'm87', group: 'early', tag: 'Tuần 2 · Đề GK',
+    question: 'Xét chuỗi xử lý pandas:<pre class="code-block">(\n  msleep\n  .query("log_bodywt > 12")\n  .sort_values("log_bodywt", ascending=False)\n)</pre>Bước nào làm giảm số hàng?',
+    options: [
+      '.query("log_bodywt > 12")',
+      'Không bước nào, vì chuỗi chỉ đọc dữ liệu',
+      'Cả hai bước',
+      '.sort_values(...)'
+    ],
+    answer: 0,
+    explanation: '<code class="inline-code">.query(...)</code> lọc giữ các hàng thỏa mãn điều kiện nên có thể làm giảm số hàng; <code class="inline-code">.sort_values(...)</code> chỉ sắp xếp lại thứ tự.'
+  },
+  {
+    id: 'm88', group: 'early', tag: 'Tuần 6 · Đề GK',
+    question: 'Số yêu cầu đến máy chủ trong một phút có phân phối Poisson(6). Xác suất có <strong>ít nhất 10 yêu cầu</strong> trong một phút xấp xỉ bao nhiêu?',
+    options: ['&approx; 0,084', '&approx; 0,041', '&approx; 0,916', '&approx; 0,130'],
+    answer: 0,
+    explanation: 'P(X &ge; 10) = 1 &minus; &sum;<sub>k=0..9</sub> e<sup>&minus;6</sup>&middot;6<sup>k</sup>/k! &approx; 1 &minus; 0,9161 = <strong>0,0839 &approx; 0,084</strong>.'
+  },
+  {
+    id: 'm89', group: 'early', tag: 'Tuần 6 · Đề GK',
+    question: 'Số sản phẩm lỗi X trong một thùng có hàm phân phối tích lũy F(x): 0 (x &lt; 0); 0,06 (0 &le; x &lt; 1); 0,19 (1 &le; x &lt; 2); 0,39 (2 &le; x &lt; 3); 0,67 (3 &le; x &lt; 4); 0,92 (4 &le; x &lt; 5); 0,97 (5 &le; x &lt; 6); 1 (x &ge; 6). Tính P(X = 2).',
+    options: ['0,20', '0,39', '0,19', '0,28'],
+    answer: 0,
+    explanation: 'Với biến rời rạc, P(X = 2) = F(2) &minus; F(1) = 0,39 &minus; 0,19 = <strong>0,20</strong>.'
+  },
+  {
+    id: 'm90', group: 'early', tag: 'Tuần 7 · Đề GK',
+    question: 'Xúc xắc B có xác suất các mặt 1, ..., 6 lần lượt là 0,1; 0,3; 0,1; 0,2; 0,1; 0,2 (kỳ vọng 3,5). Phương sai của số chấm là bao nhiêu?',
+    options: ['2,85', '&approx; 2,917', '15,1', '&approx; 1,688'],
+    answer: 0,
+    explanation: 'E(X<sup>2</sup>) = 1(0,1) + 4(0,3) + 9(0,1) + 16(0,2) + 25(0,1) + 36(0,2) = 15,1 &rArr; Var(X) = 15,1 &minus; 3,5<sup>2</sup> = <strong>2,85</strong>.'
+  },
+  {
+    id: 'm91', group: 'early', tag: 'Tuần 7 · Đề GK',
+    question: 'Số sản phẩm đạt chuẩn X trong một cặp có E(X) = 1,6 và Var(X) = 0,32. Chi phí xử lý là C = 50 + 20X (nghìn đồng). Kỳ vọng và <strong>độ lệch chuẩn</strong> của C là bao nhiêu?',
+    options: [
+      'E(C) = 82; SD(C) &approx; 11,31 nghìn đồng',
+      'E(C) = 32; SD(C) &approx; 11,31 nghìn đồng',
+      'E(C) = 82; SD(C) &approx; 61,31 nghìn đồng',
+      'E(C) = 82; SD(C) = 128 nghìn đồng'
+    ],
+    answer: 0,
+    explanation: 'E(C) = 50 + 20(1,6) = 82. Var(C) = 20<sup>2</sup>(0,32) = 128 &rArr; SD(C) = &radic;128 &approx; <strong>11,31 nghìn đồng</strong>.'
+  },
+  {
+    id: 'm92', group: 'early', tag: 'Tuần 1 · Đề GK',
+    question: 'Sau khi đọc dữ liệu chim cánh cụt, lệnh <code class="inline-code">penguins.shape</code> trả về <code class="inline-code">(344, 8)</code>. Phát biểu nào đúng?',
+    options: [
+      'Bảng có 344 hàng và 8 cột; riêng hai con số này chưa cho biết mỗi hàng đại diện cho đơn vị nào',
+      'Bảng có 344 cá thể độc lập thuộc 8 loài',
+      'Bảng có 8 hàng và 344 cột',
+      'Bảng có 344 biến và 8 quan sát'
+    ],
+    answer: 0,
+    explanation: '<code class="inline-code">.shape</code> chỉ cho biết kích thước (số hàng, số cột), không tự mô tả ý nghĩa đơn vị quan sát của từng hàng.'
+  },
+  {
+    id: 'm93', group: 'early', tag: 'Tuần 2 · Đề GK',
+    question: 'Ba bộ pin được đo nhiệt độ (&deg;C), số lần đo không bằng nhau: P1: 10, 14; P2: 20, 20, 20, 20; P3: 30. Gọi T<sub>1</sub> là trung bình của ba trung bình theo pin, T<sub>2</sub> là trung bình của toàn bộ 7 phép đo. Phát biểu nào đúng?',
+    options: [
+      'T1 &approx; 20,67 (mỗi pin có trọng số bằng nhau); T2 &approx; 19,14 (mỗi phép đo có trọng số bằng nhau)',
+      'T1 = T2 &approx; 19,14 vì cùng dùng một dữ liệu',
+      'T1 &approx; 19,14 (mỗi pin có trọng số bằng nhau); T2 &approx; 20,67 (mỗi phép đo có trọng số bằng nhau)',
+      'T1 &approx; 20,67 và T2 &approx; 20,67; chênh lệch chỉ do làm tròn'
+    ],
+    answer: 0,
+    explanation: 'Trung bình theo pin là (12, 20, 30) nên T<sub>1</sub> = 62/3 &approx; 20,67. Trung bình 7 phép đo là 134/7 &approx; 19,14.'
+  },
+  {
+    id: 'm94', group: 'early', tag: 'Tuần 4 · Đề GK',
+    question: 'Mô hình OpenIntro cho sách: <em>weight&#770; = 197,96 + 0,72&middot;volume &minus; 184,05&middot;I(pb)</em>, trong đó I(pb) = 1 nếu bìa mềm, 0 nếu bìa cứng. Diễn giải đúng của hệ số <strong>&minus;184,05</strong> là gì?',
+    options: [
+      'Giữ thể tích cố định, sách bìa mềm được mô hình khớp nhẹ hơn sách bìa cứng khoảng 184,05 g',
+      'Mỗi cm^3 thể tích làm sách bìa mềm nhẹ đi 184,05 g',
+      'Đổi bìa cứng thành bìa mềm sẽ làm cuốn sách nhẹ đi 184,05 g',
+      'Sách bìa mềm luôn nhẹ hơn sách bìa cứng đúng 184,05 g'
+    ],
+    answer: 0,
+    explanation: 'Hệ số của biến chỉ báo nhị phân mô tả chênh lệch trung bình dự đoán giữa hai nhóm khi giữ nguyên <code class="inline-code">volume</code> (chỉ là liên hệ mô tả, không phải nhân quả).'
+  },
+  {
+    id: 'm95', group: 'early', tag: 'Tuần 2 · Đề GK',
+    question: 'Tính độ lệch chuẩn mẫu (mẫu số n &minus; 1) của dữ liệu: <strong>2, 4, 4, 6, 9</strong>.',
+    options: ['&approx; 2,646', '7', '&approx; 2,366', '5,6'],
+    answer: 0,
+    explanation: 'Trung bình = 25/5 = 5. Tổng bình phương độ lệch = 9 + 1 + 1 + 1 + 16 = 28 &rArr; s = &radic;(28/4) = &radic;7 &approx; <strong>2,646</strong>.'
+  },
+  {
+    id: 'm96', group: 'early', tag: 'Tuần 6 · Đề GK',
+    question: 'Mỗi email là thư rác với xác suất 0,2, độc lập. X là số thư rác trong 10 email. Lệnh SciPy nào tính <strong>P(X &le; 1)</strong>?',
+    options: [
+      'stats.binom.cdf(1, n=10, p=0.2)',
+      'stats.binom.sf(1, n=10, p=0.2)',
+      'stats.binom.pmf(1, n=10, p=0.2)',
+      'stats.binom.cdf(1, n=10, p=0.8)'
+    ],
+    answer: 0,
+    explanation: 'Hàm <code class="inline-code">cdf(k)</code> trả về xác suất tích lũy P(X &le; k), với X ~ Binomial(10, 0,2).'
+  },
+  {
+    id: 'm97', group: 'early', tag: 'Tuần 2 · Đề GK',
+    question: 'Cho khung dữ liệu <code class="inline-code">srv</code>:<table class="data-table"><tr><th>id</th><th>type</th><th>cpu</th><th>slow</th></tr><tr><td>1</td><td>A</td><td>55</td><td>True</td></tr><tr><td>2</td><td>A</td><td>40</td><td>False</td></tr><tr><td>3</td><td>A</td><td>70</td><td>False</td></tr><tr><td>4</td><td>B</td><td>45</td><td>True</td></tr><tr><td>5</td><td>B</td><td>80</td><td>False</td></tr><tr><td>6</td><td>B</td><td>90</td><td>True</td></tr></table>Hàng <strong>B</strong> trong kết quả của đoạn mã sau là gì?<pre class="code-block">(srv.query("cpu >= 50")\n    .groupby("type")\n    .agg(n=("slow", "size"), p_slow=("slow", "mean")))</pre>',
+    options: ['n = 2, p_slow = 0.5', 'n = 2, p_slow = 1.0', 'n = 3, p_slow &approx; 0.667', 'n = 1, p_slow = 0.5'],
+    answer: 0,
+    explanation: 'Sau khi lọc <code class="inline-code">cpu >= 50</code>, nhóm B còn id 5 (False) và id 6 (True) nên n = 2 và p_slow = 1/2 = <strong>0,5</strong>.'
+  },
+  {
+    id: 'm98', group: 'early', tag: 'Tuần 2 · Đề GK',
+    question: 'Một mẫu n = 10 có trung bình 50 và độ lệch chuẩn mẫu s = 6. Thêm quan sát thứ 11 có giá trị đúng bằng 50. Trung bình và SD mẫu mới là bao nhiêu?',
+    options: [
+      'Trung bình 50; SD &approx; 5,69',
+      'Trung bình &approx; 45,45; SD &approx; 5,69',
+      'Trung bình 50; SD = 6',
+      'Trung bình 50; SD &approx; 6,32'
+    ],
+    answer: 0,
+    explanation: 'Thêm đúng trung bình giữ nguyên trung bình = 50 và không tăng tổng bình phương độ lệch (9 &times; 36 = 324). SD mới = &radic;(324/10) &approx; <strong>5,69</strong>.'
+  },
+  {
+    id: 'm99', group: 'early', tag: 'Tuần 5 · Đề GK',
+    question: 'Mỗi máy ảnh vượt qua kiểm tra với xác suất 0,8, độc lập. Số máy ảnh <strong>nhỏ nhất</strong> cần kiểm tra để xác suất có ít nhất một máy không vượt qua đạt tối thiểu 95% là bao nhiêu?',
+    options: ['14', '15', '5', '13'],
+    answer: 0,
+    explanation: '1 &minus; 0,8<sup>n</sup> &ge; 0,95 &hArr; 0,8<sup>n</sup> &le; 0,05. Ta có 0,8<sup>13</sup> &approx; 0,0550 và 0,8<sup>14</sup> &approx; 0,0440 &rArr; n<sub>min</sub> = <strong>14</strong>.'
+  },
+  {
+    id: 'm100', group: 'early', tag: 'Tuần 4 · Đề GK',
+    question: 'Một sinh viên chạy <code class="inline-code">m = smf.ols("Poverty ~ Graduates", data=poverty).fit()</code> và nhận được <code class="inline-code">Intercept = 64.7960</code>, <code class="inline-code">Graduates = -0.6215</code>. Bang Rhode Island có <code class="inline-code">Graduates = 81.0</code> và <code class="inline-code">Poverty = 10.3</code>. Phần dư của bang này xấp xỉ bao nhiêu?',
+    options: ['&approx; -4,2', '&approx; 4,2', '&approx; -14,5', '&approx; 14,5'],
+    answer: 0,
+    explanation: 'y&#770; = 64,7960 &minus; 0,6215(81,0) &approx; 14,45. Phần dư e = y &minus; y&#770; = 10,3 &minus; 14,45 &approx; <strong>&minus;4,2</strong>.'
+  },
+  {
+    id: 'm101', group: 'early', tag: 'Tuần 2 · Đề GK',
+    question: 'Dữ liệu (n = 12): 2, 5, 6, 7, 7, 8, 9, 10, 11, 12, 13, 30. Quy ước: với n chẵn, Q<sub>1</sub> và Q<sub>3</sub> là trung vị của hai nửa dữ liệu; boxplot dùng hàng rào Q<sub>1</sub> &minus; 1,5&middot;IQR và Q<sub>3</sub> + 1,5&middot;IQR. <strong>Đầu râu trên</strong> của boxplot nằm ở giá trị nào?',
+    options: ['13', '19', '30', '11,5'],
+    answer: 0,
+    explanation: 'Q<sub>1</sub> = 6,5; Q<sub>3</sub> = 11,5; IQR = 5; hàng rào trên = 11,5 + 7,5 = 19. Giá trị 30 là ngoại lai, nên đầu râu trên dừng ở điểm hợp lệ lớn nhất là <strong>13</strong>.'
+  },
+  {
+    id: 'm102', group: 'early', tag: 'Tuần 5 · Đề GK',
+    question: 'Thiết bị được mã hóa theo bảo hành (1 = còn, 0 = hết) và mức bảo trì N (nhẹ), T (trung bình), G (nghiêm trọng), ví dụ "1T". Gọi A là biến cố "cần bảo trì nghiêm trọng", B là biến cố "hết bảo hành". Biến cố A &cup; B gồm bao nhiêu kết quả?',
+    options: ['4', '2', '6', '3'],
+    answer: 0,
+    explanation: 'A = {1G, 0G}, B = {0N, 0T, 0G} &rArr; A &cup; B = {1G, 0N, 0T, 0G} gồm <strong>4</strong> kết quả.'
+  },
+  {
+    id: 'm103', group: 'early', tag: 'Tuần 7 · Đề GK',
+    question: 'Xét đoạn mã:<pre class="code-block">x = np.array([0, 1, 2, 3, 4])\np = np.array([0.2, 0.2, 0.2, 0.2, 0.2])\nprint(np.sum(x * p))</pre>Giá trị in ra là bao nhiêu?',
+    options: ['2', '1', '10', '2,5'],
+    answer: 0,
+    explanation: 'Biểu thức tính kỳ vọng E(X) = &sum; x<sub>i</sub>p<sub>i</sub> = (0 + 1 + 2 + 3 + 4) &times; 0,2 = <strong>2</strong>.'
+  },
+  {
+    id: 'm104', group: 'early', tag: 'Tuần 3 · Đề GK',
+    question: 'Để xem phân phối của biến số <code class="inline-code">body_mass_g</code> trong <code class="inline-code">penguins</code>, đoạn mã <code class="inline-code">plotnine</code> nào phù hợp nhất?',
+    options: [
+      'ggplot(penguins, aes(x="body_mass_g")) + geom_histogram(binwidth=250)',
+      'ggplot(penguins, aes(x="body_mass_g")) + geom_bar()',
+      'ggplot(penguins, aes(x="species", y="body_mass_g")) + geom_line()',
+      'ggplot(penguins, aes(x="body_mass_g", y="body_mass_g")) + geom_point()'
+    ],
+    answer: 0,
+    explanation: '<code class="inline-code">body_mass_g</code> là biến số liên tục nên cần dùng <code class="inline-code">geom_histogram(...)</code> để xem phân phối.'
+  },
+  {
+    id: 'm105', group: 'early', tag: 'Tuần 2 · Đề GK',
+    question: 'Bảng Lending Club (10.000 hồ sơ vay):<table class="data-table"><tr><th>Kiểu hồ sơ</th><th>Thuê nhà</th><th>Có thế chấp</th><th>Sở hữu</th><th>Tổng</th></tr><tr><td>Joint</td><td>362</td><td>950</td><td>183</td><td>1495</td></tr><tr><td>Individual</td><td>3496</td><td>3839</td><td>1170</td><td>8505</td></tr><tr><td>Tổng</td><td>3858</td><td>4789</td><td>1353</td><td>10000</td></tr></table>Tỷ lệ người thuê nhà <strong>trong nhóm hồ sơ Joint</strong> là bao nhiêu?',
+    options: ['&approx; 24,2%', '&approx; 41,1%', '&approx; 9,4%', '&approx; 3,6%'],
+    answer: 0,
+    explanation: 'Chia cho tổng hàng Joint: 362 / 1495 &approx; 0,2421 = <strong>24,2%</strong>.'
+  },
+  {
+    id: 'm106', group: 'early', tag: 'Tuần 5 · Đề GK',
+    question: 'Hộp I có 6 bi đỏ, 4 bi xanh; hộp II có 7 bi đỏ, 3 bi xanh. Lấy ngẫu nhiên một viên từ hộp I bỏ sang hộp II, rồi lấy ngẫu nhiên một viên từ hộp II bỏ về hộp I. Xác suất số bi mỗi màu trong hộp I trở lại như ban đầu là bao nhiêu?',
+    options: ['&approx; 0,582', '0,52', '&approx; 0,145', '&approx; 0,436'],
+    answer: 0,
+    explanation: 'Số bi giữ nguyên khi hai lần chuyển cùng màu: (6/10)(8/11) + (4/10)(4/11) = 64/110 &approx; <strong>0,582</strong>.'
+  },
+  {
+    id: 'm107', group: 'early', tag: 'Tuần 5 · Đề GK',
+    question: 'Một bình có 6 bi trắng và 9 bi đen. Rút lần lượt 4 viên <strong>không hoàn lại</strong>. Xác suất <strong>hai viên đầu trắng và hai viên cuối đen</strong> là bao nhiêu?',
+    options: ['&approx; 0,066', '&approx; 0,396', '&approx; 0,096', '&approx; 0,026'],
+    answer: 0,
+    explanation: 'Xét đúng thứ tự (T, T, Đ, Đ): (6/15)(5/14)(9/13)(8/12) = 6/91 &approx; <strong>0,066</strong> (khác với 0,396 là không xét thứ tự).'
+  },
+  {
+    id: 'm108', group: 'early', tag: 'Tuần 6 · Đề GK',
+    question: 'Một lô 40 sản phẩm có 6 sản phẩm không đạt chuẩn. Chọn ngẫu nhiên 5 sản phẩm không hoàn lại. Xác suất có <strong>đúng 1 sản phẩm không đạt chuẩn</strong> xấp xỉ bao nhiêu?',
+    options: ['&approx; 0,423', '&approx; 0,577', '&approx; 0,392', '&approx; 0,150'],
+    answer: 0,
+    explanation: 'Phân phối siêu bội: P(X = 1) = [C(6, 1)&middot;C(34, 4)] / C(40, 5) = 278.256 / 658.008 &approx; <strong>0,423</strong>.'
+  },
+  {
+    id: 'm109', group: 'early', tag: 'Tuần 7 · Đề GK',
+    question: 'So sánh X ~ Binomial(20; 0,3) với Y ~ siêu bội (N = 30 phần tử, K = 6 phần tử mang đặc tính, cỡ mẫu n = 5). Phát biểu nào đúng?',
+    options: [
+      'E(X) = 6, Var(X) = 4,2; E(Y) = 1, Var(Y) &approx; 0,690',
+      'E(X) = 6, Var(X) = 6; E(Y) = 1, Var(Y) = 1',
+      'E(X) = 6, Var(X) = 4,2; E(Y) = 6, Var(Y) &approx; 0,690',
+      'E(X) = 6, Var(X) = 4,2; E(Y) = 1, Var(Y) = 0,8'
+    ],
+    answer: 0,
+    explanation: 'E(X) = 20(0,3) = 6, Var(X) = 6(0,7) = 4,2. Với Y: E(Y) = 5(6/30) = 1, Var(Y) = 5(0,2)(0,8)(25/29) = 20/29 &approx; <strong>0,690</strong>.'
   }
 ];
