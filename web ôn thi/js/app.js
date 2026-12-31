@@ -11,6 +11,8 @@ const EXAM_QUOTAS = [
   { key: 'w9_12', label: 'T9-12', count: 7 },
   { key: 'w13_15', label: 'T13-15', count: 7 }
 ];
+const ESSAY_SAMPLE_WEIGHT = 4;
+const ESSAY_OTHER_WEIGHT = 1;
 
 const state = {
   mode: 'exam',            // 'exam' | 'practice'
@@ -340,6 +342,47 @@ function pickWithoutImmediateRepeat(pool, count, prevIdsSet) {
   return picked;
 }
 
+function isSampleEssay(e) {
+  return /Mẫu\s+\d/i.test(String(e && e.tag ? e.tag : ''));
+}
+
+function getEssayWeight(e) {
+  return isSampleEssay(e) ? ESSAY_SAMPLE_WEIGHT : ESSAY_OTHER_WEIGHT;
+}
+
+function pickWeightedSample(pool, count, getWeight) {
+  const remaining = [...pool];
+  const picked = [];
+  while (picked.length < count && remaining.length > 0) {
+    const totalWeight = remaining.reduce((sum, item) => sum + Math.max(0, getWeight(item)), 0);
+    let idx = 0;
+    if (totalWeight <= 0) {
+      idx = Math.floor(Math.random() * remaining.length);
+    } else {
+      let r = Math.random() * totalWeight;
+      for (let i = 0; i < remaining.length; i++) {
+        r -= Math.max(0, getWeight(remaining[i]));
+        if (r <= 0) {
+          idx = i;
+          break;
+        }
+      }
+    }
+    picked.push(remaining.splice(idx, 1)[0]);
+  }
+  return picked;
+}
+
+function pickWeightedWithoutImmediateRepeat(pool, count, prevIdsSet, getWeight) {
+  const fresh = pool.filter(item => !prevIdsSet.has(item.id));
+  const seen = pool.filter(item => prevIdsSet.has(item.id));
+  const picked = pickWeightedSample(fresh, count, getWeight);
+  if (picked.length < count) {
+    picked.push(...pickWeightedSample(seen, count - picked.length, getWeight));
+  }
+  return picked;
+}
+
 function hydrateMcqFromBanks(q) {
   const qLatexMap = typeof QUESTIONS_LATEX !== 'undefined' ? QUESTIONS_LATEX : {};
   const expLatexMap = typeof LATEX_EXPLANATIONS !== 'undefined' ? LATEX_EXPLANATIONS : {};
@@ -417,11 +460,11 @@ function generateNewExam() {
   state.reviewFilter = 'all';
   state.currentMcqs = shuffleArray(pickedMcqs).map(hydrateMcqFromBanks);
 
-  // Rút 1 câu tự luận từ mỗi nhóm (5 nhóm, tổng 5 câu), ưu tiên câu khác đề trước
+  // Rút 1 câu tự luận từ mỗi nhóm (5 nhóm, tổng 5 câu), ưu tiên câu gắn Mẫu ôn thi hơn câu cũ và tránh lặp đề liền trước
   const essays = [];
   for (let g = 1; g <= 5; g++) {
     const groupPool = ESSAY_BANK.filter(e => e.group === g);
-    const chosen = pickWithoutImmediateRepeat(groupPool, 1, state.lastExamEssayIds);
+    const chosen = pickWeightedWithoutImmediateRepeat(groupPool, 1, state.lastExamEssayIds, getEssayWeight);
     if (chosen.length > 0) essays.push(hydrateEssayFromBanks(chosen[0]));
   }
   state.currentEssays = essays;
