@@ -575,5 +575,149 @@ bill_length_mm        1.083</pre>Dự đoán chiều dài cánh bơi của một
   <li>Trên $5$ quan sát có khối lượng thật (kg): $[3,\ 5,\ 4,\ 6,\ 7]$, Mô hình A dự đoán $[2{,}6;\ 5{,}4;\ 4{,}3;\ 5{,}5;\ 7{,}2]$ và Mô hình B dự đoán $[4,\ 5,\ 5,\ 5,\ 6]$. Tính $\text{RSS}$ của mỗi mô hình, $\text{TSS}$ và $R^2$ tương ứng.</li>
   <li>Bảng RMSE (giây) các mô hình đa thức trên tập huấn luyện và tập ngoài mẫu ($100$ quan sát): Bậc $1$ ($0{,}80 / 0{,}84$), Bậc $2$ ($0{,}41 / 0{,}47$), Bậc $4$ ($0{,}22 / 0{,}25$), Bậc $8$ ($0{,}09 / 1{,}90$), Bậc $12$ ($0{,}02 / 9{,}70$). Xác định bước tăng bậc đầu tiên biểu hiện quá khớp và tính $\text{RSS}$ ngoài mẫu của bậc $4$ và bậc $8$.</li>
 </ol>`
+  },
+  e16: {
+    title: String.raw`Tỷ lệ có điều kiện học bổng và so sánh phương sai mẫu hai máy`,
+    prompt: String.raw`<ol class="list-decimal pl-5 space-y-1">
+  <li>Một khoa xét học bổng hai chương trình: Chương trình A ($72$ được, $48$ không được); Chương trình B ($98$ được, $182$ không được). Tính tỷ lệ được học bổng trong từng chương trình, tỷ lệ hồ sơ thuộc A trong số người <strong>được</strong> học bổng, và tỷ lệ được chung giả định hai chương trình có số hồ sơ bằng nhau.</li>
+  <li>Năm phép đo nhiệt độ ($^\circ\text{C}$) của hai máy: Máy A ($68,\ 70,\ 71,\ 72,\ 74$); Máy B ($62,\ 64,\ 66,\ 80,\ 88$). Với từng máy, tính trung bình, trung vị, tổng bình phương độ lệch ($\text{SS}$) và phương sai mẫu $s^2$ (ghi rõ đơn vị). Máy nào ổn định hơn?</li>
+</ol>`
+  },
+  e17: {
+    title: String.raw`Đánh giá phóng đại do cắt trục và tương quan Pearson với $y = x^2$`,
+    prompt: String.raw`<ol class="list-decimal pl-5 space-y-1">
+  <li>Doanh thu hai năm là $98$ và $102$ tỷ đồng. Một báo cáo vẽ biểu đồ cột có đáy trục tung tại $97$ tỷ đồng. Tính phần trăm tăng doanh thu thực tế, tỷ số chiều cao nhìn thấy năm $2$ so với năm $1$ khi đáy ở $97$ tỷ, và tìm giới hạn dưới $h < 98$ để cột năm $2$ cao gấp đúng $3$ lần cột năm $1$.</li>
+  <li>Cho $5$ điểm với $x = -2,\ -1,\ 0,\ 1,\ 2$ và $y = x^2$. Tính hệ số tương quan Pearson $r$ của cả $5$ điểm, lập đường hồi quy tuyến tính $\hat{y}$ theo $x$, và tính $S_{xy}$ khi chỉ giữ $3$ điểm có $x \ge 0$.</li>
+</ol>`
+  },
+  e18: {
+    title: String.raw`Lập và giải hệ phương trình chuẩn cho hồi quy có biến chỉ báo`,
+    prompt: String.raw`Bốn cuốn sách ($x$: thể tích tính theo $100\text{ cm}^3$; $y$: khối lượng tính theo $100\text{ g}$; $D = 1$ bìa cứng, $D = 0$ bìa mềm):
+<table class="data-table">
+  <tr><th>Cuốn</th><th>$x$</th><th>$y$</th><th>Bìa ($D$)</th></tr>
+  <tr><td>I</td><td>$1$</td><td>$2$</td><td>Mềm ($0$)</td></tr>
+  <tr><td>II</td><td>$3$</td><td>$4$</td><td>Mềm ($0$)</td></tr>
+  <tr><td>III</td><td>$1$</td><td>$3$</td><td>Cứng ($1$)</td></tr>
+  <tr><td>IV</td><td>$3$</td><td>$9$</td><td>Cứng ($1$)</td></tr>
+</table>
+<ol class="list-decimal pl-5 space-y-1">
+  <li>Với mô hình $\hat{y} = a + bx + cD$, viết $4$ phần dư $e_i$ và thay vào $3$ điều kiện bình phương tối thiểu ($\sum e_i = 0,\ \sum x_i e_i = 0,\ \sum D_i e_i = 0$) để lập hệ $3$ phương trình.</li>
+  <li>Giải hệ tìm $a,\ b,\ c$; viết đường dự đoán riêng cho bìa mềm và bìa cứng; diễn giải hệ số $c$ bằng gam; tính $\text{SSE}$ của mô hình chung.</li>
+  <li>Khớp riêng một đường thẳng qua $2$ điểm của từng loại bìa và so sánh hệ số góc, $\text{SSE}$ với mô hình chung.</li>
+</ol>`
+  },
+  e19: {
+    title: String.raw`Bảng liên hợp kiểm tra độc lập/xung khắc và cây xác suất có/không hoàn lại`,
+    prompt: String.raw`<ol class="list-decimal pl-5 space-y-1">
+  <li>Trong $100$ mối hàn, người A đánh dấu $20$, người B đánh dấu $30$ và cả hai cùng đánh dấu $6$. Lập bảng $2 \times 2$, tính xác suất một mối hàn được đúng $1$ người đánh dấu, và xét xem A, B có độc lập hay xung khắc không. Nếu không có mối hàn nào bị đánh dấu kép thì kết luận thế nào?</li>
+  <li>Một hộp có $6$ bi trắng và $9$ bi đen. Rút liên tiếp $2$ bi <strong>không hoàn lại</strong>: tính xác suất có đúng $1$ bi trắng và $P(2\text{ bi trắng} \mid \text{ít nhất } 1\text{ bi trắng})$. Lặp lại phép tính nếu <strong>có hoàn lại</strong>.</li>
+</ol>`
+  },
+  e20: {
+    title: String.raw`Xác suất toàn phần và công thức Bayes theo tham số $d$`,
+    prompt: String.raw`Kho có $20$ phiếu cấu hình ($d$ là số nguyên từ $0$ đến $9$). Chọn ngẫu nhiên $1$ phiếu rồi kiểm tra $1$ linh kiện theo nguồn ghi trên phiếu:
+<table class="data-table">
+  <tr><th>Nguồn</th><th>Số phiếu</th><th>Xác suất phát hiện lỗi</th></tr>
+  <tr><td>A</td><td>$d + 1$</td><td>$\frac{1}{2}$</td></tr>
+  <tr><td>B</td><td>$9$</td><td>$\frac{1}{3}$</td></tr>
+  <tr><td>C</td><td>$10 - d$</td><td>$\frac{1}{4}$</td></tr>
+</table>
+<ol class="list-decimal pl-5 space-y-1">
+  <li>Gọi $F$ là biến cố phát hiện lỗi. Tính xác suất ba biến cố xung khắc $A \cap F,\ B \cap F,\ C \cap F$ theo $d$.</li>
+  <li>Tính $P(F)$ và xác suất hậu nghiệm $P(A \mid F)$ theo $d$.</li>
+  <li>Tìm tất cả giá trị nguyên $d \in \{0, \dots, 9\}$ sao cho $P(A \mid F) > P(C \mid F)$. Giải thích vì sao có thể so sánh trực tiếp hai tử số.</li>
+</ol>`
+  },
+  e21: {
+    title: String.raw`Phân phối của max hai xúc xắc và so sánh phân phối đều với chuẩn`,
+    prompt: String.raw`<ol class="list-decimal pl-5 space-y-1">
+  <li>Gieo hai xúc xắc $6$ mặt cân đối độc lập; gọi $M$ là giá trị lớn nhất của hai mặt. Lập bảng CDF $F_M(k) = P(M \le k)$ và PMF $P(M = k)$ với $k = 1, \dots, 6$. Tính $P(2 < M \le 5)$ và $P(M = 5 \mid M \le 5)$.</li>
+  <li>Hai dây chuyền đều có trung bình $10$ giây: A $\sim \text{Uniform}[8, 12]$, B $\sim \mathcal{N}(10, 1^2)$. Cho $\Phi(1) = 0{,}8413$ và $\Phi(2) = 0{,}9772$. Tính $P(X > 11)$, $P(X > 12)$ và $P(9 \le X \le 11)$ cho mỗi dây chuyền; đánh giá xem dây chuyền nào đạt yêu cầu ít nhất $70\%$ lượt nằm trong $[9, 11]$.</li>
+</ol>`
+  },
+  e22: {
+    title: String.raw`Thống kê mô tả, xác suất có điều kiện và PMF rút thẻ không hoàn lại`,
+    prompt: String.raw`Bảng ghi số phút gián đoạn dịch vụ mỗi ngày:
+<table class="data-table">
+  <tr><th>Số phút</th><td>$0$</td><td>$1$</td><td>$2$</td><td>$3$</td><td>$4$</td><td>$5$</td></tr>
+  <tr><th>Số ngày</th><td>$5$</td><td>$2$</td><td>$2$</td><td>$1$</td><td>$0$</td><td>$2$</td></tr>
+</table>
+<ol class="list-decimal pl-5 space-y-1">
+  <li>Tính cỡ mẫu $n$, trung vị và trung bình số phút gián đoạn mỗi ngày (kể cả ngày $0$ phút).</li>
+  <li>Chọn ngẫu nhiên $1$ ngày: tính $P(X \ge 2)$ và $P(X \ge 2 \mid X > 0)$.</li>
+  <li>Tạo mỗi ngày $1$ thẻ và thêm <strong>$d$ thẻ mới</strong> ghi $0$ phút. Rút ngẫu nhiên $2$ thẻ không hoàn lại; gọi $K$ là số thẻ ghi $\ge 2$ phút. Lập PMF của $K$ theo $d$, kiểm tra tổng bằng $1$ và tính $F_K(1)$.</li>
+</ol>`
+  },
+  e23: {
+    title: String.raw`Lập KTC $t$ từ bảng tần số và phân tích khoảng bootstrap phân vị`,
+    prompt: String.raw`<ol class="list-decimal pl-5 space-y-1">
+  <li>Khối lượng (g) của mẫu chuột từ tổng thể chuẩn: $20$ ($1$ con), $22$ ($2$ con), $24$ ($4$ con), $26$ ($2$ con), $28$ ($1$ con). Cho $t_{0{,}025;\,9} = 2{,}262$ và $\sqrt{8/15} \approx 0{,}730$. Tính $n$, trung bình mẫu, phương sai mẫu $s^2$ và lập KTC $95\%$ cho trung bình tổng thể.</li>
+  <li>Từ $8$ lượt đo độc lập có $\bar{x} = 5{,}8\text{ s}$, trung vị $5{,}1\text{ s}$, bảng bootstrap cho: Trung bình ($\text{SE} = 0{,}8$; KTC $95\%$: $[4{,}5;\ 7{,}7]$); Trung vị ($\text{SE} = 0{,}6$; KTC $95\%$: $[4{,}1;\ 6{,}4]$). Tính độ rộng toàn khoảng và khoảng cách hai phía quanh thống kê gốc cho từng tham số; xác định khoảng nào đối xứng.</li>
+</ol>`
+  },
+  e24: {
+    title: String.raw`Khoảng tin cậy tỷ lệ, cỡ mẫu tối thiểu và so sánh độ rộng $3$ nhóm`,
+    prompt: String.raw`<ol class="list-decimal pl-5 space-y-1">
+  <li>Mẫu ngẫu nhiên đơn $n = 500$ có $135$ trả lời Có, $365$ Không. Cho $\sqrt{0{,}27 \cdot 0{,}73 / 500} \approx 0{,}01985$ và $1{,}96^2 \cdot 0{,}27 \cdot 0{,}73 / 0{,}03^2 \approx 841{,}31$. Kiểm tra điều kiện xấp xỉ chuẩn, lập KTC $95\%$ cho tỷ lệ Có ($z = 1{,}96$), suy ra KTC cho tỷ lệ Không, và tính cỡ mẫu tối thiểu để biên sai số không quá $0{,}03$.</li>
+  <li>Ba nhóm cùng quan sát $\hat{p} = 0{,}25$: A ($n = 400,\ 95\%,\ z = 1{,}96$), B ($n = 1600,\ 95\%,\ z = 1{,}96$), C ($n = 1600,\ 99\%,\ z = 2{,}576$). Cho $\sqrt{3} \approx 1{,}732$. Tính $\text{SE}$ và tỷ số độ rộng $\text{B}/\text{A},\ \text{C}/\text{B}$; tìm cỡ mẫu để biên sai số bằng $\frac{1}{3}$ của A ở mức $95\%$.</li>
+</ol>`
+  },
+  e25: {
+    title: String.raw`Kiểm định $z$ một phía cho tỷ lệ và tìm ngưỡng số ca tối thiểu`,
+    prompt: String.raw`Nhóm thiết kế muốn biết tỷ lệ hoàn tất có vượt $60\%$ hay không. Trong mẫu ngẫu nhiên $n = 200$ người độc lập, có $130$ người hoàn tất. Cho $\sqrt{48} \approx 6{,}93$ và ngưỡng tới hạn một phía mức $5\%$ là $z_{0{,}05} = 1{,}645$.
+<ol class="list-decimal pl-5 space-y-1 mt-2">
+  <li>Tính tỷ lệ mẫu $\hat{p}$, kiểm tra điều kiện xấp xỉ chuẩn dưới $H_0: p = 0{,}60$ và tính sai số chuẩn $\text{SE}_0$.</li>
+  <li>Viết $H_0,\ H_A$, tính thống kê $z$ và kết luận theo ngữ cảnh ở mức ý nghĩa $5\%$.</li>
+  <li>Giữ nguyên $n = 200$, tìm số người hoàn tất $k$ nhỏ nhất để bác bỏ $H_0$ theo cùng quy tắc.</li>
+</ol>`
+  },
+  e26: {
+    title: String.raw`Đánh giá ba giả định nhân quả và lập bảng tuân thủ $2 \times 2$`,
+    prompt: String.raw`<ol class="list-decimal pl-5 space-y-1">
+  <li>Trường quy định sinh viên năm nhất chỉ học phương pháp mới; các năm sau tự chọn; động cơ học tập không được đo; tài liệu nhóm mới được chia sẻ sang nhóm cũ. Xác định từng giả định nhân quả bị đe dọa (positivity, ignorability, SUTVA) và giải thích ngắn gọn. Nếu một năm học chỉ có $5$ SV và tình cờ cả $5$ chọn cùng $1$ cách, có kết luận được vi phạm positivity trong tổng thể không?</li>
+  <li>Có $80$ SV được bốc thăm ngẫu nhiên $40$ vào nhóm mới, $40$ vào nhóm cũ. Có $5$ SV được gán mới tự chuyển sang cũ ($40$ SV gán cũ đều tuân thủ). Lập bảng $2 \times 2$ (được gán $\times$ thực dùng) và giải thích vì sao so sánh theo nhóm thực dùng làm mất lợi thế ngẫu nhiên hóa.</li>
+</ol>`
+  },
+  e27: {
+    title: String.raw`Ước lượng tác động trung bình trong thí nghiệm phân khối và ngoại suy`,
+    prompt: String.raw`Mỗi lớp có $30$ sinh viên; các lớp chia thành hai khối theo điểm đầu vào. Trong mỗi khối, nửa số lớp được gán ngẫu nhiên học cách mới (số liệu là điểm TB từng lớp):
+<table class="data-table">
+  <tr><th>Khối</th><th>Điểm các lớp mới</th><th>Điểm các lớp cũ</th></tr>
+  <tr><td>Cao</td><td>$84,\ 86$</td><td>$80,\ 82$</td></tr>
+  <tr><td>Thấp</td><td>$72,\ 74,\ 76$</td><td>$66,\ 68,\ 70$</td></tr>
+</table>
+<ol class="list-decimal pl-5 space-y-1">
+  <li>Xác định đơn vị phân bổ, đơn vị đo và tổng số lớp. Tính chênh lệch (mới trừ cũ) trong mỗi khối.</li>
+  <li>Ước lượng tác động trung bình cho toàn bộ sinh viên tham gia (dùng tỷ trọng sinh viên từng khối) và so sánh với trung bình cộng không trọng số của hai chênh lệch.</li>
+  <li>Giả sử tác động trong từng khối không đổi, tính lại tác động trung bình cho một quần thể mới có $70\%$ sinh viên khối cao và giải thích vì sao khác ý $2$.</li>
+</ol>`
+  },
+  e28: {
+    title: String.raw`Đánh giá hiệu lực nội tại/bên ngoài và tính $\text{OR}$ nghiên cứu bệnh–chứng`,
+    prompt: String.raw`<ol class="list-decimal pl-5 space-y-1">
+  <li>Hai thiết kế đánh giá phương pháp dạy: Thiết kế A ($8$ lớp tự nguyện, mỗi lớp $30$ SV, bốc thăm $4$ lớp mới / $4$ lớp cũ); Thiết kế B ($8$ lớp chọn ngẫu nhiên toàn trường, giảng viên tự chọn phương pháp). So sánh hiệu lực nội tại và hiệu lực bên ngoài; ở A có bao nhiêu điểm quan sát và bao nhiêu đơn vị phân bổ?</li>
+  <li>Nghiên cứu bệnh–chứng ghi nhận $40$ ca bệnh ($24$ từng phơi nhiễm bụi) và $80$ người chứng ($24$ từng phơi nhiễm bụi). Lập bảng $2 \times 2$, tính tỷ số odds ($\text{OR}$) và giải thích $\text{OR}$ thay đổi thế nào nếu nhân đôi số người chứng ở cả hai mức phơi nhiễm.</li>
+</ol>`
+  },
+  e29: {
+    title: String.raw`Tính tương quan, hồi quy và kiểm định $t$ từ bảng tần số`,
+    prompt: String.raw`Bảng tần số điểm tốt nghiệp $x$ và lương $y$ (triệu đồng/tháng) của $12$ người chọn độc lập (cho $\sqrt{10/39} \approx 0{,}506$ và $t_{0{,}025;\,10} = 2{,}228$):
+<table class="data-table">
+  <tr><th>$x$</th><td>$2$</td><td>$2$</td><td>$4$</td><td>$4$</td></tr>
+  <tr><th>$y$</th><td>$10$</td><td>$14$</td><td>$10$</td><td>$14$</td></tr>
+  <tr><th>Số người</th><td>$3$</td><td>$1$</td><td>$1$</td><td>$7$</td></tr>
+</table>
+<ol class="list-decimal pl-5 space-y-1">
+  <li>Tính $\bar{x},\ \bar{y},\ S_{xx},\ S_{yy},\ S_{xy}$ trên cả $12$ người và suy ra hệ số tương quan Pearson $r$.</li>
+  <li>Lập phương trình đường hồi quy bình phương tối thiểu $\hat{y} = b_0 + b_1 x$ và dự đoán lương khi $x = 3$.</li>
+  <li>Kiểm định hai phía $H_0: \rho = 0$ ở mức $5\%$ bằng $t = r\sqrt{\frac{n - 2}{1 - r^2}}$. Nêu cỡ mẫu $n$, quyết định và kết luận.</li>
+</ol>`
+  },
+  e30: {
+    title: String.raw`Đơn vị quan sát, số hàng bảng dữ liệu và GPA trung bình có trọng số`,
+    prompt: String.raw`<ol class="list-decimal pl-5 space-y-1">
+  <li>Đo thời gian phản xạ của $40$ người ở $3$ mức nhiệt ($20,\ 24,\ 28\,^\circ\text{C}$). Thực tế mỗi người có $5$ lượt ở $20\,^\circ\text{C}$, $5$ lượt ở $24\,^\circ\text{C}$ và $4$ lượt ở $28\,^\circ\text{C}$. Nêu cấu trúc khung dữ liệu (mỗi hàng $1$ lượt đo), tính số hàng của khung dữ liệu và số hàng của bảng tóm tắt theo cặp (người, mức nhiệt). Giải thích vì sao TB trực tiếp tất cả lượt đo khác với TB có trọng số bằng nhau theo $3$ mức nhiệt.</li>
+  <li>Một trường thu khảo sát tự nguyện về GPA: Dưới $8$ giờ/tuần ($80$ SV, TB $2{,}7$); $8$–$15$ giờ ($100$ SV, TB $3{,}0$); Trên $15$ giờ ($60$ SV, TB $3{,}2$). Tính GPA trung bình chung theo trọng số, viết $1$ khẳng định mô tả, $1$ khẳng định liên hệ và giải thích vì sao chưa suy rộng được ra toàn trường.</li>
+</ol>`
   }
 };

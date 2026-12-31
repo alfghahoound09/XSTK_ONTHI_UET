@@ -1,5 +1,5 @@
 // =========================================================================
-// NGÂN HÀNG CÂU HỎI TỰ LUẬN (ESSAY_BANK - 15 CÂU: 5 NHÓM x 3 CÂU)
+// NGÂN HÀNG CÂU HỎI TỰ LUẬN (ESSAY_BANK - 30 CÂU: 5 NHÓM, 7/7/6/6/4)
 // Cấu trúc mỗi câu:
 //   id:       Mã duy nhất (vd: 'e01')
 //   group:    Số nhóm 1..5 (mỗi đề rút ngẫu nhiên 1 câu/nhóm × 0,8đ = 4,0đ)
@@ -386,6 +386,377 @@ const ESSAY_BANK = [
       <ul class="list-disc pl-5 space-y-1">
         <li>Bước tăng bậc đầu tiên huấn luyện giảm nhưng ngoài mẫu tăng là <strong>từ bậc 4 sang bậc 8</strong> (0,22 &rarr; 0,09 nhưng 0,25 &rarr; 1,90).</li>
         <li>RSS = n &times; RMSE<sup>2</sup>: Bậc 4 có RSS = 100 &times; 0,25<sup>2</sup> = <strong>6,25 giây<sup>2</sup></strong>; Bậc 8 có RSS = 100 &times; 1,90<sup>2</sup> = <strong>361 giây<sup>2</sup></strong>.</li>
+      </ul>`
+  },
+
+  // --- BỔ SUNG ĐỦ CÁC DẠNG MẪU ÔN THI CUỐI KỲ (e16 -> e30) ---
+  {
+    id: 'e16', group: 1, tag: 'Tuần 2 · Bảng tần số & Phương sai mẫu (Mẫu 2.1 & 2.2)',
+    title: 'Tỷ lệ có điều kiện học bổng và so sánh phương sai mẫu hai máy',
+    prompt: `<ol class="list-decimal pl-5 space-y-1">
+        <li>Một khoa xét học bổng hai chương trình: Chương trình A (72 được, 48 không được); Chương trình B (98 được, 182 không được). Tính tỷ lệ được học bổng trong từng chương trình, tỷ lệ hồ sơ thuộc A trong số người <strong>được</strong> học bổng, và tỷ lệ được chung giả định hai chương trình có số hồ sơ bằng nhau.</li>
+        <li>Năm phép đo nhiệt độ (&deg;C) của hai máy: Máy A (68, 70, 71, 72, 74); Máy B (62, 64, 66, 80, 88). Với từng máy, tính trung bình, trung vị, tổng bình phương độ lệch (SS) và phương sai mẫu s<sup>2</sup> (ghi rõ đơn vị). Máy nào ổn định hơn?</li>
+      </ol>`,
+    solution: `
+      <p class="mb-2"><strong>1. Bảng tần số học bổng (0,4đ):</strong></p>
+      <ul class="list-disc pl-5 mb-2 space-y-1">
+        <li>Tổng: A có 120 hồ sơ, B có 280 hồ sơ; được = 170, không = 230, cả khoa = 400.</li>
+        <li>Tỷ lệ được trong A: 72/120 = <strong>60%</strong>; trong B: 98/280 = <strong>35%</strong>.</li>
+        <li>Trong số được học bổng, tỷ lệ thuộc A: 72/170 = <strong>36/85</strong> (&approx; 42,35%).</li>
+        <li>Nếu hai chương trình bằng số hồ sơ: (0,60 + 0,35)/2 = <strong>47,5%</strong> (khác tỷ lệ chung gốc 170/400 = 42,5% do trọng số thay đổi).</li>
+      </ul>
+      <p><strong>2. So sánh phương sai mẫu (0,4đ):</strong></p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Máy A: TB = <strong>71 &deg;C</strong>, TV = <strong>71 &deg;C</strong>; SS<sub>A</sub> = 9 + 1 + 0 + 1 + 9 = <strong>20</strong>; s<sup>2</sup><sub>A</sub> = 20/4 = <strong>5 (&deg;C)<sup>2</sup></strong>.</li>
+        <li>Máy B: TB = <strong>72 &deg;C</strong>, TV = <strong>66 &deg;C</strong>; SS<sub>B</sub> = 100 + 64 + 36 + 64 + 256 = <strong>520</strong>; s<sup>2</sup><sub>B</sub> = 520/4 = <strong>130 (&deg;C)<sup>2</sup></strong>.</li>
+        <li>Kết luận: Máy A ổn định hơn vì phương sai mẫu nhỏ hơn nhiều (5 &lt; 130).</li>
+      </ul>`
+  },
+  {
+    id: 'e17', group: 1, tag: 'Tuần 3 & 4 · Cắt trục & Tương quan phi tuyến (Mẫu 3.1 & 4.3)',
+    title: 'Đánh giá phóng đại do cắt trục và tương quan Pearson với y = x²',
+    prompt: `<ol class="list-decimal pl-5 space-y-1">
+        <li>Doanh thu hai năm là 98 và 102 tỷ đồng. Một báo cáo vẽ biểu đồ cột có đáy trục tung tại 97 tỷ đồng. Tính phần trăm tăng doanh thu thực tế, tỷ số chiều cao nhìn thấy năm 2 so với năm 1 khi đáy ở 97 tỷ, và tìm giới hạn dưới h &lt; 98 để cột năm 2 cao gấp đúng 3 lần cột năm 1.</li>
+        <li>Cho 5 điểm với x = &minus;2, &minus;1, 0, 1, 2 và y = x<sup>2</sup>. Tính hệ số tương quan Pearson r của cả 5 điểm, lập đường hồi quy tuyến tính y&#770; theo x, và tính S<sub>xy</sub> khi chỉ giữ 3 điểm có x &ge; 0.</li>
+      </ol>`,
+    solution: `
+      <p class="mb-2"><strong>1. Biểu đồ cột cắt trục (0,4đ):</strong></p>
+      <ul class="list-disc pl-5 mb-2 space-y-1">
+        <li>Tăng thực tế: (102 &minus; 98)/98 = 4/98 = <strong>2/49 (&approx; 4,08%)</strong>.</li>
+        <li>Khi đáy ở 97 tỷ: chiều cao nhìn thấy là 1 và 5 &rArr; tỷ số = <strong>5</strong> (phóng đại mức tăng).</li>
+        <li>Để (102 &minus; h)/(98 &minus; h) = 3 &hArr; 102 &minus; h = 294 &minus; 3h &hArr; 2h = 192 &hArr; <strong>h = 96 tỷ đồng</strong>.</li>
+      </ul>
+      <p><strong>2. Quan hệ phi tuyến y = x<sup>2</sup> (0,4đ):</strong></p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>5 cặp (&minus;2, 4), (&minus;1, 1), (0, 0), (1, 1), (2, 4) có x&#772; = 0, y&#772; = 2.</li>
+        <li>S<sub>xy</sub> = (&minus;2)(2) + (&minus;1)(&minus;1) + 0(&minus;2) + 1(&minus;1) + 2(2) = <strong>0</strong> &rArr; <strong>r = 0</strong> (chỉ đo liên hệ tuyến tính, không chứng minh độc lập).</li>
+        <li>Đường hồi quy: b<sub>1</sub> = 0, b<sub>0</sub> = y&#772; = 2 &rArr; <strong>y&#770; = 2</strong> (phần dư tại x = 0 là &minus;2, tại x = 2 là +2).</li>
+        <li>Khi giữ 3 cặp (0, 0), (1, 1), (2, 4): x&#772; = 1, y&#772; = 5/3 &rArr; S<sub>xy</sub> = (&minus;1)(&minus;5/3) + 0(&minus;2/3) + 1(7/3) = 12/3 = <strong>4 &gt; 0</strong> (tương quan dương).</li>
+      </ul>`
+  },
+  {
+    id: 'e18', group: 1, tag: 'Tuần 4 · Hồi quy biến chỉ báo (Mẫu 4.2)',
+    title: 'Lập và giải hệ phương trình chuẩn cho hồi quy có biến chỉ báo',
+    prompt: `Bốn cuốn sách (x: thể tích tính theo 100 cm<sup>3</sup>; y: khối lượng tính theo 100 g; D = 1 bìa cứng, D = 0 bìa mềm):
+      <table class="data-table">
+        <tr><th>Cuốn</th><th>x</th><th>y</th><th>Bìa (D)</th></tr>
+        <tr><td>I</td><td>1</td><td>2</td><td>Mềm (0)</td></tr>
+        <tr><td>II</td><td>3</td><td>4</td><td>Mềm (0)</td></tr>
+        <tr><td>III</td><td>1</td><td>3</td><td>Cứng (1)</td></tr>
+        <tr><td>IV</td><td>3</td><td>9</td><td>Cứng (1)</td></tr>
+      </table>
+      <ol class="list-decimal pl-5 space-y-1">
+        <li>Với mô hình y&#770; = a + bx + cD, viết 4 phần dư e<sub>i</sub> và thay vào 3 điều kiện bình phương tối thiểu (&sum;e<sub>i</sub> = 0, &sum;x<sub>i</sub>e<sub>i</sub> = 0, &sum;D<sub>i</sub>e<sub>i</sub> = 0) để lập hệ 3 phương trình.</li>
+        <li>Giải hệ tìm a, b, c; viết đường dự đoán riêng cho bìa mềm và bìa cứng; diễn giải hệ số c bằng gam; tính SSE của mô hình chung.</li>
+        <li>Khớp riêng một đường thẳng qua 2 điểm của từng loại bìa và so sánh hệ số góc, SSE với mô hình chung.</li>
+      </ol>`,
+    solution: `
+      <p class="mb-2"><strong>1. Lập hệ 3 phương trình chuẩn (0,25đ):</strong></p>
+      <ul class="list-disc pl-5 mb-2 space-y-1">
+        <li>&sum;e<sub>i</sub> = 0 &hArr; <strong>4a + 8b + 2c = 18</strong>.</li>
+        <li>&sum;x<sub>i</sub>e<sub>i</sub> = 0 &hArr; <strong>8a + 20b + 4c = 44</strong>.</li>
+        <li>&sum;D<sub>i</sub>e<sub>i</sub> = 0 &hArr; <strong>2a + 4b + 2c = 12</strong>.</li>
+      </ul>
+      <p class="mb-2"><strong>2. Giải hệ và tính SSE (0,35đ):</strong></p>
+      <ul class="list-disc pl-5 mb-2 space-y-1">
+        <li>Trừ PT(3) khỏi PT(1): 2a + 4b = 6 &rArr; a + 2b = 3. Thay vào PT(1): 2c = 6 &rArr; <strong>c = 3</strong>.</li>
+        <li>Thay c = 3 vào PT(2): 8a + 20b = 32 &hArr; 2a + 5b = 8. Trừ (2a + 4b = 6) &rArr; <strong>b = 2</strong>, <strong>a = &minus;1</strong>.</li>
+        <li>Bìa mềm (D = 0): <strong>y&#770; = &minus;1 + 2x</strong>; Bìa cứng (D = 1): <strong>y&#770; = 2 + 2x</strong>.</li>
+        <li>Diễn giải c = 3: giữ cùng thể tích, sách bìa cứng được khớp nặng hơn bìa mềm khoảng <strong>300 g</strong>.</li>
+        <li>4 phần dư: (+1; &minus;1; &minus;1; +1) &rArr; <strong>SSE = 4</strong> (đơn vị (100 g)<sup>2</sup>).</li>
+      </ul>
+      <p><strong>3. Khớp riêng từng loại bìa (0,2đ):</strong> Bìa mềm qua (1, 2), (3, 4) có y = x + 1 (hệ số góc 1); bìa cứng qua (1, 3), (3, 9) có y = 3x (hệ số góc 3). Hai đường đi đúng qua 4 điểm nên <strong>SSE = 0</strong>. Mô hình chung buộc hai nhóm dùng chung hệ số góc b = 2 nên còn sai số (SSE = 4).</p>`
+  },
+  {
+    id: 'e19', group: 2, tag: 'Tuần 5 · Độc lập, xung khắc & Rút bi (Mẫu 5.1 & 5.2)',
+    title: 'Bảng liên hợp kiểm tra độc lập/xung khắc và cây xác suất có/không hoàn lại',
+    prompt: `<ol class="list-decimal pl-5 space-y-1">
+        <li>Trong 100 mối hàn, người A đánh dấu 20, người B đánh dấu 30 và cả hai cùng đánh dấu 6. Lập bảng 2&times;2, tính xác suất một mối hàn được đúng 1 người đánh dấu, và xét xem A, B có độc lập hay xung khắc không. Nếu không có mối hàn nào bị đánh dấu kép thì kết luận thế nào?</li>
+        <li>Một hộp có 6 bi trắng và 9 bi đen. Rút liên tiếp 2 bi <strong>không hoàn lại</strong>: tính xác suất có đúng 1 bi trắng và P(2 bi trắng | có ít nhất 1 bi trắng). Lặp lại phép tính nếu <strong>có hoàn lại</strong>.</li>
+      </ol>`,
+    solution: `
+      <p class="mb-2"><strong>1. Bảng 2&times;2 mối hàn (0,4đ):</strong></p>
+      <ul class="list-disc pl-5 mb-2 space-y-1">
+        <li>Ô: (A, B) = 6; (A, B<sup>c</sup>) = 14; (A<sup>c</sup>, B) = 24; (A<sup>c</sup>, B<sup>c</sup>) = 56.</li>
+        <li>Đúng 1 người đánh dấu: (14 + 24)/100 = <strong>0,38</strong>.</li>
+        <li>P(A &cap; B) = 0,06 = 0,20 &times; 0,30 = P(A)P(B) &rArr; <strong>độc lập</strong>; vì P(A &cap; B) &ne; 0 nên <strong>không xung khắc</strong>.</li>
+        <li>Nếu giao bằng 0: P(A &cup; B) = 0,2 + 0,3 = <strong>0,50</strong>; lúc đó xung khắc nên <strong>không độc lập</strong> (0 &ne; 0,06).</li>
+      </ul>
+      <p><strong>2. Rút 2 bi (0,4đ):</strong></p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><strong>Không hoàn lại:</strong> P(đúng 1 trắng) = (6/15)(9/14) + (9/15)(6/14) = 108/210 = <strong>18/35</strong>. P(2 trắng) = 30/210 = 1/7; P(&ge; 1 trắng) = 1 &minus; 72/210 = 138/210 &rArr; P(2T | &ge; 1T) = 30/138 = <strong>5/23</strong>.</li>
+        <li><strong>Có hoàn lại:</strong> P(đúng 1 trắng) = 2(6/15)(9/15) = <strong>12/25 = 0,48</strong>. P(2T | &ge; 1T) = (4/25) / (1 &minus; 9/25) = 4/16 = <strong>1/4 = 0,25</strong>.</li>
+      </ul>`
+  },
+  {
+    id: 'e20', group: 2, tag: 'Tuần 5 · Xác suất toàn phần & Bayes 3 nguồn (Mẫu 5.3)',
+    title: 'Xác suất toàn phần và công thức Bayes theo tham số d',
+    prompt: `Kho có 20 phiếu cấu hình (d là số nguyên từ 0 đến 9). Chọn ngẫu nhiên 1 phiếu rồi kiểm tra 1 linh kiện theo nguồn ghi trên phiếu:
+      <table class="data-table">
+        <tr><th>Nguồn</th><th>Số phiếu</th><th>Xác suất phát hiện lỗi</th></tr>
+        <tr><td>A</td><td>d + 1</td><td>1/2</td></tr>
+        <tr><td>B</td><td>9</td><td>1/3</td></tr>
+        <tr><td>C</td><td>10 &minus; d</td><td>1/4</td></tr>
+      </table>
+      <ol class="list-decimal pl-5 space-y-1">
+        <li>Gọi F là biến cố phát hiện lỗi. Tính xác suất ba biến cố xung khắc (A &cap; F), (B &cap; F), (C &cap; F) theo d.</li>
+        <li>Tính P(F) và xác suất hậu nghiệm P(A | F) theo d.</li>
+        <li>Tìm tất cả giá trị nguyên d &isin; {0, ..., 9} sao cho P(A | F) &gt; P(C | F). Giải thích vì sao có thể so sánh trực tiếp hai tử số.</li>
+      </ol>`,
+    solution: `
+      <p class="mb-2"><strong>1. Ba biến cố giao xung khắc (0,25đ):</strong></p>
+      <ul class="list-disc pl-5 mb-2 space-y-1">
+        <li>P(A &cap; F) = [(d + 1)/20]&middot;(1/2) = <strong>(d + 1)/40</strong>.</li>
+        <li>P(B &cap; F) = (9/20)&middot;(1/3) = <strong>3/20 = 6/40</strong>.</li>
+        <li>P(C &cap; F) = [(10 &minus; d)/20]&middot;(1/4) = <strong>(10 &minus; d)/80</strong>.</li>
+      </ul>
+      <p class="mb-2"><strong>2. Xác suất toàn phần và hậu nghiệm (0,3đ):</strong></p>
+      <ul class="list-disc pl-5 mb-2 space-y-1">
+        <li>P(F) = [2(d + 1) + 12 + (10 &minus; d)] / 80 = <strong>(d + 24)/80</strong>.</li>
+        <li>P(A | F) = P(A &cap; F) / P(F) = [(d + 1)/40] / [(d + 24)/80] = <strong>2(d + 1) / (d + 24)</strong>.</li>
+      </ul>
+      <p><strong>3. Tìm d để P(A | F) &gt; P(C | F) (0,25đ):</strong> Vì hai xác suất hậu nghiệm có chung mẫu số dương P(F), chỉ cần so sánh hai tử số: (d + 1)/40 &gt; (10 &minus; d)/80 &hArr; 2d + 2 &gt; 10 &minus; d &hArr; 3d &gt; 8 &hArr; d &ge; 3. Vậy <strong>d &isin; {3, 4, 5, 6, 7, 8, 9}</strong>.</p>`
+  },
+  {
+    id: 'e21', group: 2, tag: 'Tuần 6 & 7 · CDF/PMF & Đều so với Chuẩn (Mẫu 6.1 & 7.2)',
+    title: 'Phân phối của max hai xúc xắc và so sánh phân phối đều với chuẩn',
+    prompt: `<ol class="list-decimal pl-5 space-y-1">
+        <li>Gieo hai xúc xắc 6 mặt cân đối độc lập; gọi M là giá trị lớn nhất của hai mặt. Lập bảng CDF F<sub>M</sub>(k) = P(M &le; k) và PMF P(M = k) với k = 1, ..., 6. Tính P(2 &lt; M &le; 5) và P(M = 5 | M &le; 5).</li>
+        <li>Hai dây chuyền đều có trung bình 10 giây: A ~ Uniform[8, 12], B ~ N(10, 1<sup>2</sup>). Cho &Phi;(1) = 0,8413 và &Phi;(2) = 0,9772. Tính P(X &gt; 11), P(X &gt; 12) và P(9 &le; X &le; 11) cho mỗi dây chuyền; đánh giá xem dây chuyền nào đạt yêu cầu ít nhất 70% lượt nằm trong [9, 11].</li>
+      </ol>`,
+    solution: `
+      <p class="mb-2"><strong>1. Phân phối của M = max(X<sub>1</sub>, X<sub>2</sub>) (0,4đ):</strong></p>
+      <ul class="list-disc pl-5 mb-2 space-y-1">
+        <li>F<sub>M</sub>(k) = k<sup>2</sup>/36: lần lượt 1/36, 4/36, 9/36, 16/36, 25/36, 36/36.</li>
+        <li>PMF P(M = k) = F<sub>M</sub>(k) &minus; F<sub>M</sub>(k &minus; 1) = (2k &minus; 1)/36: lần lượt <strong>1/36, 3/36, 5/36, 7/36, 9/36, 11/36</strong> (tổng = 1).</li>
+        <li>P(2 &lt; M &le; 5) = F<sub>M</sub>(5) &minus; F<sub>M</sub>(2) = 21/36 = <strong>7/12</strong>.</li>
+        <li>P(M = 5 | M &le; 5) = (9/36) / (25/36) = <strong>9/25 = 0,36</strong>.</li>
+      </ul>
+      <p><strong>2. So sánh Đều và Chuẩn (0,4đ):</strong></p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><strong>Dây chuyền A (Uniform[8, 12]):</strong> P(X &gt; 11) = 1/4 = <strong>0,25</strong>; P(X &gt; 12) = <strong>0</strong>; P(9 &le; X &le; 11) = 2/4 = <strong>0,50 (50%)</strong>.</li>
+        <li><strong>Dây chuyền B (N(10, 1<sup>2</sup>)):</strong> P(X &gt; 11) = 1 &minus; &Phi;(1) = <strong>0,1587</strong>; P(X &gt; 12) = 1 &minus; &Phi;(2) = <strong>0,0228</strong>; P(9 &le; X &le; 11) = 2&Phi;(1) &minus; 1 = <strong>0,6826 (68,26%)</strong>.</li>
+        <li>Kết luận: <strong>Cả hai dây chuyền đều chưa đạt</strong> ngưỡng 70% lượt nằm trong [9, 11] (A: 50%, B: 68,26%).</li>
+      </ul>`
+  },
+  {
+    id: 'e22', group: 2, tag: 'Tuần 8 · Tích hợp mô tả & Siêu bội (Mẫu 8.1)',
+    title: 'Thống kê mô tả, xác suất có điều kiện và PMF rút thẻ không hoàn lại',
+    prompt: `Bảng ghi số phút gián đoạn dịch vụ mỗi ngày:
+      <table class="data-table">
+        <tr><th>Số phút</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+        <tr><th>Số ngày</th><td>5</td><td>2</td><td>2</td><td>1</td><td>0</td><td>2</td></tr>
+      </table>
+      <ol class="list-decimal pl-5 space-y-1">
+        <li>Tính cỡ mẫu n, trung vị và trung bình số phút gián đoạn mỗi ngày (kể cả ngày 0 phút).</li>
+        <li>Chọn ngẫu nhiên 1 ngày: tính P(X &ge; 2) và P(X &ge; 2 | X &gt; 0).</li>
+        <li>Tạo mỗi ngày 1 thẻ và thêm <strong>d thẻ mới</strong> ghi 0 phút. Rút ngẫu nhiên 2 thẻ không hoàn lại; gọi K là số thẻ ghi &ge; 2 phút. Lập PMF của K theo d, kiểm tra tổng bằng 1 và tính F<sub>K</sub>(1).</li>
+      </ol>`,
+    solution: `
+      <p class="mb-2"><strong>1. Mô tả dữ liệu (0,25đ):</strong></p>
+      <ul class="list-disc pl-5 mb-2 space-y-1">
+        <li>Cỡ mẫu n = 5 + 2 + 2 + 1 + 0 + 2 = <strong>12 ngày</strong>.</li>
+        <li>Dãy sắp xếp: 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 5, 5 &rArr; Trung vị = (1 + 1)/2 = <strong>1 phút</strong>.</li>
+        <li>Tổng số phút = 2 + 4 + 3 + 0 + 10 = 19 &rArr; Trung bình = <strong>19/12 (&approx; 1,58 phút)</strong>.</li>
+      </ul>
+      <p class="mb-2"><strong>2. Xác suất (0,2đ):</strong> P(X &ge; 2) = <strong>5/12</strong>; có 7 ngày X &gt; 0 nên P(X &ge; 2 | X &gt; 0) = <strong>5/7</strong>.</p>
+      <p><strong>3. Phân phối siêu bội của K theo d (0,35đ):</strong></p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Tổng số thẻ là N = 12 + d, gồm 5 thẻ &ge; 2 phút và (7 + d) thẻ &lt; 2 phút. K &isin; {0, 1, 2}.</li>
+        <li>P(K = 0) = (7 + d)(6 + d) / [(12 + d)(11 + d)].</li>
+        <li>P(K = 1) = 10(7 + d) / [(12 + d)(11 + d)].</li>
+        <li>P(K = 2) = 20 / [(12 + d)(11 + d)].</li>
+        <li>Kiểm tra tổng tử số: (d<sup>2</sup> + 13d + 42) + (10d + 70) + 20 = d<sup>2</sup> + 23d + 132 = (12 + d)(11 + d) (tổng = 1).</li>
+        <li>F<sub>K</sub>(1) = 1 &minus; P(K = 2) = <strong>1 &minus; 20 / [(12 + d)(11 + d)]</strong>.</li>
+      </ul>`
+  },
+  {
+    id: 'e23', group: 3, tag: 'Tuần 9 & 10 · KTC t & Khoảng Bootstrap (Mẫu 9.1 & 10.2)',
+    title: 'Lập KTC t từ bảng tần số và phân tích khoảng bootstrap phân vị',
+    prompt: `<ol class="list-decimal pl-5 space-y-1">
+        <li>Khối lượng (g) của mẫu chuột từ tổng thể chuẩn: 20 (1 con), 22 (2 con), 24 (4 con), 26 (2 con), 28 (1 con). Cho t<sub>0,025; 9</sub> = 2,262 và &radic;(8/15) &approx; 0,730. Tính n, trung bình mẫu, phương sai mẫu s<sup>2</sup> và lập KTC 95% cho trung bình tổng thể.</li>
+        <li>Từ 8 lượt đo độc lập có TB = 5,8 s, TV = 5,1 s, bảng bootstrap cho: Trung bình (SE = 0,8; KTC 95%: [4,5; 7,7]); Trung vị (SE = 0,6; KTC 95%: [4,1; 6,4]). Tính độ rộng toàn khoảng và khoảng cách hai phía quanh thống kê gốc cho từng tham số; xác định khoảng nào đối xứng.</li>
+      </ol>`,
+    solution: `
+      <p class="mb-2"><strong>1. KTC t 95% (0,45đ):</strong></p>
+      <ul class="list-disc pl-5 mb-2 space-y-1">
+        <li>n = 1 + 2 + 4 + 2 + 1 = <strong>10</strong>; do đối xứng nên x&#772; = <strong>24 g</strong>.</li>
+        <li>SS = 1(16) + 2(4) + 4(0) + 2(4) + 1(16) = 48 &rArr; s<sup>2</sup> = 48/9 = <strong>16/3 g<sup>2</sup></strong> (&approx; 5,33).</li>
+        <li>SE = &radic;(s<sup>2</sup>/10) = &radic;(8/15) &approx; 0,730 g. Dùng phân phối t với df = 9 vì chưa biết &sigma;.</li>
+        <li>KTC 95%: 24 &plusmn; 2,262(0,730) &approx; 24 &plusmn; 1,651 = <strong>[22,35; 25,65] g</strong>.</li>
+      </ul>
+      <p><strong>2. Khoảng bootstrap phân vị 95% (0,35đ):</strong></p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><strong>Trung bình:</strong> độ rộng = 7,7 &minus; 4,5 = <strong>3,2 s</strong>; trái 5,8 &minus; 4,5 = 1,3 s, phải 7,7 &minus; 5,8 = 1,9 s &rArr; <strong>không đối xứng</strong>.</li>
+        <li><strong>Trung vị:</strong> độ rộng = 6,4 &minus; 4,1 = <strong>2,3 s</strong>; trái 5,1 &minus; 4,1 = 1,0 s, phải 6,4 &minus; 5,1 = 1,3 s &rArr; <strong>không đối xứng</strong>.</li>
+      </ul>`
+  },
+  {
+    id: 'e24', group: 3, tag: 'Tuần 9 · KTC tỷ lệ & Cỡ mẫu (Mẫu 9.2 & 9.3)',
+    title: 'Khoảng tin cậy tỷ lệ, cỡ mẫu tối thiểu và so sánh độ rộng 3 nhóm',
+    prompt: `<ol class="list-decimal pl-5 space-y-1">
+        <li>Mẫu ngẫu nhiên đơn n = 500 có 135 trả lời Có, 365 Không. Cho &radic;(0,27&middot;0,73/500) &approx; 0,01985 và 1,96<sup>2</sup>&middot;0,27&middot;0,73/0,03<sup>2</sup> &approx; 841,31. Kiểm tra điều kiện xấp xỉ chuẩn, lập KTC 95% cho tỷ lệ Có (z = 1,96), suy ra KTC cho tỷ lệ Không, và tính cỡ mẫu tối thiểu để biên sai số không quá 0,03.</li>
+        <li>Ba nhóm cùng quan sát p&#770; = 0,25: A (n = 400, 95%, z = 1,96), B (n = 1600, 95%, z = 1,96), C (n = 1600, 99%, z = 2,576). Cho &radic;3 &approx; 1,732. Tính SE và tỷ số độ rộng B/A, C/B; tìm cỡ mẫu để biên sai số bằng 1/3 của A ở mức 95%.</li>
+      </ol>`,
+    solution: `
+      <p class="mb-2"><strong>1. KTC tỷ lệ và cỡ mẫu (0,45đ):</strong></p>
+      <ul class="list-disc pl-5 mb-2 space-y-1">
+        <li>p&#770; = 135/500 = 0,27; kiểm tra np&#770; = 135 &ge; 10, n(1&minus;p&#770;) = 365 &ge; 10 (thỏa mãn).</li>
+        <li>ME = 1,96 &times; 0,01985 &approx; 0,0389 &rArr; KTC 95% tỷ lệ Có: <strong>[0,231; 0,309]</strong>.</li>
+        <li>KTC 95% tỷ lệ Không: [1 &minus; 0,309; 1 &minus; 0,231] = <strong>[0,691; 0,769]</strong>.</li>
+        <li>Cỡ mẫu tối thiểu: n = &lceil;841,31&rceil; = <strong>842 người</strong>.</li>
+      </ul>
+      <p><strong>2. So sánh 3 nhóm A, B, C (0,35đ):</strong></p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>SE<sub>A</sub> = &radic;(0,25&middot;0,75/400) = &radic;3/80 &approx; <strong>0,0217</strong>; SE<sub>B</sub> = SE<sub>C</sub> = &radic;3/160 &approx; <strong>0,0108</strong> (SE không phụ thuộc mức tin cậy).</li>
+        <li>Tỷ số độ rộng: B/A = &radic;(400/1600) = <strong>1/2</strong>; C/B = 2,576/1,96 &approx; <strong>1,314</strong>.</li>
+        <li>Giảm ME đi 3 lần thì tăng n lên 3<sup>2</sup> = 9 lần: n = 400 &times; 9 = <strong>3.600</strong>.</li>
+      </ul>`
+  },
+  {
+    id: 'e25', group: 3, tag: 'Tuần 11 · Kiểm định z một tỷ lệ (Mẫu 11.2)',
+    title: 'Kiểm định z một phía cho tỷ lệ và tìm ngưỡng số ca tối thiểu',
+    prompt: `Nhóm thiết kế muốn biết tỷ lệ hoàn tất có vượt 60% hay không. Trong mẫu ngẫu nhiên n = 200 người độc lập, có 130 người hoàn tất. Cho &radic;48 &approx; 6,93 và ngưỡng tới hạn một phía mức 5% là z<sub>0,05</sub> = 1,645.
+      <ol class="list-decimal pl-5 space-y-1 mt-2">
+        <li>Tính tỷ lệ mẫu p&#770;, kiểm tra điều kiện xấp xỉ chuẩn dưới H<sub>0</sub>: p = 0,60 và tính sai số chuẩn SE<sub>0</sub>.</li>
+        <li>Viết H<sub>0</sub>, H<sub>A</sub>, tính thống kê z và kết luận theo ngữ cảnh ở mức ý nghĩa 5%.</li>
+        <li>Giữ nguyên n = 200, tìm số người hoàn tất k nhỏ nhất để bác bỏ H<sub>0</sub> theo cùng quy tắc.</li>
+      </ol>`,
+    solution: `
+      <p class="mb-2"><strong>1. Tỷ lệ mẫu, điều kiện và SE<sub>0</sub> (0,25đ):</strong></p>
+      <ul class="list-disc pl-5 mb-2 space-y-1">
+        <li>p&#770; = 130/200 = <strong>0,65</strong>.</li>
+        <li>Dưới H<sub>0</sub> (p<sub>0</sub> = 0,60): np<sub>0</sub> = 120 &ge; 10, n(1 &minus; p<sub>0</sub>) = 80 &ge; 10 (thỏa mãn).</li>
+        <li>SE<sub>0</sub> = &radic;(0,6 &times; 0,4 / 200) = &radic;48 / 200 &approx; 6,93/200 &approx; <strong>0,03465</strong>.</li>
+      </ul>
+      <p class="mb-2"><strong>2. Kiểm định z một phía (0,3đ):</strong></p>
+      <ul class="list-disc pl-5 mb-2 space-y-1">
+        <li>H<sub>0</sub>: p = 0,60; H<sub>A</sub>: p &gt; 0,60.</li>
+        <li>z = (0,65 &minus; 0,60) / SE<sub>0</sub> = 10 / &radic;48 &approx; 10 / 6,93 &approx; <strong>1,44</strong>.</li>
+        <li>Vì z = 1,44 &lt; 1,645 &rArr; <strong>Chưa bác bỏ H<sub>0</sub></strong>. Bằng chứng chưa đủ để kết luận tỷ lệ hoàn tất vượt quá 60%.</li>
+      </ul>
+      <p><strong>3. Tìm k nhỏ nhất (0,25đ):</strong> (k &minus; 120)/&radic;48 &gt; 1,645 &hArr; k &gt; 120 + 1,645 &times; 6,93 &approx; 131,40 &rArr; <strong>k = 132 người</strong>.</p>`
+  },
+  {
+    id: 'e26', group: 4, tag: 'Tuần 12 · Giả định nhân quả & Tuân thủ (Mẫu 12.2 & 12.3)',
+    title: 'Đánh giá ba giả định nhân quả và lập bảng tuân thủ 2×2',
+    prompt: `<ol class="list-decimal pl-5 space-y-1">
+        <li>Trường quy định sinh viên năm nhất chỉ học phương pháp mới; các năm sau tự chọn; động cơ học tập không được đo; tài liệu nhóm mới được chia sẻ sang nhóm cũ. Xác định từng giả định nhân quả bị đe dọa (positivity, ignorability, SUTVA) và giải thích ngắn gọn. Nếu một năm học chỉ có 5 SV và tình cờ cả 5 chọn cùng 1 cách, có kết luận được vi phạm positivity trong tổng thể không?</li>
+        <li>Có 80 SV được bốc thăm ngẫu nhiên 40 vào nhóm mới, 40 vào nhóm cũ. Có 5 SV được gán mới tự chuyển sang cũ (40 SV gán cũ đều tuân thủ). Lập bảng 2&times;2 (được gán &times; thực dùng) và giải thích vì sao so sánh theo nhóm thực dùng làm mất lợi thế ngẫu nhiên hóa.</li>
+      </ol>`,
+    solution: `
+      <p class="mb-2"><strong>1. Ba giả định nhân quả (0,45đ):</strong></p>
+      <ul class="list-disc pl-5 mb-2 space-y-1">
+        <li>Năm nhất bắt buộc học cách mới &rarr; đe dọa <strong>positivity (chồng lấn)</strong> vì xác suất học cách cũ ở năm nhất bằng 0.</li>
+        <li>Động cơ không được đo &rarr; đe dọa <strong>ignorability (không nhiễu có điều kiện)</strong> vì ảnh hưởng cả lựa chọn lẫn điểm.</li>
+        <li>Chia sẻ tài liệu giữa hai nhóm &rarr; đe dọa <strong>SUTVA (không giao thoa)</strong> vì xử lý của người này ảnh hưởng người khác.</li>
+        <li>Cả 5 SV trong mẫu tình cờ chọn cùng 1 cách <strong>chưa đủ kết luận</strong> xác suất tổng thể bằng 0; có thể chỉ do ngẫu nhiên của cỡ mẫu nhỏ.</li>
+      </ul>
+      <p><strong>2. Bảng tuân thủ 2&times;2 (0,35đ):</strong></p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Hàng Gán mới: thực dùng mới = <strong>35</strong>, thực dùng cũ = <strong>5</strong> (tổng 40).</li>
+        <li>Hàng Gán cũ: thực dùng mới = <strong>0</strong>, thực dùng cũ = <strong>40</strong> (tổng 40).</li>
+        <li>Tổng cột: thực dùng mới = 35, thực dùng cũ = 45 (tổng 80).</li>
+        <li>5 người tự chuyển nhóm có thể khác biệt về động cơ/năng lực nên hai nhóm thực dùng không còn tương đương nền như hai nhóm được gán ngẫu nhiên.</li>
+      </ul>`
+  },
+  {
+    id: 'e27', group: 4, tag: 'Tuần 13 · Thí nghiệm phân khối (Mẫu 13.3)',
+    title: 'Ước lượng tác động trung bình trong thí nghiệm phân khối và ngoại suy',
+    prompt: `Mỗi lớp có 30 sinh viên; các lớp chia thành hai khối theo điểm đầu vào. Trong mỗi khối, nửa số lớp được gán ngẫu nhiên học cách mới (số liệu là điểm TB từng lớp):
+      <table class="data-table">
+        <tr><th>Khối</th><th>Điểm các lớp mới</th><th>Điểm các lớp cũ</th></tr>
+        <tr><td>Cao</td><td>84, 86</td><td>80, 82</td></tr>
+        <tr><td>Thấp</td><td>72, 74, 76</td><td>66, 68, 70</td></tr>
+      </table>
+      <ol class="list-decimal pl-5 space-y-1">
+        <li>Xác định đơn vị phân bổ, đơn vị đo và tổng số lớp. Tính chênh lệch (mới trừ cũ) trong mỗi khối.</li>
+        <li>Ước lượng tác động trung bình cho toàn bộ sinh viên tham gia (dùng tỷ trọng sinh viên từng khối) và so sánh với trung bình cộng không trọng số của hai chênh lệch.</li>
+        <li>Giả sử tác động trong từng khối không đổi, tính lại tác động trung bình cho một quần thể mới có 70% sinh viên khối cao và giải thích vì sao khác ý 2.</li>
+      </ol>`,
+    solution: `
+      <p class="mb-2"><strong>1. Đơn vị và chênh lệch từng khối (0,25đ):</strong></p>
+      <ul class="list-disc pl-5 mb-2 space-y-1">
+        <li>Đơn vị phân bổ: <strong>lớp học</strong> (tổng 10 lớp: 4 lớp cao, 6 lớp thấp); đơn vị đo: sinh viên (hoặc điểm TB lớp).</li>
+        <li>Khối cao: 85 &minus; 81 = <strong>+4 điểm</strong>; Khối thấp: 74 &minus; 68 = <strong>+6 điểm</strong>.</li>
+      </ul>
+      <p class="mb-2"><strong>2. Ước lượng cho mẫu tham gia (0,3đ):</strong></p>
+      <ul class="list-disc pl-5 mb-2 space-y-1">
+        <li>Tỷ trọng sinh viên bằng tỷ trọng số lớp (vì sĩ số đều 30): 4/10 = 0,4 (cao) và 6/10 = 0,6 (thấp).</li>
+        <li>Trung bình có trọng số: 0,4(4) + 0,6(6) = 1,6 + 3,6 = <strong>5,2 điểm</strong> (lớn hơn trung bình không trọng số (4 + 6)/2 = 5,0 do khối thấp chiếm nhiều lớp hơn).</li>
+      </ul>
+      <p><strong>3. Ngoại suy cho quần thể mới (0,25đ):</strong> 0,7(4) + 0,3(6) = 2,8 + 1,8 = <strong>4,6 điểm</strong>. Giá trị giảm so với 5,2 vì cơ cấu quần thể mới nghiêng về khối cao (nơi tác động nhỏ hơn).</p>`
+  },
+  {
+    id: 'e28', group: 4, tag: 'Tuần 13 · Thiết kế thí nghiệm & Bệnh–chứng (Mẫu 13.1 & 13.5)',
+    title: 'Đánh giá hiệu lực nội tại/bên ngoài và tính OR nghiên cứu bệnh–chứng',
+    prompt: `<ol class="list-decimal pl-5 space-y-1">
+        <li>Hai thiết kế đánh giá phương pháp dạy: Thiết kế A (8 lớp tự nguyện, mỗi lớp 30 SV, bốc thăm 4 lớp mới / 4 lớp cũ); Thiết kế B (8 lớp chọn ngẫu nhiên toàn trường, giảng viên tự chọn phương pháp). So sánh hiệu lực nội tại và hiệu lực bên ngoài; ở A có bao nhiêu điểm quan sát và bao nhiêu đơn vị phân bổ?</li>
+        <li>Nghiên cứu bệnh&ndash;chứng ghi nhận 40 ca bệnh (24 từng phơi nhiễm bụi) và 80 người chứng (24 từng phơi nhiễm bụi). Lập bảng 2&times;2, tính tỷ số odds (OR) và giải thích OR thay đổi thế nào nếu nhân đôi số người chứng ở cả hai mức phơi nhiễm.</li>
+      </ol>`,
+    solution: `
+      <p class="mb-2"><strong>1. So sánh Thiết kế A và B (0,4đ):</strong></p>
+      <ul class="list-disc pl-5 mb-2 space-y-1">
+        <li><strong>Thiết kế A:</strong> bốc thăm ngẫu nhiên giúp mạnh về <strong>hiệu lực nội tại</strong> (diễn giải nhân quả trong mẫu), nhưng lớp tự nguyện nên yếu về <strong>hiệu lực bên ngoài</strong> (khái quát toàn trường).</li>
+        <li><strong>Thiết kế B:</strong> chọn ngẫu nhiên giúp mạnh về hiệu lực bên ngoài, nhưng giảng viên tự chọn phương pháp gây nhiễu nên yếu về hiệu lực nội tại.</li>
+        <li>Ở A có 8 &times; 30 = <strong>240 điểm quan sát</strong> nhưng chỉ có <strong>8 đơn vị phân bổ</strong> (cấp lớp).</li>
+      </ul>
+      <p><strong>2. Nghiên cứu bệnh&ndash;chứng (0,4đ):</strong></p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Bảng 2&times;2: Phơi nhiễm (Bệnh 24, Chứng 24, tổng 48); Không phơi nhiễm (Bệnh 16, Chứng 56, tổng 72).</li>
+        <li>OR = (24 &times; 56) / (16 &times; 24) = 56/16 = <strong>7/2 = 3,5</strong>.</li>
+        <li>Nếu nhân đôi nhóm chứng (48 và 112): OR = (24 &times; 112) / (16 &times; 48) = <strong>3,5 (không đổi)</strong> vì thừa số 2 bị triệt tiêu ở cả tử và mẫu.</li>
+      </ul>`
+  },
+  {
+    id: 'e29', group: 5, tag: 'Tuần 14 · Kiểm định tương quan Pearson (Mẫu 14.1)',
+    title: 'Tính tương quan, hồi quy và kiểm định t từ bảng tần số',
+    prompt: `Bảng tần số điểm tốt nghiệp x và lương y (triệu đồng/tháng) của 12 người chọn độc lập (cho &radic;(10/39) &approx; 0,506 và t<sub>0,025; 10</sub> = 2,228):
+      <table class="data-table">
+        <tr><th>x</th><td>2</td><td>2</td><td>4</td><td>4</td></tr>
+        <tr><th>y</th><td>10</td><td>14</td><td>10</td><td>14</td></tr>
+        <tr><th>Số người</th><td>3</td><td>1</td><td>1</td><td>7</td></tr>
+      </table>
+      <ol class="list-decimal pl-5 space-y-1">
+        <li>Tính x&#772;, y&#772;, S<sub>xx</sub>, S<sub>yy</sub>, S<sub>xy</sub> trên cả 12 người và suy ra hệ số tương quan Pearson r.</li>
+        <li>Lập phương trình đường hồi quy bình phương tối thiểu y&#770; = b<sub>0</sub> + b<sub>1</sub>x và dự đoán lương khi x = 3.</li>
+        <li>Kiểm định hai phía H<sub>0</sub>: &rho; = 0 ở mức 5% bằng t = r&radic;[(n &minus; 2)/(1 &minus; r<sup>2</sup>)]. Nêu cỡ mẫu n, quyết định và kết luận.</li>
+      </ol>`,
+    solution: `
+      <p class="mb-2"><strong>1. Các tổng độ lệch và r (0,35đ):</strong></p>
+      <ul class="list-disc pl-5 mb-2 space-y-1">
+        <li>n = 3 + 1 + 1 + 7 = <strong>12</strong>; x&#772; = 40/12 = <strong>10/3</strong>; y&#772; = 152/12 = <strong>38/3</strong>.</li>
+        <li>S<sub>xx</sub> = 4(&minus;4/3)<sup>2</sup> + 8(2/3)<sup>2</sup> = 96/9 = <strong>32/3</strong>.</li>
+        <li>S<sub>yy</sub> = 4(&minus;8/3)<sup>2</sup> + 8(4/3)<sup>2</sup> = 384/9 = <strong>128/3</strong>.</li>
+        <li>S<sub>xy</sub> = 3(&minus;4/3)(&minus;8/3) + 1(&minus;4/3)(4/3) + 1(2/3)(&minus;8/3) + 7(2/3)(4/3) = 120/9 = <strong>40/3</strong>.</li>
+        <li>r = (40/3) / &radic;[(32/3)(128/3)] = 40/64 = <strong>5/8 = 0,625</strong>.</li>
+      </ul>
+      <p class="mb-2"><strong>2. Đường hồi quy và dự đoán (0,2đ):</strong></p>
+      <ul class="list-disc pl-5 mb-2 space-y-1">
+        <li>b<sub>1</sub> = S<sub>xy</sub>/S<sub>xx</sub> = 40/32 = <strong>5/4 = 1,25</strong>; b<sub>0</sub> = 38/3 &minus; (5/4)(10/3) = <strong>17/2 = 8,5</strong>.</li>
+        <li>Phương trình: <strong>y&#770; = 8,5 + 1,25x</strong>. Tại x = 3: y&#770; = <strong>12,25 triệu đồng/tháng</strong>.</li>
+      </ul>
+      <p><strong>3. Kiểm định t hai phía (0,25đ):</strong> df = n &minus; 2 = 10 (không dùng số hàng bảng). t = (5/8)&radic;[10 / (1 &minus; 25/64)] = 5&radic;(10/39) &approx; <strong>2,53</strong>. Vì |t| = 2,53 &gt; 2,228 &rArr; <strong>Bác bỏ H<sub>0</sub></strong>, có bằng chứng liên hệ tuyến tính trong tổng thể.</p>`
+  },
+  {
+    id: 'e30', group: 1, tag: 'Tuần 1 · Tổ chức dữ liệu & Khẳng định (Mẫu 1.1 & 1.3)',
+    title: 'Đơn vị quan sát, số hàng bảng dữ liệu và GPA trung bình có trọng số',
+    prompt: `<ol class="list-decimal pl-5 space-y-1">
+        <li>Đo thời gian phản xạ của 40 người ở 3 mức nhiệt (20, 24, 28 &deg;C). Thực tế mỗi người có 5 lượt ở 20 &deg;C, 5 lượt ở 24 &deg;C và 4 lượt ở 28 &deg;C. Nêu cấu trúc khung dữ liệu (mỗi hàng 1 lượt đo), tính số hàng của khung dữ liệu và số hàng của bảng tóm tắt theo cặp (người, mức nhiệt). Giải thích vì sao TB trực tiếp tất cả lượt đo khác với TB có trọng số bằng nhau theo 3 mức nhiệt.</li>
+        <li>Một trường thu khảo sát tự nguyện về GPA: Dưới 8 giờ/tuần (80 SV, TB 2,7); 8&ndash;15 giờ (100 SV, TB 3,0); Trên 15 giờ (60 SV, TB 3,2). Tính GPA trung bình chung theo trọng số, viết 1 khẳng định mô tả, 1 khẳng định liên hệ và giải thích vì sao chưa suy rộng được ra toàn trường.</li>
+      </ol>`,
+    solution: `
+      <p class="mb-2"><strong>1. Khung dữ liệu đo lặp (0,4đ):</strong></p>
+      <ul class="list-disc pl-5 mb-2 space-y-1">
+        <li>Cột cần thiết: <code class="inline-code">ma_nguoi</code>, <code class="inline-code">nhiet_do</code>, <code class="inline-code">luot_do</code>, <code class="inline-code">thoi_gian_phan_xa</code> (tổ hợp 3 cột đầu nhận diện duy nhất 1 lượt đo).</li>
+        <li>Số hàng khung dữ liệu gốc: 40 &times; (5 + 5 + 4) = <strong>560 hàng</strong>. Bảng tóm tắt theo (người, mức nhiệt): 40 &times; 3 = <strong>120 hàng</strong>.</li>
+        <li>Do mức 28 &deg;C chỉ có 4 lượt (ít hơn 5 lượt ở hai mức kia), lấy TB trực tiếp gán trọng số thấp hơn cho mức 28 &deg;C (4/14 thay vì 1/3).</li>
+      </ul>
+      <p><strong>2. Khảo sát GPA tự nguyện (0,4đ):</strong></p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>GPA trung bình chung: (80 &times; 2,7 + 100 &times; 3,0 + 60 &times; 3,2) / 240 = 708/240 = <strong>2,95</strong>.</li>
+        <li>Mô tả: "Trong 240 SV trả lời khảo sát, GPA trung bình là 2,95." Liên hệ: "Trong mẫu khảo sát, nhóm tự học nhiều giờ hơn có GPA trung bình cao hơn."</li>
+        <li>Chưa suy rộng được ra toàn trường vì khảo sát tự nguyện dễ gặp sai lệch tự chọn (không phải mẫu ngẫu nhiên đại diện).</li>
       </ul>`
   }
 ];

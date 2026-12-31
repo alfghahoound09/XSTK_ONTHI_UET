@@ -980,7 +980,8 @@ Sai số RMSE tăng thêm $1{,}90 - 0{,}25 = 1{,}65$ giây.`
   },
   m85: {
     steps: [
-      { label: 'Tính trung bình và các tổng độ lệch', body: String.raw`$\bar{x} = \frac{1+2+3+4+5}{5} = 3$, $\bar{y} = \frac{2+4+5+4+5}{5} = 4$.
+      {
+        label: 'Tính trung bình và các tổng độ lệch', body: String.raw`$\bar{x} = \frac{1+2+3+4+5}{5} = 3$, $\bar{y} = \frac{2+4+5+4+5}{5} = 4$.
 $$S_{xx} = (-2)^2 + (-1)^2 + 0^2 + 1^2 + 2^2 = 10$$
 $$S_{yy} = (-2)^2 + 0^2 + 1^2 + 0^2 + 1^2 = 6$$
 $$S_{xy} = (-2)(-2) + (-1)(0) + 0(1) + 1(0) + 2(1) = 6$$` },
@@ -990,7 +991,8 @@ $$S_{xy} = (-2)(-2) + (-1)(0) + 0(1) + 1(0) + 2(1) = 6$$` },
   },
   m86: {
     steps: [
-      { label: 'So sánh trong từng nhóm độ khó', body: String.raw`Dễ: $\text{M1} = \frac{90}{100} = 90\% < \text{M2} = \frac{19}{20} = 95\%$.
+      {
+        label: 'So sánh trong từng nhóm độ khó', body: String.raw`Dễ: $\text{M1} = \frac{90}{100} = 90\% < \text{M2} = \frac{19}{20} = 95\%$.
 
 Khó: $\text{M1} = \frac{5}{20} = 25\% < \text{M2} = \frac{30}{100} = 30\%$.` },
       { label: 'So sánh khi gộp hai nhóm', body: String.raw`$$\text{M1}_{\text{gộp}} = \frac{90 + 5}{100 + 20} = \frac{95}{120} \approx 79{,}2\%, \qquad \text{M2}_{\text{gộp}} = \frac{19 + 30}{20 + 100} = \frac{49}{120} \approx 40{,}8\%$$ M1 vượt xa khi gộp vì làm chủ yếu bài dễ ($100/120$).` }
@@ -1097,7 +1099,8 @@ Khó: $\text{M1} = \frac{5}{20} = 25\% < \text{M2} = \frac{30}{100} = 30\%$.` },
   },
   m101: {
     steps: [
-      { label: 'Tính $Q_1, Q_3, \text{IQR}$ và hàng rào trên', body: String.raw`Chia $12$ giá trị thành hai nửa: $\{2, 5, 6, 7, 7, 8\}$ và $\{9, 10, 11, 12, 13, 30\}$.
+      {
+        label: 'Tính $Q_1, Q_3, \text{IQR}$ và hàng rào trên', body: String.raw`Chia $12$ giá trị thành hai nửa: $\{2, 5, 6, 7, 7, 8\}$ và $\{9, 10, 11, 12, 13, 30\}$.
 $$Q_1 = \frac{6 + 7}{2} = 6{,}5, \qquad Q_3 = \frac{11 + 12}{2} = 11{,}5, \qquad \text{IQR} = 5$$
 $$\text{Hàng rào trên} = 11{,}5 + 1{,}5 \times 5 = 19$$` },
       { label: 'Xác định đầu râu trên', body: String.raw`Đầu râu trên kéo tới <strong>quan sát thực tế lớn nhất còn nằm trong hàng rào</strong> ($x_i \le 19$). Vì $30 > 19$ (ngoại lai), đầu râu trên dừng tại $13$.` }
@@ -1106,7 +1109,8 @@ $$\text{Hàng rào trên} = 11{,}5 + 1{,}5 \times 5 = 19$$` },
   },
   m102: {
     steps: [
-      { label: 'Liệt kê không gian mẫu và hai biến cố', body: String.raw`Có $2 \times 3 = 6$ mã: $\{1N, 1T, 1G, 0N, 0T, 0G\}$.
+      {
+        label: 'Liệt kê không gian mẫu và hai biến cố', body: String.raw`Có $2 \times 3 = 6$ mã: $\{1N, 1T, 1G, 0N, 0T, 0G\}$.
 $$A = \{1G,\ 0G\}, \qquad B = \{0N,\ 0T,\ 0G\}$$` },
       { label: 'Lấy hợp $A \cup B$', body: String.raw`$$A \cup B = \{1G,\ 0N,\ 0T,\ 0G\}$$ Tổng cộng có $4$ kết quả (tránh đếm trùng $0G$).` }
     ],
@@ -1136,14 +1140,16 @@ $$A = \{1G,\ 0G\}, \qquad B = \{0N,\ 0T,\ 0G\}$$` },
   m106: {
     steps: [
       { label: 'Điều kiện để số bi mỗi màu giữ nguyên', body: String.raw`Số bi mỗi màu ở hộp I trở lại ban đầu khi và chỉ khi viên lấy về từ hộp II <strong>cùng màu</strong> với viên đã bỏ sang từ hộp I.` },
-      { label: 'Áp dụng xác suất toàn phần', body: String.raw`Nếu chuyển Đỏ (6/10), hộp II thành (8 Đỏ, 3 Xanh); nếu chuyển Xanh (4/10), hộp II thành (7 Đỏ, 4 Xanh):
+      {
+        label: 'Áp dụng xác suất toàn phần', body: String.raw`Nếu chuyển Đỏ (6/10), hộp II thành (8 Đỏ, 3 Xanh); nếu chuyển Xanh (4/10), hộp II thành (7 Đỏ, 4 Xanh):
 $$P = \frac{6}{10}\cdot\frac{8}{11} + \frac{4}{10}\cdot\frac{4}{11} = \frac{48 + 16}{110} = \frac{64}{110} \approx 0{,}582$$` }
     ],
     note: String.raw`Không quên tổng số bi ở hộp II tăng từ $10$ lên $11$ trước khi rút ngược lại.`
   },
   m107: {
     steps: [
-      { label: 'Áp dụng quy tắc nhân đúng thứ tự', body: String.raw`Cần xảy ra đúng dãy có thứ tự $(\text{Trắng},\ \text{Trắng},\ \text{Đen},\ \text{Đen})$ khi rút không hoàn lại từ $6$ trắng, $9$ đen (tổng $15$):
+      {
+        label: 'Áp dụng quy tắc nhân đúng thứ tự', body: String.raw`Cần xảy ra đúng dãy có thứ tự $(\text{Trắng},\ \text{Trắng},\ \text{Đen},\ \text{Đen})$ khi rút không hoàn lại từ $6$ trắng, $9$ đen (tổng $15$):
 $$P = \frac{6}{15} \cdot \frac{5}{14} \cdot \frac{9}{13} \cdot \frac{8}{12} = \frac{2160}{32\,760} = \frac{6}{91} \approx 0{,}0659 \approx 0{,}066$$` }
     ],
     note: String.raw`Đáp án nhiễu $0{,}396 = \binom{4}{2} \cdot \frac{6}{91}$ là xác suất có $2$ trắng và $2$ đen <strong>không xét thứ tự</strong>.`
@@ -1158,10 +1164,342 @@ $$P = \frac{6}{15} \cdot \frac{5}{14} \cdot \frac{9}{13} \cdot \frac{8}{12} = \f
   m109: {
     steps: [
       { label: 'Kỳ vọng và phương sai của $X \sim \text{Binomial}(20,\ 0{,}3)$', body: String.raw`$$E(X) = np = 20(0{,}3) = 6, \qquad \text{Var}(X) = np(1 - p) = 6(0{,}7) = 4{,}2$$` },
-      { label: 'Kỳ vọng và phương sai của $Y \sim \text{Hypergeom}(30,\ 6,\ 5)$', body: String.raw`Đặt $p = \frac{K}{N} = \frac{6}{30} = 0{,}2$:
+      {
+        label: 'Kỳ vọng và phương sai của $Y \sim \text{Hypergeom}(30,\ 6,\ 5)$', body: String.raw`Đặt $p = \frac{K}{N} = \frac{6}{30} = 0{,}2$:
 $$E(Y) = np = 5(0{,}2) = 1$$
 $$\text{Var}(Y) = np(1 - p)\cdot\frac{N - n}{N - 1} = 5(0{,}2)(0{,}8)\cdot\frac{25}{29} = \frac{20}{29} \approx 0{,}690$$` }
     ],
     note: String.raw`Đáp án nhiễu $0{,}8$ bỏ quên hệ số hiệu chỉnh tổng thể hữu hạn $\frac{N - n}{N - 1} = \frac{25}{29}$.`
+  },
+
+  // ======================= BỔ SUNG TỰ LUẬN MẪU ÔN THI (e16 -> e30) =======================
+  e16: {
+    steps: [
+      {
+        label: String.raw`Ý 1 (0,4đ): Bảng tần số học bổng và tỷ lệ có điều kiện`,
+        body: String.raw`Tổng hồ sơ: chương trình A có $72 + 48 = 120$, B có $98 + 182 = 280$; được $= 170$, không được $= 230$, toàn khoa $= 400$.
+$$P(\text{Được} \mid A) = \frac{72}{120} = 60\%, \qquad P(\text{Được} \mid B) = \frac{98}{280} = 35\%$$
+$$P(A \mid \text{Được}) = \frac{72}{170} = \frac{36}{85} \approx 42{,}35\%$$
+Nếu hai chương trình bằng số hồ sơ: $\frac{0{,}60 + 0{,}35}{2} = 47{,}5\%$ (khác tỷ lệ chung ban đầu $\frac{170}{400} = 42{,}5\%$ vì trọng số đã đổi).`
+      },
+      {
+        label: String.raw`Ý 2 (0,4đ): Trung bình, trung vị, SS và phương sai mẫu`,
+        body: String.raw`Máy A ($68, 70, 71, 72, 74$): $\bar{x}_A = 71\,^\circ\text{C}$, trung vị $71\,^\circ\text{C}$.
+$$\text{SS}_A = (-3)^2 + (-1)^2 + 0^2 + 1^2 + 3^2 = 20 \implies s_A^2 = \frac{20}{4} = 5\,(^\circ\text{C})^2$$
+Máy B ($62, 64, 66, 80, 88$): $\bar{x}_B = 72\,^\circ\text{C}$, trung vị $66\,^\circ\text{C}$.
+$$\text{SS}_B = (-10)^2 + (-8)^2 + (-6)^2 + 8^2 + 16^2 = 520 \implies s_B^2 = \frac{520}{4} = 130\,(^\circ\text{C})^2$$
+Vì $s_A^2 = 5 < s_B^2 = 130$, <strong>máy A ổn định hơn</strong>.`
+      }
+    ],
+    note: String.raw`Phương sai mẫu chia cho $n - 1 = 4$ và có đơn vị là bình phương đơn vị gốc $(^\circ\text{C})^2$.`
+  },
+  e17: {
+    steps: [
+      {
+        label: String.raw`Ý 1 (0,4đ): Phóng đại do cắt đáy trục tung`,
+        body: String.raw`Mức tăng thực tế: $\frac{102 - 98}{98} = \frac{4}{98} = \frac{2}{49} \approx 4{,}08\%$.
+
+Khi đáy trục ở $97$ tỷ, chiều cao nhìn thấy là $1$ và $5$, nên tỷ số là $\frac{5}{1} = 5$.
+
+Tìm $h < 98$ để tỷ số bằng $3$:
+$$\frac{102 - h}{98 - h} = 3 \iff 102 - h = 294 - 3h \iff 2h = 192 \iff h = 96\text{ tỷ đồng}$$`
+      },
+      {
+        label: String.raw`Ý 2 (0,4đ): Tương quan Pearson với $y = x^2$`,
+        body: String.raw`Trên $5$ cặp $(-2,4),\ (-1,1),\ (0,0),\ (1,1),\ (2,4)$: $\bar{x} = 0$, $\bar{y} = 2$.
+$$S_{xy} = (-2)(2) + (-1)(-1) + 0(-2) + 1(-1) + 2(2) = 0 \implies r = 0$$
+Đường hồi quy: $b_1 = 0$, $b_0 = \bar{y} = 2 \implies \hat{y} = 2$.
+
+Khi giữ $3$ cặp có $x \ge 0$: $(0,0),\ (1,1),\ (2,4)$ có $\bar{x} = 1$, $\bar{y} = \frac{5}{3}$:
+$$S_{xy} = (-1)\!\left(-\frac{5}{3}\right) + 0\!\left(-\frac{2}{3}\right) + 1\!\left(\frac{7}{3}\right) = \frac{12}{3} = 4 > 0$$`
+      }
+    ],
+    note: String.raw`Biểu đồ cột luôn phải bắt đầu trục tung tại $0$; tương quan tuyến tính $r = 0$ không có nghĩa là hai biến độc lập.`
+  },
+  e18: {
+    steps: [
+      {
+        label: String.raw`Ý 1 (0,25đ): Lập hệ 3 phương trình chuẩn`,
+        body: String.raw`Phần dư $e_i = y_i - (a + bx_i + cD_i)$: $e_1 = 2 - a - b$, $e_2 = 4 - a - 3b$, $e_3 = 3 - a - b - c$, $e_4 = 9 - a - 3b - c$.
+
+Thay vào $3$ điều kiện bình phương tối thiểu ($\sum e_i = 0$, $\sum x_i e_i = 0$, $\sum D_i e_i = 0$):
+$$\begin{cases} 4a + 8b + 2c = 18 \\ 8a + 20b + 4c = 44 \\ 2a + 4b + 2c = 12 \end{cases}$$`
+      },
+      {
+        label: String.raw`Ý 2 (0,35đ): Giải hệ, diễn giải $c$ và tính SSE`,
+        body: String.raw`Trừ phương trình (3) khỏi (1) được $2a + 4b = 6 \implies a + 2b = 3$. Thay lại vào (1) được $2c = 6 \implies c = 3$.
+
+Thay $c = 3$ vào (2): $8a + 20b = 32 \iff 2a + 5b = 8$. Trừ $2a + 4b = 6$ được $b = 2$ và $a = -1$.
+
+Hai đường dự đoán: bìa mềm ($D = 0$) $\hat{y} = -1 + 2x$; bìa cứng ($D = 1$) $\hat{y} = 2 + 2x$. Giữ nguyên thể tích, sách bìa cứng được mô hình khớp nặng hơn bìa mềm $c = 3$ (tức $300\text{ g}$).
+
+Bốn phần dư là $(+1,\ -1,\ -1,\ +1) \implies \text{SSE} = 1 + 1 + 1 + 1 = 4$.`
+      },
+      {
+        label: String.raw`Ý 3 (0,2đ): So sánh với khớp riêng từng loại bìa`,
+        body: String.raw`Bìa mềm qua $(1,2),(3,4)$ cho $y = x + 1$ (hệ số góc $1$); bìa cứng qua $(1,3),(3,9)$ cho $y = 3x$ (hệ số góc $3$). Cả hai đường đi qua đúng $4$ điểm nên $\text{SSE} = 0$.
+
+Mô hình chung ép hai nhóm có cùng hệ số góc $b = 2$ (không có số hạng tương tác) nên $\text{SSE} = 4 > 0$.`
+      }
+    ],
+    note: String.raw`Nếu đổi mã hóa sang $D' = 1 - D$ (bìa mềm), hệ số mới là $a' = a + c = 2$, $b' = b = 2$, $c' = -c = -3$.`
+  },
+  e19: {
+    steps: [
+      {
+        label: String.raw`Ý 1 (0,4đ): Bảng $2 \times 2$, độc lập và xung khắc`,
+        body: String.raw`Số mối hàn trong từng ô: $(A, B) = 6$, $(A, B^c) = 14$, $(A^c, B) = 24$, $(A^c, B^c) = 56$.
+
+Xác suất đúng $1$ người đánh dấu: $\frac{14 + 24}{100} = 0{,}38$.
+
+Kiểm tra độc lập: $P(A \cap B) = 0{,}06 = 0{,}20 \times 0{,}30 = P(A)P(B)$ nên $A, B$ <strong>độc lập</strong>. Vì $P(A \cap B) \neq 0$ nên $A, B$ <strong>không xung khắc</strong>.
+
+Nếu giao bằng $0$: $P(A \cup B) = 0{,}2 + 0{,}3 = 0{,}50$; lúc này xung khắc nhưng <strong>không độc lập</strong> ($0 \neq 0{,}06$).`
+      },
+      {
+        label: String.raw`Ý 2 (0,4đ): Rút $2$ bi không hoàn lại và có hoàn lại`,
+        body: String.raw`<strong>Không hoàn lại:</strong>
+$$P(\text{đúng } 1\text{ trắng}) = \frac{6}{15}\cdot\frac{9}{14} + \frac{9}{15}\cdot\frac{6}{14} = \frac{108}{210} = \frac{18}{35}$$
+$$P(2\text{ trắng} \mid \ge 1\text{ trắng}) = \frac{30/210}{1 - 72/210} = \frac{30}{138} = \frac{5}{23}$$
+<strong>Có hoàn lại:</strong>
+$$P(\text{đúng } 1\text{ trắng}) = 2\cdot\frac{6}{15}\cdot\frac{9}{15} = \frac{12}{25} = 0{,}48, \qquad P(2\text{ trắng} \mid \ge 1\text{ trắng}) = \frac{4/25}{1 - 9/25} = \frac{4}{16} = \frac{1}{4}$$`
+      }
+    ],
+    note: String.raw`Hai biến cố có xác suất dương không thể vừa xung khắc vừa độc lập.`
+  },
+  e20: {
+    steps: [
+      {
+        label: String.raw`Ý 1 (0,25đ): Xác suất ba biến cố giao xung khắc`,
+        body: String.raw`$$P(A \cap F) = \frac{d + 1}{20}\cdot\frac{1}{2} = \frac{d + 1}{40}$$
+$$P(B \cap F) = \frac{9}{20}\cdot\frac{1}{3} = \frac{3}{20} = \frac{6}{40}, \qquad P(C \cap F) = \frac{10 - d}{20}\cdot\frac{1}{4} = \frac{10 - d}{80}$$`
+      },
+      {
+        label: String.raw`Ý 2 (0,3đ): Xác suất toàn phần $P(F)$ và hậu nghiệm $P(A \mid F)$`,
+        body: String.raw`$$P(F) = \frac{2(d + 1) + 12 + (10 - d)}{80} = \frac{d + 24}{80}$$
+$$P(A \mid F) = \frac{P(A \cap F)}{P(F)} = \frac{(d + 1)/40}{(d + 24)/80} = \frac{2(d + 1)}{d + 24}$$`
+      },
+      {
+        label: String.raw`Ý 3 (0,25đ): Điều kiện $P(A \mid F) > P(C \mid F)$`,
+        body: String.raw`Do cùng mẫu số dương $P(F)$, chỉ cần so sánh hai tử số:
+$$\frac{d + 1}{40} > \frac{10 - d}{80} \iff 2(d + 1) > 10 - d \iff 3d > 8 \iff d \ge 3$$
+Vậy $d \in \{3, 4, 5, 6, 7, 8, 9\}$.`
+      }
+    ],
+    note: String.raw`Trong công thức Bayes, xác suất hậu nghiệm tỷ lệ thuận với tích tỷ trọng nguồn và xác suất phát hiện lỗi tại nguồn đó.`
+  },
+  e21: {
+    steps: [
+      {
+        label: String.raw`Ý 1 (0,4đ): CDF và PMF của $M = \max(X_1, X_2)$`,
+        body: String.raw`Có $k^2$ cặp thỏa $M \le k$ nên $F_M(k) = \frac{k^2}{36}$ ($1/36, 4/36, 9/36, 16/36, 25/36, 36/36$).
+
+Lấy hiệu liên tiếp: $P(M = k) = \frac{2k - 1}{36}$ ($\frac{1}{36}, \frac{3}{36}, \frac{5}{36}, \frac{7}{36}, \frac{9}{36}, \frac{11}{36}$; tổng bằng $1$).
+$$P(2 < M \le 5) = \frac{25 - 4}{36} = \frac{7}{12}, \qquad P(M = 5 \mid M \le 5) = \frac{9/36}{25/36} = \frac{9}{25}$$`
+      },
+      {
+        label: String.raw`Ý 2 (0,4đ): So sánh Uniform$[8,12]$ và $\mathcal{N}(10, 1^2)$`,
+        body: String.raw`<strong>Dây chuyền A (Uniform$[8,12]$):</strong>
+$$P(X > 11) = \frac{1}{4} = 0{,}25, \quad P(X > 12) = 0, \quad P(9 \le X \le 11) = \frac{2}{4} = 0{,}50\ (50\%)$$
+<strong>Dây chuyền B ($\mathcal{N}(10, 1^2)$):</strong>
+$$P(X > 11) = 1 - \Phi(1) = 0{,}1587, \quad P(X > 12) = 1 - \Phi(2) = 0{,}0228$$
+$$P(9 \le X \le 11) = 2\Phi(1) - 1 = 0{,}6826\ (68{,}26\%)$$
+Cả hai đều dưới ngưỡng $70\%$ nên <strong>chưa dây chuyền nào đạt yêu cầu</strong>.`
+      }
+    ],
+    note: String.raw`Phân phối đều có miền bị chặn $[8, 12]$ nên $P(X > 12) = 0$, còn phân phối chuẩn vẫn có đuôi dương.`
+  },
+  e22: {
+    steps: [
+      {
+        label: String.raw`Ý 1 (0,25đ): Cỡ mẫu, trung vị và trung bình`,
+        body: String.raw`$n = 5 + 2 + 2 + 1 + 0 + 2 = 12$ ngày.
+
+Dãy sắp xếp: $(0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 5, 5) \implies$ trung vị $= \frac{1 + 1}{2} = 1$ phút.
+
+Trung bình $= \frac{0(5) + 1(2) + 2(2) + 3(1) + 4(0) + 5(2)}{12} = \frac{19}{12} \approx 1{,}58$ phút.`
+      },
+      {
+        label: String.raw`Ý 2 (0,2đ): Xác suất vô điều kiện và có điều kiện`,
+        body: String.raw`$$P(X \ge 2) = \frac{2 + 1 + 0 + 2}{12} = \frac{5}{12}, \qquad P(X \ge 2 \mid X > 0) = \frac{5}{12 - 5} = \frac{5}{7}$$`
+      },
+      {
+        label: String.raw`Ý 3 (0,35đ): PMF và CDF của $K$ theo tham số $d$`,
+        body: String.raw`Tổng có $N = 12 + d$ thẻ ($5$ thẻ $\ge 2$ phút và $7 + d$ thẻ $< 2$ phút). Rút $2$ thẻ không hoàn lại:
+$$P(K = 0) = \frac{(7 + d)(6 + d)}{(12 + d)(11 + d)}, \qquad P(K = 1) = \frac{10(7 + d)}{(12 + d)(11 + d)}, \qquad P(K = 2) = \frac{20}{(12 + d)(11 + d)}$$
+Tổng tử số: $(d^2 + 13d + 42) + (10d + 70) + 20 = d^2 + 23d + 132 = (12 + d)(11 + d)$ (tổng bằng $1$).
+$$F_K(1) = 1 - P(K = 2) = 1 - \frac{20}{(12 + d)(11 + d)}$$`
+      }
+    ],
+    note: String.raw`Rút không hoàn lại làm trạng thái hai thẻ rút ra phụ thuộc nhau.`
+  },
+  e23: {
+    steps: [
+      {
+        label: String.raw`Ý 1 (0,45đ): Tính $s^2$ và KTC $t$ 95%`,
+        body: String.raw`$n = 1 + 2 + 4 + 2 + 1 = 10$; do tần số đối xứng quanh $24\text{ g}$ nên $\bar{x} = 24\text{ g}$.
+$$\text{SS} = 1(16) + 2(4) + 4(0) + 2(4) + 1(16) = 48 \implies s^2 = \frac{48}{9} = \frac{16}{3}\text{ g}^2$$
+$$\text{SE} = \sqrt{\frac{s^2}{10}} = \sqrt{\frac{8}{15}} \approx 0{,}730\text{ g}$$
+$$\text{KTC } 95\% = 24 \pm 2{,}262 \times 0{,}730 \approx 24 \pm 1{,}651 = [22{,}35;\ 25{,}65]\text{ g}$$`
+      },
+      {
+        label: String.raw`Ý 2 (0,35đ): Độ rộng và tính đối xứng khoảng bootstrap`,
+        body: String.raw`<strong>Trung bình ($\bar{x} = 5{,}8$):</strong> rộng $7{,}7 - 4{,}5 = 3{,}2\text{ s}$; khoảng cách trái $1{,}3\text{ s}$, phải $1{,}9\text{ s}$ (không đối xứng).
+
+<strong>Trung vị ($5{,}1$):</strong> rộng $6{,}4 - 4{,}1 = 2{,}3\text{ s}$; khoảng cách trái $1{,}0\text{ s}$, phải $1{,}3\text{ s}$ (không đối xứng).`
+      }
+    ],
+    note: String.raw`Khoảng bootstrap phân vị phản ánh độ lệch của phân phối lấy mẫu lại nên không nhất thiết đối xứng quanh thống kê mẫu gốc.`
+  },
+  e24: {
+    steps: [
+      {
+        label: String.raw`Ý 1 (0,45đ): KTC tỷ lệ Có/Không và cỡ mẫu tối thiểu`,
+        body: String.raw`$\hat{p} = \frac{135}{500} = 0{,}27$. Điều kiện: $n\hat{p} = 135 \ge 10$, $n(1 - \hat{p}) = 365 \ge 10$ (thỏa mãn).
+
+$\text{ME} = 1{,}96 \times 0{,}01985 \approx 0{,}0389 \implies$ KTC $95\%$ tỷ lệ Có: $[0{,}231;\ 0{,}309]$.
+
+KTC $95\%$ tỷ lệ Không: $[1 - 0{,}309;\ 1 - 0{,}231] = [0{,}691;\ 0{,}769]$.
+
+Cỡ mẫu tối thiểu: $n = \lceil 841{,}31 \rceil = 842$.`
+      },
+      {
+        label: String.raw`Ý 2 (0,35đ): So sánh 3 nhóm A, B, C`,
+        body: String.raw`$$\text{SE}_A = \sqrt{\frac{0{,}25 \cdot 0{,}75}{400}} = \frac{\sqrt{3}}{80} \approx 0{,}0217, \qquad \text{SE}_B = \text{SE}_C = \frac{\sqrt{3}}{160} \approx 0{,}0108$$
+Tỷ số độ rộng: $\frac{W_B}{W_A} = \sqrt{\frac{400}{1600}} = \frac{1}{2}$ và $\frac{W_C}{W_B} = \frac{2{,}576}{1{,}96} \approx 1{,}314$.
+
+Muốn biên sai số giảm $3$ lần thì tăng $n$ lên $3^2 = 9$ lần: $n = 400 \times 9 = 3600$.`
+      }
+    ],
+    note: String.raw`Cỡ mẫu luôn làm tròn lên (ceiling) để đảm bảo biên sai số không vượt ngưỡng.`
+  },
+  e25: {
+    steps: [
+      {
+        label: String.raw`Ý 1 (0,25đ): Tỷ lệ mẫu, điều kiện và $\text{SE}_0$`,
+        body: String.raw`$\hat{p} = \frac{130}{200} = 0{,}65$. Dưới $H_0$ ($p_0 = 0{,}60$): $np_0 = 120 \ge 10$, $n(1 - p_0) = 80 \ge 10$ (thỏa mãn).
+$$\text{SE}_0 = \sqrt{\frac{0{,}6 \cdot 0{,}4}{200}} = \frac{\sqrt{48}}{200} \approx \frac{6{,}93}{200} \approx 0{,}03465$$`
+      },
+      {
+        label: String.raw`Ý 2 (0,3đ): Kiểm định $z$ một phía mức $5\%$`,
+        body: String.raw`Giả thuyết: $H_0: p = 0{,}60$ và $H_A: p > 0{,}60$.
+$$z = \frac{0{,}65 - 0{,}60}{\text{SE}_0} = \frac{10}{\sqrt{48}} \approx \frac{10}{6{,}93} \approx 1{,}44$$
+Vì $z = 1{,}44 < 1{,}645$, ta <strong>chưa bác bỏ $H_0$</strong>; bằng chứng chưa đủ để kết luận tỷ lệ vượt $60\%$.`
+      },
+      {
+        label: String.raw`Ý 3 (0,25đ): Tìm số người hoàn tất nhỏ nhất`,
+        body: String.raw`$$\frac{k - 120}{\sqrt{48}} > 1{,}645 \iff k > 120 + 1{,}645 \times 6{,}93 \approx 131{,}40 \implies k_{\min} = 132$$`
+      }
+    ],
+    note: String.raw`Kiểm định một tỷ lệ luôn dùng $p_0$ dưới giả thuyết không để tính $\text{SE}_0$.`
+  },
+  e26: {
+    steps: [
+      {
+        label: String.raw`Ý 1 (0,45đ): Ba giả định nhân quả`,
+        body: String.raw`Năm nhất chỉ được học cách mới $\implies$ đe dọa <strong>positivity (chồng lấn)</strong>.
+
+Động cơ không được đo ảnh hưởng cả lựa chọn lẫn điểm $\implies$ đe dọa <strong>ignorability (không nhiễu có điều kiện)</strong>.
+
+Chia sẻ tài liệu sang nhóm cũ $\implies$ đe dọa <strong>SUTVA (không giao thoa)</strong>.
+
+Cả $5$ SV tình cờ chọn cùng một cách chưa chứng minh positivity bị vi phạm trong tổng thể vì cỡ mẫu nhỏ.`
+      },
+      {
+        label: String.raw`Ý 2 (0,35đ): Bảng tuân thủ $2 \times 2$`,
+        body: String.raw`Gán mới ($40$): thực dùng mới $35$, thực dùng cũ $5$.
+
+Gán cũ ($40$): thực dùng mới $0$, thực dùng cũ $40$.
+
+Tổng thực dùng: mới $35$, cũ $45$ (cả bảng $80$). So sánh theo nhóm thực dùng dễ lệch vì $5$ người tự đổi nhóm có thể khác biệt về động cơ.`
+      }
+    ],
+    note: String.raw`Phân tích theo nhóm được gán (intention-to-treat) bảo toàn tính ngẫu nhiên hóa ban đầu.`
+  },
+  e27: {
+    steps: [
+      {
+        label: String.raw`Ý 1 (0,25đ): Đơn vị và chênh lệch từng khối`,
+        body: String.raw`Đơn vị phân bổ là <strong>lớp học</strong> (tổng $10$ lớp: $4$ cao, $6$ thấp); mỗi lớp có $30$ SV.
+
+Khối cao: $\frac{84 + 86}{2} - \frac{80 + 82}{2} = 85 - 81 = +4$ điểm.
+
+Khối thấp: $\frac{72 + 74 + 76}{3} - \frac{66 + 68 + 70}{3} = 74 - 68 = +6$ điểm.`
+      },
+      {
+        label: String.raw`Ý 2 (0,3đ): Tác động trung bình có trọng số cho mẫu tham gia`,
+        body: String.raw`Tỷ trọng là $0{,}4$ (khối cao) và $0{,}6$ (khối thấp):
+$$\hat{\tau} = 0{,}4(4) + 0{,}6(6) = 1{,}6 + 3{,}6 = 5{,}2\text{ điểm}$$
+Con số này lớn hơn trung bình không trọng số $\frac{4 + 6}{2} = 5{,}0$ vì khối thấp chiếm nhiều lớp hơn.`
+      },
+      {
+        label: String.raw`Ý 3 (0,25đ): Ngoại suy sang quần thể $70\%$ khối cao`,
+        body: String.raw`$$\hat{\tau}_{\text{mới}} = 0{,}7(4) + 0{,}3(6) = 2{,}8 + 1{,}8 = 4{,}6\text{ điểm}$$
+Tác động giảm so với $5{,}2$ do tỷ trọng khối cao (nơi tác động nhỏ hơn) tăng lên.`
+      }
+    ],
+    note: String.raw`Khi tác động khác nhau giữa các tầng, đổi cơ cấu quần thể đích sẽ làm đổi tác động trung bình.`
+  },
+  e28: {
+    steps: [
+      {
+        label: String.raw`Ý 1 (0,4đ): So sánh Thiết kế A và B`,
+        body: String.raw`<strong>Thiết kế A:</strong> bốc thăm ngẫu nhiên giúp mạnh <strong>hiệu lực nội tại</strong>, nhưng lớp tự nguyện làm yếu <strong>hiệu lực bên ngoài</strong>. Có $8 \times 30 = 240$ điểm quan sát nhưng chỉ $8$ đơn vị phân bổ (cấp lớp).
+
+<strong>Thiết kế B:</strong> chọn lớp ngẫu nhiên giúp mạnh hiệu lực bên ngoài, nhưng giảng viên tự chọn phương pháp làm yếu hiệu lực nội tại.`
+      },
+      {
+        label: String.raw`Ý 2 (0,4đ): Bảng $2 \times 2$ và OR bệnh–chứng`,
+        body: String.raw`Phơi nhiễm: Bệnh $24$, Chứng $24$ (tổng $48$). Không phơi nhiễm: Bệnh $16$, Chứng $56$ (tổng $72$).
+$$\text{OR} = \frac{24 \times 56}{16 \times 24} = \frac{56}{16} = \frac{7}{2} = 3{,}5$$
+Nếu nhân đôi nhóm chứng ($48$ và $112$): $\text{OR} = \frac{24 \times 112}{16 \times 48} = 3{,}5$ (không đổi).`
+      }
+    ],
+    note: String.raw`Trong nghiên cứu bệnh–chứng không tính trực tiếp nguy cơ bệnh (risk) hay RR vì tỷ lệ ca/chứng do người chọn mẫu ấn định.`
+  },
+  e29: {
+    steps: [
+      {
+        label: String.raw`Ý 1 (0,35đ): Trung bình, các tổng độ lệch và $r$`,
+        body: String.raw`$n = 3 + 1 + 1 + 7 = 12$; $\bar{x} = \frac{40}{12} = \frac{10}{3}$; $\bar{y} = \frac{152}{12} = \frac{38}{3}$.
+$$S_{xx} = 4\!\left(-\frac{4}{3}\right)^2 + 8\!\left(\frac{2}{3}\right)^2 = \frac{32}{3}, \qquad S_{yy} = 4\!\left(-\frac{8}{3}\right)^2 + 8\!\left(\frac{4}{3}\right)^2 = \frac{128}{3}$$
+$$S_{xy} = 3\!\left(-\frac{4}{3}\right)\!\left(-\frac{8}{3}\right) + \left(-\frac{4}{3}\right)\!\left(\frac{4}{3}\right) + \left(\frac{2}{3}\right)\!\left(-\frac{8}{3}\right) + 7\!\left(\frac{2}{3}\right)\!\left(\frac{4}{3}\right) = \frac{40}{3}$$
+$$r = \frac{40/3}{\sqrt{(32/3)(128/3)}} = \frac{40}{64} = \frac{5}{8} = 0{,}625$$`
+      },
+      {
+        label: String.raw`Ý 2 (0,2đ): Đường hồi quy và dự đoán tại $x = 3$`,
+        body: String.raw`$$b_1 = \frac{S_{xy}}{S_{xx}} = \frac{40}{32} = \frac{5}{4} = 1{,}25, \qquad b_0 = \frac{38}{3} - \frac{5}{4}\cdot\frac{10}{3} = \frac{17}{2} = 8{,}5$$
+Phương trình $\hat{y} = 8{,}5 + 1{,}25x$. Tại $x = 3$: $\hat{y} = 12{,}25$ triệu đồng/tháng.`
+      },
+      {
+        label: String.raw`Ý 3 (0,25đ): Kiểm định $t$ hai phía cho $H_0: \rho = 0$`,
+        body: String.raw`Bậc tự do $df = n - 2 = 10$ (không dùng số hàng bảng tần số):
+$$t = \frac{5}{8}\sqrt{\frac{10}{1 - 25/64}} = 5\sqrt{\frac{10}{39}} \approx 5 \times 0{,}506 = 2{,}53$$
+Vì $|t| = 2{,}53 > 2{,}228$, ta <strong>bác bỏ $H_0$</strong> ở mức ý nghĩa $5\%$ và kết luận có bằng chứng liên hệ tuyến tính trong tổng thể.`
+      }
+    ],
+    note: String.raw`Đếm số người theo cột tần số ($n = 12$) thay vì đếm số hàng ($4$ hàng) khi tính các tổng và bậc tự do.`
+  },
+  e30: {
+    steps: [
+      {
+        label: String.raw`Ý 1 (0,4đ): Tổ chức bảng đo lặp và so sánh trung bình`,
+        body: String.raw`Bốn cột tối thiểu: <code class="inline-code">ma_nguoi</code>, <code class="inline-code">nhiet_do</code>, <code class="inline-code">luot_do</code>, <code class="inline-code">thoi_gian_phan_xa</code> (ba cột đầu tạo khóa duy nhất).
+
+Số hàng bảng gốc: $40 \times (5 + 5 + 4) = 560$ hàng. Bảng tóm tắt theo cặp (người, mức nhiệt): $40 \times 3 = 120$ hàng.
+
+Trung bình trực tiếp bị lệch vì mức $28\,^\circ\text{C}$ chỉ có $4$ lượt (trọng số $4/14$ thay vì $1/3$).`
+      },
+      {
+        label: String.raw`Ý 2 (0,4đ): GPA có trọng số và loại khẳng định`,
+        body: String.raw`$$\overline{\text{GPA}} = \frac{80(2{,}7) + 100(3{,}0) + 60(3{,}2)}{80 + 100 + 60} = \frac{708}{240} = 2{,}95$$
+Khẳng định mô tả: "Trong $240$ SV trả lời khảo sát, GPA trung bình là $2{,}95$."
+
+Khẳng định liên hệ: "Trong mẫu khảo sát, nhóm tự học nhiều giờ hơn có GPA trung bình cao hơn."
+
+Chưa suy rộng được ra toàn trường vì khảo sát tự nguyện không bảo đảm mẫu đại diện ngẫu nhiên.`
+      }
+    ],
+    note: String.raw`Khi số lượt đo không đều giữa các điều kiện, cần phân biệt rõ trung bình có trọng số bằng nhau theo điều kiện với trung bình gộp.`
   }
 };
