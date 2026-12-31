@@ -2,7 +2,7 @@
 
 Kho tài liệu học phần **UET.MAT1052** (Xác suất thống kê) kèm web luyện thi cuối kỳ chạy trực tiếp trên trình duyệt.
 
-Web luyện thi trực tuyến: https://alfghahoound09.github.io/MAT1052/
+Web luyện thi trực tuyến: https://alfghahoound09.github.io/XSTK_ONTHI_UET/
 
 ## Cấu trúc thư mục
 
@@ -35,7 +35,7 @@ Web luyện thi trực tuyến: https://alfghahoound09.github.io/MAT1052/
 
 ## Web luyện thi cuối kỳ
 
-- Mở trực tiếp `web ôn thi/web_on_thi_html.html` trên máy hoặc truy cập https://alfghahoound09.github.io/MAT1052/.
+- Mở trực tiếp `web ôn thi/web_on_thi_html.html` trên máy hoặc truy cập https://alfghahoound09.github.io/XSTK_ONTHI_UET/.
 - Mỗi đề rút 30 câu trắc nghiệm cân bằng 4 khối tuần (Tuần 1-4: 8, Tuần 5-8: 8, Tuần 9-12: 7, Tuần 13-15: 7) và 5 câu tự luận (1 câu mỗi nhóm, ưu tiên câu gắn `Mẫu` ôn thi hơn câu cũ theo trọng số 4:1), không lặp lại đề liền trước.
 - Chế độ **Thi thử** ẩn giải thích tới khi nộp bài; chế độ **Ôn tập** hiện nút xem giải thích chi tiết ở từng câu.
 - Công thức toán hiển thị bằng KaTeX khi có mạng và tự chuyển về HTML sẵn có khi offline.
