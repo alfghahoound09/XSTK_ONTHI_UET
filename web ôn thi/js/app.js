@@ -24,6 +24,9 @@ const state = {
   reviewingAttemptId: null,
   lastSubmittedAttemptId: null,
   reviewFilter: 'all',     // 'all' | 'wrong' | 'unanswered' | 'correct'
+  highlightEnabled: true,
+  highlights: {},          // { [cardId]: [{ hlId, scope, start, end }] }
+  nextHighlightSeq: 1,
   currentMcqs: [],         // 30 câu đã hợp nhất từ 4 bank (hoặc câu sai khi làm lại)
   currentEssays: [],       // 5 câu tự luận đã hợp nhất từ 4 bank (1 câu/nhóm)
   lastExamMcqIds: new Set(),
@@ -458,6 +461,7 @@ function generateNewExam() {
   state.reviewingAttemptId = null;
   state.lastSubmittedAttemptId = null;
   state.reviewFilter = 'all';
+  state.highlights = {};
   state.currentMcqs = shuffleArray(pickedMcqs).map(hydrateMcqFromBanks);
 
   // Rút 1 câu tự luận từ mỗi nhóm (5 nhóm, tổng 5 câu), ưu tiên câu gắn Mẫu ôn thi hơn câu cũ và tránh lặp đề liền trước
@@ -499,6 +503,7 @@ function startRetrySession(mcqItems, sourceLabel) {
   state.reviewingAttemptId = null;
   state.lastSubmittedAttemptId = null;
   state.reviewFilter = 'all';
+  state.highlights = {};
   state.activeTab = 'mcq';
   state.currentMcqs = shuffleArray(mcqItems).map(shuffleMcqOptions);
   state.userAnswers = {};
@@ -649,6 +654,7 @@ function openReviewAttempt(attemptId) {
   state.reviewingAttemptId = attempt.id;
   state.lastSubmittedAttemptId = null;
   state.reviewFilter = 'all';
+  state.highlights = {};
   state.activeTab = 'mcq';
   state.currentMcqs = restoredMcqs;
   state.currentEssays = isRetryAttempt ? [] : restoredEssays;
@@ -1278,7 +1284,7 @@ function buildMcqCard(q, idx) {
     btn.innerHTML = `
       <span class="opt-main">
         <span class="opt-key" aria-hidden="true">${letters[optIdx]}</span>
-        <span>${displayOpt}</span>
+        <span class="opt-text">${displayOpt}</span>
       </span>
       ${badgeHtml}
     `;
@@ -1341,6 +1347,7 @@ function buildMcqCard(q, idx) {
     card.appendChild(expBox);
   }
 
+  applyHighlightsToCard(card, q.id);
   return card;
 }
 
@@ -1508,6 +1515,7 @@ function buildEssayCard(item, idx) {
     card.appendChild(solBox);
   }
 
+  applyHighlightsToCard(card, item.id);
   return card;
 }
 
@@ -1578,6 +1586,373 @@ function renderAll() {
   renderReviewFilterBar();
   renderMcqList();
   renderEssayList();
+  updateHighlightUI();
+}
+
+// =========================================================================
+// 6b. HIGHLIGHT CHỮ BẰNG GIỮ CHUỘT TRÁI + KÉO (THI THỬ & ÔN TẬP)
+// =========================================================================
+let hlDragOrigin = null;
+let suppressNextOptClick = false;
+
+function getHighlightScopes(card) {
+  if (!card || !card.querySelector) return [];
+  const scopes = [];
+  const titleEl = card.querySelector('.essay-title');
+  if (titleEl) scopes.push({ key: 'title', el: titleEl });
+  const bodyEl = card.querySelector('.q-body');
+  if (bodyEl) scopes.push({ key: 'body', el: bodyEl });
+  if (card.querySelectorAll) {
+    card.querySelectorAll('.opt-btn').forEach(btn => {
+      const idx = btn.getAttribute('data-opt-index');
+      const txtEl = btn.querySelector('.opt-text');
+      if (idx !== null && txtEl) scopes.push({ key: `opt-${idx}`, el: txtEl });
+    });
+  }
+  const feedbackEl = card.querySelector('.feedback-box');
+  if (feedbackEl) scopes.push({ key: 'feedback', el: feedbackEl });
+  const solutionEl = card.querySelector('.solution-box');
+  if (solutionEl) scopes.push({ key: 'solution', el: solutionEl });
+  return scopes;
+}
+
+function isInsideKatexMathml(node) {
+  let cur = node && node.nodeType === 1 ? node : node && node.parentElement;
+  while (cur) {
+    if (cur.classList && cur.classList.contains('katex-mathml')) return true;
+    cur = cur.parentElement;
+  }
+  return false;
+}
+
+function collectHighlightTextNodes(root) {
+  if (!root || typeof document.createTreeWalker !== 'function' || typeof NodeFilter === 'undefined') {
+    return [];
+  }
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      if (!node || !node.textContent || node.textContent.length === 0) return NodeFilter.FILTER_REJECT;
+      if (isInsideKatexMathml(node)) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const nodes = [];
+  let cur = walker.nextNode();
+  while (cur) {
+    nodes.push(cur);
+    cur = walker.nextNode();
+  }
+  return nodes;
+}
+
+function unwrapHighlightsInScope(scopeEl) {
+  if (!scopeEl || !scopeEl.querySelectorAll) return;
+  const marks = [...scopeEl.querySelectorAll('mark.user-hl')];
+  if (marks.length === 0) return;
+  marks.forEach(mark => {
+    const parent = mark.parentNode;
+    if (!parent) return;
+    while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+    parent.removeChild(mark);
+  });
+  if (typeof scopeEl.normalize === 'function') scopeEl.normalize();
+}
+
+function buildDisjointSegments(entries, maxLen) {
+  const valid = entries
+    .map(e => ({ hlId: e.hlId, start: Math.max(0, e.start), end: Math.min(maxLen, e.end) }))
+    .filter(e => e.start < e.end);
+  if (valid.length === 0) return [];
+
+  const pointsSet = new Set();
+  valid.forEach(e => {
+    pointsSet.add(e.start);
+    pointsSet.add(e.end);
+  });
+  const points = [...pointsSet].sort((a, b) => a - b);
+  const segments = [];
+  for (let i = 0; i < points.length - 1; i++) {
+    const a = points[i];
+    const b = points[i + 1];
+    let winner = null;
+    for (let j = valid.length - 1; j >= 0; j--) {
+      if (valid[j].start <= a && valid[j].end >= b) {
+        winner = valid[j].hlId;
+        break;
+      }
+    }
+    if (!winner) continue;
+    const prev = segments[segments.length - 1];
+    if (prev && prev.hlId === winner && prev.end === a) {
+      prev.end = b;
+    } else {
+      segments.push({ start: a, end: b, hlId: winner });
+    }
+  }
+  return segments;
+}
+
+function renderScopeHighlights(scopeEl, entries, isOptionScope = false) {
+  unwrapHighlightsInScope(scopeEl);
+  if (!entries || entries.length === 0) return;
+
+  const textNodes = collectHighlightTextNodes(scopeEl);
+  if (textNodes.length === 0) return;
+  const totalLen = textNodes.reduce((sum, n) => sum + n.textContent.length, 0);
+  const segments = buildDisjointSegments(entries, totalLen);
+  if (segments.length === 0) return;
+
+  const wraps = [];
+  let cursor = 0;
+  textNodes.forEach(tn => {
+    const len = tn.textContent.length;
+    const nodeStart = cursor;
+    const nodeEnd = cursor + len;
+    segments.forEach(seg => {
+      const s = Math.max(seg.start, nodeStart);
+      const e = Math.min(seg.end, nodeEnd);
+      if (s < e) {
+        wraps.push({ tn, localStart: s - nodeStart, localEnd: e - nodeStart, hlId: seg.hlId });
+      }
+    });
+    cursor = nodeEnd;
+  });
+
+  // Bọc từ cuối về đầu để giữ nguyên offset của các đoạn phía trước trong cùng text node
+  for (let i = wraps.length - 1; i >= 0; i--) {
+    const w = wraps[i];
+    const parent = w.tn.parentNode;
+    if (!parent) continue;
+    if (w.localEnd < w.tn.textContent.length) {
+      w.tn.splitText(w.localEnd);
+    }
+    const targetNode = w.localStart > 0 ? w.tn.splitText(w.localStart) : w.tn;
+    const mark = document.createElement('mark');
+    mark.className = 'user-hl';
+    mark.setAttribute('data-hl-id', w.hlId);
+    mark.setAttribute('title', isOptionScope ? 'Đúp chuột để bỏ highlight' : 'Bấm để bỏ highlight');
+    parent.insertBefore(mark, targetNode);
+    mark.appendChild(targetNode);
+  }
+}
+
+function applyHighlightsToCard(card, cardKey) {
+  const list = state.highlights[cardKey];
+  if (!list || list.length === 0) return;
+  const scopes = getHighlightScopes(card);
+  scopes.forEach(sc => {
+    const entries = list.filter(item => item.scope === sc.key);
+    if (entries.length > 0) {
+      renderScopeHighlights(sc.el, entries, sc.key.startsWith('opt-'));
+    }
+  });
+}
+
+function getHighlightCount() {
+  const ids = new Set();
+  Object.values(state.highlights).forEach(list => {
+    list.forEach(item => ids.add(item.hlId));
+  });
+  return ids.size;
+}
+
+function updateHighlightUI() {
+  if (document.body && document.body.classList) {
+    document.body.classList.toggle('highlight-active', state.highlightEnabled);
+  }
+  const toggleBtn = document.getElementById('btn-highlight-toggle');
+  if (toggleBtn) {
+    toggleBtn.setAttribute('aria-pressed', String(state.highlightEnabled));
+    toggleBtn.className = state.highlightEnabled ? 'btn-primary' : 'btn-secondary';
+    toggleBtn.textContent = state.highlightEnabled ? 'Đang bật' : 'Đang tắt';
+  }
+  const count = getHighlightCount();
+  const countEl = document.getElementById('sidebar-highlight-count');
+  if (countEl) countEl.textContent = `${count} vùng`;
+  const clearBtn = document.getElementById('btn-highlight-clear');
+  if (clearBtn) clearBtn.disabled = count === 0;
+}
+
+function captureSelectionHighlight() {
+  if (!state.highlightEnabled || typeof window.getSelection !== 'function') return false;
+  const sel = window.getSelection();
+  if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return false;
+  if (!sel.toString().trim()) return false;
+
+  const range = sel.getRangeAt(0);
+  const startEl = range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement;
+  const endEl = range.endContainer.nodeType === 1 ? range.endContainer : range.endContainer.parentElement;
+  const startCard = startEl && startEl.closest ? startEl.closest('.q-card') : null;
+  const endCard = endEl && endEl.closest ? endEl.closest('.q-card') : null;
+  if (!startCard || startCard !== endCard || !startCard.id.startsWith('card-')) return false;
+
+  const cardKey = startCard.id.slice(5);
+  const scopes = getHighlightScopes(startCard);
+  const newEntries = [];
+  const hlId = `hl_${state.nextHighlightSeq}`;
+
+  scopes.forEach(sc => {
+    const textNodes = collectHighlightTextNodes(sc.el);
+    let cursor = 0;
+    let minOff = Infinity;
+    let maxOff = -1;
+    textNodes.forEach(tn => {
+      const len = tn.textContent.length;
+      let cmpStart = 0;
+      let cmpEnd = 0;
+      try {
+        cmpStart = range.comparePoint(tn, 0);
+        cmpEnd = range.comparePoint(tn, len);
+      } catch (e) {
+        cursor += len;
+        return;
+      }
+      if (cmpStart === 1 || cmpEnd === -1) {
+        cursor += len;
+        return;
+      }
+      const localStart = tn === range.startContainer ? range.startOffset : 0;
+      const localEnd = tn === range.endContainer ? range.endOffset : len;
+      if (localStart < localEnd) {
+        minOff = Math.min(minOff, cursor + localStart);
+        maxOff = Math.max(maxOff, cursor + localEnd);
+      }
+      cursor += len;
+    });
+    if (minOff < maxOff) {
+      newEntries.push({ hlId, scope: sc.key, start: minOff, end: maxOff, el: sc.el, isOpt: sc.key.startsWith('opt-') });
+    }
+  });
+
+  if (newEntries.length === 0) return false;
+
+  state.nextHighlightSeq++;
+  if (!state.highlights[cardKey]) state.highlights[cardKey] = [];
+  newEntries.forEach(item => {
+    state.highlights[cardKey].push({ hlId: item.hlId, scope: item.scope, start: item.start, end: item.end });
+  });
+  newEntries.forEach(item => {
+    const entries = state.highlights[cardKey].filter(x => x.scope === item.scope);
+    renderScopeHighlights(item.el, entries, item.isOpt);
+  });
+
+  if (typeof sel.removeAllRanges === 'function') sel.removeAllRanges();
+  updateHighlightUI();
+  return true;
+}
+
+function removeHighlightById(hlId) {
+  if (!hlId) return;
+  const touched = [];
+  Object.keys(state.highlights).forEach(cardKey => {
+    const list = state.highlights[cardKey];
+    const hitScopes = new Set();
+    const kept = [];
+    list.forEach(item => {
+      if (item.hlId === hlId) hitScopes.add(item.scope);
+      else kept.push(item);
+    });
+    if (hitScopes.size > 0) {
+      if (kept.length > 0) state.highlights[cardKey] = kept;
+      else delete state.highlights[cardKey];
+      touched.push({ cardKey, hitScopes });
+    }
+  });
+
+  touched.forEach(({ cardKey, hitScopes }) => {
+    const card = document.getElementById(`card-${cardKey}`);
+    if (!card) return;
+    const remaining = state.highlights[cardKey] || [];
+    getHighlightScopes(card).forEach(sc => {
+      if (hitScopes.has(sc.key)) {
+        renderScopeHighlights(sc.el, remaining.filter(x => x.scope === sc.key), sc.key.startsWith('opt-'));
+      }
+    });
+  });
+
+  updateHighlightUI();
+}
+
+function clearAllHighlights() {
+  if (getHighlightCount() === 0) return;
+  state.highlights = {};
+  ['section-mcq', 'section-essay'].forEach(secId => {
+    const sec = document.getElementById(secId);
+    if (sec) unwrapHighlightsInScope(sec);
+  });
+  updateHighlightUI();
+  showToast('Đã xóa toàn bộ vùng highlight.');
+}
+
+function bindHighlightEvents() {
+  ['section-mcq', 'section-essay'].forEach(secId => {
+    const sec = document.getElementById(secId);
+    if (!sec) return;
+
+    sec.addEventListener('mousedown', (event) => {
+      if (event.button !== 0) return;
+      suppressNextOptClick = false;
+      const target = event.target;
+      hlDragOrigin = {
+        x: event.clientX,
+        y: event.clientY,
+        inOpt: Boolean(target && target.closest && target.closest('.opt-btn'))
+      };
+    });
+
+    sec.addEventListener('click', (event) => {
+      if (suppressNextOptClick) {
+        suppressNextOptClick = false;
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      if (!state.highlightEnabled) return;
+      const sel = typeof window.getSelection === 'function' ? window.getSelection() : null;
+      if (sel && !sel.isCollapsed) return;
+      const target = event.target;
+      const mark = target && target.closest ? target.closest('mark.user-hl') : null;
+      if (!mark) return;
+      if (mark.closest('.opt-btn')) return;
+      removeHighlightById(mark.getAttribute('data-hl-id'));
+    }, true);
+
+    sec.addEventListener('dblclick', (event) => {
+      if (!state.highlightEnabled) return;
+      const target = event.target;
+      const mark = target && target.closest ? target.closest('mark.user-hl') : null;
+      if (!mark || !mark.closest('.opt-btn')) return;
+      const sel = typeof window.getSelection === 'function' ? window.getSelection() : null;
+      if (sel && typeof sel.removeAllRanges === 'function') sel.removeAllRanges();
+      removeHighlightById(mark.getAttribute('data-hl-id'));
+    });
+  });
+
+  if (typeof document.addEventListener === 'function') {
+    document.addEventListener('mouseup', (event) => {
+      if (event.button !== 0 || !hlDragOrigin) return;
+      const origin = hlDragOrigin;
+      hlDragOrigin = null;
+      const moved = Math.hypot(event.clientX - origin.x, event.clientY - origin.y) > 4;
+      const didHighlight = captureSelectionHighlight();
+      if (didHighlight && (moved || origin.inOpt)) {
+        suppressNextOptClick = true;
+        setTimeout(() => { suppressNextOptClick = false; }, 0);
+      }
+    });
+  }
+
+  const toggleBtn = document.getElementById('btn-highlight-toggle');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      state.highlightEnabled = !state.highlightEnabled;
+      updateHighlightUI();
+    });
+  }
+  const clearBtn = document.getElementById('btn-highlight-clear');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', clearAllHighlights);
+  }
 }
 
 // =========================================================================
@@ -1655,8 +2030,10 @@ window.addEventListener('DOMContentLoaded', () => {
   tabEssay.addEventListener('keydown', handleTabKey);
 
   window.addEventListener('resize', syncHeaderOffset);
+  bindHighlightEvents();
   updateThemeUI();
   updateTimerUI();
+  updateHighlightUI();
   syncHeaderOffset();
   generateNewExam();
 });

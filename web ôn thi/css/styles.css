@@ -100,6 +100,16 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+::selection {
+  background-color: #fde047;
+  color: #0f172a;
+}
+
+html.dark ::selection {
+  background-color: #a16207;
+  color: #fef9c3;
+}
+
 h1,
 h2,
 h3 {
@@ -1034,7 +1044,37 @@ html.dark .score-stat.is-total .score-stat-value {
   border: 1px solid var(--color-border);
   background-color: var(--color-surface);
   color: var(--color-text);
+  user-select: text;
+  -webkit-user-select: text;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.opt-key,
+.opt-badge {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+mark.user-hl {
+  background-color: #fef08a;
+  color: #0f172a;
+  border-radius: 0.125rem;
+  box-shadow: inset 0 -2px 0 #eab308;
+  cursor: pointer;
+}
+
+html.dark mark.user-hl {
+  background-color: #854d0e;
+  color: #fef9c3;
+  box-shadow: inset 0 -2px 0 #facc15;
+}
+
+body.highlight-active .q-body,
+body.highlight-active .essay-title,
+body.highlight-active .feedback-box,
+body.highlight-active .solution-box,
+body.highlight-active .opt-text {
+  cursor: text;
 }
 
 .opt-btn:not(:disabled):hover {
@@ -1785,5 +1825,14 @@ table.data-table tr:nth-child(even) td {
   .solution-step {
     box-shadow: none;
     break-inside: avoid;
+  }
+
+  mark.user-hl {
+    background-color: #fef08a !important;
+    color: #0f172a !important;
+    box-shadow: none;
+    border-bottom: 1.5px solid #ca8a04;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 }
