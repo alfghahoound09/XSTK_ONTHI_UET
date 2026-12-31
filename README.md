@@ -40,3 +40,4 @@ Web luyện thi trực tuyến: https://alfghahoound09.github.io/XSTK_ONTHI_UET/
 - Chế độ **Thi thử** ẩn giải thích tới khi nộp bài; chế độ **Ôn tập** hiện nút xem giải thích chi tiết ở từng câu.
 - Công thức toán hiển thị bằng KaTeX khi có mạng và tự chuyển về HTML sẵn có khi offline.
 - Lưu lịch sử thi thử tự động khi nộp bài vào `localStorage`, xem lại đúng đề đã làm kèm lọc câu sai/chưa làm/đúng, xuất file JSON và lọc làm lại các câu sai hoặc chưa làm.
+- Hỗ trợ tô sáng (highlight) chữ bằng thao tác giữ chuột trái và kéo trong cả chế độ **Thi thử** và **Ôn tập** (bấm vùng tô để bỏ, đúp chuột trong phương án).
