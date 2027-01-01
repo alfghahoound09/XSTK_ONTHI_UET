@@ -22,10 +22,10 @@ Web luyện thi trực tuyến: https://alfghahoound09.github.io/XSTK_ONTHI_UET/
 │   ├── css/
 │   │   └── styles.css               # Bố cục hai cột, dark mode, định dạng LaTeX, bảng và in ấn
 │   ├── data/
-│   │   ├── mcq-bank.js              # 109 câu trắc nghiệm (T1-4: 40, T5-8: 33, T9-12: 22, T13-15: 14)
+│   │   ├── mcq-bank.js              # 128 câu trắc nghiệm (T1-4: 40, T5-8: 33, T9-12: 33, T13-15: 22)
 │   │   ├── essay-bank.js            # 30 câu tự luận (5 nhóm: 7/7/6/6/4)
 │   │   ├── questions-latex.js       # Bản LaTeX cho câu hỏi, phương án và đề tự luận
-│   │   └── explanations-latex.js    # Lời giải chi tiết từng bước bằng LaTeX cho đủ 139 câu
+│   │   └── explanations-latex.js    # Lời giải chi tiết từng bước bằng LaTeX cho đủ 158 câu
 │   └── js/
 │       ├── theme-init.js            # Áp dụng chế độ sáng hoặc tối trước khi hiển thị trang
 │       └── app.js                   # Trộn đề 8+8+7+7 chống lặp, chấm điểm, KaTeX fallback, lưu lịch sử, xuất JSON và làm lại câu sai
@@ -36,7 +36,7 @@ Web luyện thi trực tuyến: https://alfghahoound09.github.io/XSTK_ONTHI_UET/
 ## Web luyện thi cuối kỳ
 
 - Mở trực tiếp `web ôn thi/web_on_thi_html.html` trên máy hoặc truy cập https://alfghahoound09.github.io/XSTK_ONTHI_UET/.
-- Mỗi đề rút 30 câu trắc nghiệm cân bằng 4 khối tuần (Tuần 1-4: 8, Tuần 5-8: 8, Tuần 9-12: 7, Tuần 13-15: 7; ưu tiên câu gắn `Mẫu` theo trọng số 5:1) và 5 câu tự luận (1 câu mỗi nhóm, ưu tiên câu gắn `Mẫu` ôn thi hơn câu cũ theo trọng số 4:1), không lặp lại đề liền trước.
+- Mỗi đề rút 30 câu trắc nghiệm cân bằng 4 khối tuần (Tuần 1-4: 8, Tuần 5-8: 8, Tuần 9-12: 7, Tuần 13-15: 7; ưu tiên theo trọng số `Mẫu : Slide : Đề GK = 5 : 2 : 1`) và 5 câu tự luận (1 câu mỗi nhóm, ưu tiên câu gắn `Mẫu` ôn thi hơn câu cũ theo trọng số 4:1), không lặp lại đề liền trước.
 - Chế độ **Thi thử** ẩn giải thích tới khi nộp bài; chế độ **Ôn tập** hiện nút xem giải thích chi tiết ở từng câu.
 - Công thức toán hiển thị bằng KaTeX khi có mạng và tự chuyển về HTML sẵn có khi offline.
 - Lưu lịch sử thi thử tự động khi nộp bài vào `localStorage`, xem lại đúng đề đã làm kèm lọc câu sai/chưa làm/đúng, xuất file JSON và lọc làm lại các câu sai hoặc chưa làm.
