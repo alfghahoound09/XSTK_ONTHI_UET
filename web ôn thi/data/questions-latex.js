@@ -719,5 +719,136 @@ bill_length_mm        1.083</pre>Dự đoán chiều dài cánh bơi của một
   <li>Đo thời gian phản xạ của $40$ người ở $3$ mức nhiệt ($20,\ 24,\ 28\,^\circ\text{C}$). Thực tế mỗi người có $5$ lượt ở $20\,^\circ\text{C}$, $5$ lượt ở $24\,^\circ\text{C}$ và $4$ lượt ở $28\,^\circ\text{C}$. Nêu cấu trúc khung dữ liệu (mỗi hàng $1$ lượt đo), tính số hàng của khung dữ liệu và số hàng của bảng tóm tắt theo cặp (người, mức nhiệt). Giải thích vì sao TB trực tiếp tất cả lượt đo khác với TB có trọng số bằng nhau theo $3$ mức nhiệt.</li>
   <li>Một trường thu khảo sát tự nguyện về GPA: Dưới $8$ giờ/tuần ($80$ SV, TB $2{,}7$); $8$–$15$ giờ ($100$ SV, TB $3{,}0$); Trên $15$ giờ ($60$ SV, TB $3{,}2$). Tính GPA trung bình chung theo trọng số, viết $1$ khẳng định mô tả, $1$ khẳng định liên hệ và giải thích vì sao chưa suy rộng được ra toàn trường.</li>
 </ol>`
+  },
+
+  // ======================= SLIDE TUẦN 9 - 15 (m110 -> m128) =======================
+  m110: {
+    question: String.raw`Mẫu ngẫu nhiên $n = 50$ sinh viên có chiều cao trung bình $160\text{ cm}$ từ tổng thể chuẩn đã biết $\sigma = 5\text{ cm}$ (cho $z_{0{,}025} = 1{,}96$ và $\sqrt{50} \approx 7{,}07$). Khoảng tin cậy $95\%$ cho chiều cao trung bình tổng thể là gì?`,
+    options: [
+      String.raw`$[158{,}61;\ 161{,}39]\text{ cm}$`,
+      String.raw`$[155{,}00;\ 165{,}00]\text{ cm}$`,
+      String.raw`$[159{,}02;\ 160{,}98]\text{ cm}$`,
+      String.raw`$[157{,}23;\ 162{,}77]\text{ cm}$`
+    ]
+  },
+  m111: {
+    question: String.raw`Một trung tâm muốn ước lượng thời gian xử lý trung bình với KTC $95\%$ ($z = 1{,}96$), biên sai số không quá $E = 3$ phút, biết $\sigma \approx 12$ phút. Cần tối thiểu bao nhiêu bản ghi hợp lệ, và nếu dự phòng $10\%$ bản ghi không hợp lệ thì cần chọn ban đầu bao nhiêu yêu cầu?`,
+    options: [
+      String.raw`$62$ bản ghi hợp lệ; chọn ban đầu $69$ yêu cầu`,
+      String.raw`$61$ bản ghi hợp lệ; chọn ban đầu $68$ yêu cầu`,
+      String.raw`$62$ bản ghi hợp lệ; chọn ban đầu $68$ yêu cầu`,
+      String.raw`$16$ bản ghi hợp lệ; chọn ban đầu $18$ yêu cầu`
+    ]
+  },
+  m112: {
+    question: String.raw`Trong kiểm định hoán vị, $12$ cảm biến được gán ngẫu nhiên $6$ vào A và $6$ vào B. Quan sát thấy A đạt $5/6$, B đạt $2/6$ (tổng $7$ đạt, $5$ không đạt; $\binom{12}{6} = 924$). Xác suất dưới $H_0$ để A đạt ít nhất $5$ cảm biến (tức $p$-value một phía) là bao nhiêu?`,
+    options: [
+      String.raw`$\frac{4}{33}\ (\approx 0{,}121)$`,
+      String.raw`$\frac{105}{924}\ (\approx 0{,}114)$`,
+      String.raw`$\frac{7}{924}\ (\approx 0{,}008)$`,
+      String.raw`$\frac{1}{2}\ (= 0{,}500)$`
+    ]
+  },
+  m114: {
+    question: String.raw`Trong kiểm định $t$ hai mẫu độc lập <strong>gộp phương sai</strong> (như so sánh hai chất xúc tác đều có $n_1 = n_2 = 8$, tổng thể chuẩn, giả định $\sigma_1 = \sigma_2$), số bậc tự do $df$ bằng bao nhiêu?`,
+    options: [String.raw`$14$`, String.raw`$7$`, String.raw`$16$`, String.raw`$15$`]
+  },
+  m115: {
+    question: String.raw`Khi so sánh hai trung bình từ hai mẫu độc lập có phương sai mẫu khác nhau rõ rệt (như $s_1 = 7{,}63$ và $s_2 = 15{,}3$, $n_1 = n_2 = 10$) và <strong>không muốn giả định</strong> $\sigma_1 = \sigma_2$, nên chọn kiểm định nào?`,
+    options: [
+      String.raw`Kiểm định $t$ không gộp phương sai (Welch)`,
+      String.raw`Kiểm định $t$ gộp phương sai với $df = 18$`,
+      String.raw`Kiểm định $t$ ghép cặp trên hiệu từng cặp`,
+      String.raw`Kiểm định $\chi^2$ về độ phù hợp`
+    ]
+  },
+  m116: {
+    question: String.raw`Hai phương pháp Karlsruhe và Lehigh cùng dự đoán sức chịu cắt trên <strong>$9$ dầm thép</strong>. Chín hiệu số $D_i$ cho trung bình $\bar{d} \approx 0{,}274$ và $s_D \approx 0{,}135$ (cho $t_{0{,}025;\,8} = 2{,}306$). Thống kê kiểm định $t$ ghép cặp và quyết định ở mức $5\%$ (hai phía) là gì?`,
+    options: [
+      String.raw`$t \approx 6{,}09$ ($df = 8$); bác bỏ $H_0$`,
+      String.raw`$t \approx 2{,}03$ ($df = 8$); không bác bỏ $H_0$`,
+      String.raw`$t \approx 6{,}09$ ($df = 16$); bác bỏ $H_0$`,
+      String.raw`$t \approx 1{,}83$ ($df = 8$); không bác bỏ $H_0$`
+    ]
+  },
+  m117: {
+    question: String.raw`Kiểm định $\chi^2$ độ phù hợp cho quy luật Benford trên $9$ chữ số đầu ($d = 1, \dots, 9$; $n = 366$, mọi $E_d > 5$) thu được thống kê $q \approx 28{,}083$. Biết $\chi^2_{0{,}05;\,8} \approx 15{,}507$. Bậc tự do và kết luận ở mức $5\%$ là gì?`,
+    options: [
+      String.raw`$df = 8$; bác bỏ $H_0$ (dữ liệu không phù hợp Benford)`,
+      String.raw`$df = 9$; bác bỏ $H_0$`,
+      String.raw`$df = 8$; không bác bỏ $H_0$ vì $q$ ở đuôi trái`,
+      String.raw`$df = 7$; không bác bỏ $H_0$`
+    ]
+  },
+  m118: {
+    question: String.raw`Trong kiểm định $\chi^2$ về tính độc lập trên bảng $2 \times 3$ (hình thức trả lương $\times$ $3$ phương án bảo hiểm; tổng $500$ nhân viên, hàng "Lương cố định" có $340$ người, cột "Phương án 1" có $200$ người), tần số kỳ vọng $E_{11}$ và bậc tự do $df$ là bao nhiêu?`,
+    options: [
+      String.raw`$E_{11} = 136;\ df = 2$`,
+      String.raw`$E_{11} = 136;\ df = 5$`,
+      String.raw`$E_{11} = 170;\ df = 2$`,
+      String.raw`$E_{11} = 136;\ df = 3$`
+    ]
+  },
+  m119: {
+    question: String.raw`Bảng kết quả tiềm năng huyết áp (mmHg) cho $5$ cá thể $(Y(1), Y(0), Z)$: $(130, 140, 1)$, $(125, 138, 0)$, $(150, 150, 1)$, $(118, 130, 0)$, $(135, 142, 1)$. Bộ giá trị $(\text{ATE},\ \text{ATT},\ \text{ATC})$ là bao nhiêu?`,
+    options: [
+      String.raw`$\text{ATE} = -8{,}4;\ \text{ATT} = -\frac{17}{3}\ (\approx -5{,}67);\ \text{ATC} = -12{,}5$`,
+      String.raw`$\text{ATE} = -8{,}4;\ \text{ATT} = -12{,}5;\ \text{ATC} = -\frac{17}{3}$`,
+      String.raw`$\text{ATE} = -9{,}1;\ \text{ATT} = -5{,}67;\ \text{ATC} = -12{,}5$`,
+      String.raw`$\text{ATE} = +8{,}4;\ \text{ATT} = +5{,}67;\ \text{ATC} = +12{,}5$`
+    ]
+  },
+  m121: {
+    question: String.raw`Trong thí nghiệm phân khối gồm hai khối kích thước $4$ đơn vị và $6$ đơn vị, mỗi khối chia đều một nửa vào nhóm can thiệp và một nửa vào đối chứng. Có tổng cộng bao nhiêu cách gán ngẫu nhiên khác nhau?`,
+    options: [String.raw`$120$`, String.raw`$210$`, String.raw`$26$`, String.raw`$60$`]
+  },
+  m122: {
+    question: String.raw`Một thí nghiệm phân khối có $3$ khối với trọng số ($n_k/N$) lần lượt là $0{,}3;\ 0{,}5;\ 0{,}2$ và ước lượng chênh lệch hiệu quả trong từng khối lần lượt là $6;\ 4;\ -2$. Tác động trung bình phân khối là bao nhiêu?`,
+    options: [String.raw`$3{,}4$`, String.raw`$2{,}67$`, String.raw`$4{,}2$`, String.raw`$3{,}8$`]
+  },
+  m123: {
+    question: String.raw`Một nghiên cứu thuần tập ghi nhận $60/600$ người phơi nhiễm mắc bệnh và $30/600$ người không phơi nhiễm mắc bệnh. Cặp chỉ số $(\text{RR},\ \text{OR})$ xấp xỉ là bao nhiêu?`,
+    options: [
+      String.raw`$\text{RR} = 2{,}0;\ \text{OR} \approx 2{,}11$`,
+      String.raw`$\text{RR} = 2{,}11;\ \text{OR} = 2{,}0$`,
+      String.raw`$\text{RR} = 2{,}0;\ \text{OR} = 2{,}0$`,
+      String.raw`$\text{RR} = 0{,}5;\ \text{OR} \approx 0{,}47$`
+    ]
+  },
+  m124: {
+    question: String.raw`Trong dữ liệu <code class="inline-code">cars</code> (tốc độ chủ yếu $4$–$25$ dặm/giờ), xuất hiện thêm $1$ điểm có tốc độ $45$ dặm/giờ (leverage cao). Phát biểu nào đúng?`,
+    options: [
+      String.raw`Điểm leverage cao chỉ trở thành điểm ảnh hưởng mạnh khi giá trị $y$ của nó lệch xa xu hướng cũ`,
+      String.raw`Mọi điểm leverage cao đều chắc chắn kéo lệch hệ số góc của đường hồi quy`,
+      String.raw`Điểm leverage cao luôn làm tăng hệ số xác định $R^2$ nhưng không bao giờ đổi độ dốc`,
+      String.raw`Nên xóa ngay điểm này mà không cần kiểm tra phần dư hay xu hướng`
+    ]
+  },
+  m125: {
+    question: String.raw`Hồi quy từng biến dự đoán theo các biến còn lại trên dữ liệu <code class="inline-code">stackloss</code> cho $R_j^2$: <code class="inline-code">air_flow = 0.65</code>, <code class="inline-code">water_temp = 0.60</code>, <code class="inline-code">acid_conc = 0.25</code>. Bộ chỉ số $\text{VIF} = \frac{1}{1 - R_j^2}$ và nhận định so với ngưỡng $5$ là gì?`,
+    options: [
+      String.raw`$2{,}86;\ 2{,}50;\ 1{,}33$ (chưa biến nào đáng lo ngại về đa cộng tuyến)`,
+      String.raw`$0{,}35;\ 0{,}40;\ 0{,}75$ (không có đa cộng tuyến)`,
+      String.raw`$2{,}86;\ 2{,}50;\ 1{,}33$ (biến <code class="inline-code">air_flow</code> vượt ngưỡng nghiêm trọng)`,
+      String.raw`$1{,}54;\ 1{,}67;\ 4{,}00$ (biến <code class="inline-code">acid_conc</code> đáng lo ngại nhất)`
+    ]
+  },
+  m126: {
+    question: String.raw`Mô hình A (cộng tính, không tương tác) có $R^2 = 0{,}85$. Mô hình B (thêm số hạng tương tác) có $R^2 = 0{,}86$ và $p$-value của hệ số tương tác bằng $0{,}42$. Quyết định hợp lý nhất là gì?`,
+    options: [
+      String.raw`Không nên giữ số hạng tương tác vì $R^2$ chỉ tăng $0{,}01$ và $p = 0{,}42$ không có ý nghĩa thống kê`,
+      String.raw`Bắt buộc giữ mô hình B vì $R^2$ cao hơn $0{,}01$`,
+      String.raw`Kết luận độ dốc chắc chắn khác nhau giữa các nhóm`,
+      String.raw`Loại bỏ toàn bộ các biến chính và chỉ giữ số hạng tương tác`
+    ]
+  },
+  m128: {
+    question: String.raw`Trên cùng tập validation phát hiện sản phẩm lỗi (lớp $1$ = lỗi), Mô hình A có $(\text{TP}=20,\ \text{FN}=30,\ \text{FP}=2,\ \text{TN}=48)$, Mô hình B có $(\text{TP}=42,\ \text{FN}=8,\ \text{FP}=20,\ \text{TN}=30)$. Nếu chi phí bỏ sót lỗi ($\text{FN}$) cao hơn nhiều so với báo động giả ($\text{FP}$), nên chọn mô hình nào?`,
+    options: [
+      String.raw`Chọn B vì $\text{Recall} = 0{,}84$ cao hơn hẳn A ($\text{Recall} = 0{,}40$)`,
+      String.raw`Chọn A vì $\text{Precision} = 0{,}91$ cao hơn B ($\text{Precision} = 0{,}68$)`,
+      String.raw`Chọn A vì Accuracy của A luôn bằng $100\%$`,
+      String.raw`Hai mô hình tương đương vì cùng có $50$ ca lỗi thật`
+    ]
   }
 };

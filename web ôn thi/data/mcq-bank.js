@@ -1,5 +1,5 @@
 // =========================================================================
-// NGÂN HÀNG CÂU HỎI TRẮC NGHIỆM (MCQ_BANK - 109 CÂU: 73 early, 36 late)
+// NGÂN HÀNG CÂU HỎI TRẮC NGHIỆM (MCQ_BANK - 128 CÂU: 73 early, 55 late)
 // Cấu trúc mỗi câu:
 //   id:          Mã duy nhất (vd: 'm01')
 //   group:       'early' (Tuần 1-8, mỗi đề rút 16 câu) | 'late' (Tuần 9-15, mỗi đề rút 14 câu)
@@ -1237,5 +1237,190 @@ const MCQ_BANK = [
     ],
     answer: 0,
     explanation: 'E(X) = 20(0,3) = 6, Var(X) = 6(0,7) = 4,2. Với Y: E(Y) = 5(6/30) = 1, Var(Y) = 5(0,2)(0,8)(25/29) = 20/29 &approx; <strong>0,690</strong>.'
+  },
+
+  // --- BỔ SUNG TỪ SLIDE TUẦN 9 - 15 (m110 -> m128) ---
+  {
+    id: 'm110', group: 'late', tag: 'Tuần 9 · Slide W09',
+    question: 'Mẫu ngẫu nhiên n = 50 sinh viên có chiều cao trung bình 160 cm từ tổng thể chuẩn đã biết &sigma; = 5 cm (cho z<sub>0,025</sub> = 1,96 và &radic;50 &approx; 7,07). Khoảng tin cậy 95% cho chiều cao trung bình tổng thể là gì?',
+    options: ['[158,61; 161,39] cm', '[155,00; 165,00] cm', '[159,02; 160,98] cm', '[157,23; 162,77] cm'],
+    answer: 0,
+    explanation: 'Biết &sigma; nên dùng khoảng z: ME = 1,96 &times; 5 / &radic;50 &approx; 1,39 &rArr; 160 &plusmn; 1,39 = <strong>[158,61; 161,39] cm</strong>.'
+  },
+  {
+    id: 'm111', group: 'late', tag: 'Tuần 9 · Slide W09',
+    question: 'Một trung tâm muốn ước lượng thời gian xử lý trung bình với KTC 95% (z = 1,96), biên sai số không quá E = 3 phút, biết &sigma; &approx; 12 phút. Cần tối thiểu bao nhiêu bản ghi hợp lệ, và nếu dự phòng 10% bản ghi không hợp lệ thì cần chọn ban đầu bao nhiêu yêu cầu?',
+    options: ['62 bản ghi hợp lệ; chọn ban đầu 69 yêu cầu', '61 bản ghi hợp lệ; chọn ban đầu 68 yêu cầu', '62 bản ghi hợp lệ; chọn ban đầu 68 yêu cầu', '16 bản ghi hợp lệ; chọn ban đầu 18 yêu cầu'],
+    answer: 0,
+    explanation: 'n &ge; (1,96 &times; 12 / 3)<sup>2</sup> = 61,47 &rArr; làm tròn lên <strong>62</strong>. Dự phòng 10% hỏng: &lceil;62 / 0,9&rceil; = &lceil;68,89&rceil; = <strong>69</strong> yêu cầu.'
+  },
+  {
+    id: 'm112', group: 'late', tag: 'Tuần 10 · Slide W10',
+    question: 'Trong kiểm định hoán vị, 12 cảm biến được gán ngẫu nhiên 6 vào A và 6 vào B. Quan sát thấy A đạt 5/6, B đạt 2/6 (tổng 7 đạt, 5 không đạt; C(12, 6) = 924). Xác suất dưới H<sub>0</sub> để A đạt ít nhất 5 cảm biến (tức p-value một phía) là bao nhiêu?',
+    options: ['4/33 (&approx; 0,121)', '105/924 (&approx; 0,114)', '7/924 (&approx; 0,008)', '1/2 (= 0,500)'],
+    answer: 0,
+    explanation: 'Số cách gán để K<sub>A</sub> &ge; 5 là C(7,5)&middot;C(5,1) + C(7,6)&middot;C(5,0) = 105 + 7 = 112. Do đó p = 112/924 = <strong>4/33 (&approx; 0,1212)</strong>.'
+  },
+  {
+    id: 'm113', group: 'late', tag: 'Tuần 11 · Slide W11',
+    question: 'Xét hai nghiên cứu: (A) so sánh điểm thi của 40 sinh viên lớp trực tuyến và 42 sinh viên lớp trực tiếp; (B) đo nhịp tim của cùng 30 sinh viên trước và sau khi vận động. Phân loại đúng là gì?',
+    options: [
+      'A dùng hai mẫu độc lập; B dùng dữ liệu ghép cặp (phân tích 30 hiệu số)',
+      'Cả A và B đều dùng hai mẫu độc lập',
+      'A dùng dữ liệu ghép cặp; B dùng hai mẫu độc lập',
+      'B có 60 phép đo độc lập nên dùng df = 58'
+    ],
+    answer: 0,
+    explanation: 'Ở A mỗi SV chỉ thuộc đúng 1 lớp (độc lập). Ở B hai lần đo thuộc cùng 1 SV nên phải ghép cặp và tính D<sub>i</sub> = sau<sub>i</sub> &minus; trước<sub>i</sub> (n = 30 cặp).'
+  },
+  {
+    id: 'm114', group: 'late', tag: 'Tuần 11 · Slide W11',
+    question: 'Trong kiểm định t hai mẫu độc lập <strong>gộp phương sai</strong> (như so sánh hai chất xúc tác đều có n<sub>1</sub> = n<sub>2</sub> = 8, tổng thể chuẩn, giả định &sigma;<sub>1</sub> = &sigma;<sub>2</sub>), số bậc tự do df bằng bao nhiêu?',
+    options: ['14', '7', '16', '15'],
+    answer: 0,
+    explanation: 'Kiểm định t gộp phương sai có bậc tự do df = n<sub>1</sub> + n<sub>2</sub> &minus; 2 = 8 + 8 &minus; 2 = <strong>14</strong>.'
+  },
+  {
+    id: 'm115', group: 'late', tag: 'Tuần 11 · Slide W11',
+    question: 'Khi so sánh hai trung bình từ hai mẫu độc lập có phương sai mẫu khác nhau rõ rệt (như s<sub>1</sub> = 7,63 và s<sub>2</sub> = 15,3, n<sub>1</sub> = n<sub>2</sub> = 10) và <strong>không muốn giả định</strong> &sigma;<sub>1</sub> = &sigma;<sub>2</sub>, nên chọn kiểm định nào?',
+    options: [
+      'Kiểm định t không gộp phương sai (Welch)',
+      'Kiểm định t gộp phương sai với df = 18',
+      'Kiểm định t ghép cặp trên hiệu từng cặp',
+      'Kiểm định &chi;^2 về độ phù hợp'
+    ],
+    answer: 0,
+    explanation: 'Khi không giả định hai phương sai tổng thể bằng nhau, dùng kiểm định t không gộp (Welch) với bậc tự do xấp xỉ Welch&ndash;Satterthwaite.'
+  },
+  {
+    id: 'm116', group: 'late', tag: 'Tuần 11 · Slide W11',
+    question: 'Hai phương pháp Karlsruhe và Lehigh cùng dự đoán sức chịu cắt trên <strong>9 dầm thép</strong>. Chín hiệu số D<sub>i</sub> cho trung bình d&#772; &approx; 0,274 và s<sub>D</sub> &approx; 0,135 (cho t<sub>0,025; 8</sub> = 2,306). Thống kê kiểm định t ghép cặp và quyết định ở mức 5% (hai phía) là gì?',
+    options: [
+      't &approx; 6,09 (df = 8); bác bỏ H0',
+      't &approx; 2,03 (df = 8); không bác bỏ H0',
+      't &approx; 6,09 (df = 16); bác bỏ H0',
+      't &approx; 1,83 (df = 8); không bác bỏ H0'
+    ],
+    answer: 0,
+    explanation: 'Với n = 9 cặp (df = 8): t = 0,274 / (0,135 / &radic;9) = 0,274 / 0,045 &approx; <strong>6,09</strong> (slide ghi 6,08 với số lẻ đầy đủ). Vì |t| &gt; 2,306 nên bác bỏ H<sub>0</sub>.'
+  },
+  {
+    id: 'm117', group: 'late', tag: 'Tuần 11 · Slide W11',
+    question: 'Kiểm định &chi;<sup>2</sup> độ phù hợp cho quy luật Benford trên 9 chữ số đầu (d = 1, ..., 9; n = 366, mọi E<sub>d</sub> &gt; 5) thu được thống kê q &approx; 28,083. Biết &chi;<sup>2</sup><sub>0,05; 8</sub> &approx; 15,507. Bậc tự do và kết luận ở mức 5% là gì?',
+    options: [
+      'df = 8; bác bỏ H0 (dữ liệu không phù hợp Benford)',
+      'df = 9; bác bỏ H0',
+      'df = 8; không bác bỏ H0 vì q ở đuôi trái',
+      'df = 7; không bác bỏ H0'
+    ],
+    answer: 0,
+    explanation: 'Với k = 9 nhóm và không ước lượng tham số từ mẫu: df = k &minus; 1 = <strong>8</strong>. Miền bác bỏ ở đuôi phải; 28,083 &gt; 15,507 nên bác bỏ H<sub>0</sub>.'
+  },
+  {
+    id: 'm118', group: 'late', tag: 'Tuần 11 · Slide W11',
+    question: 'Trong kiểm định &chi;<sup>2</sup> về tính độc lập trên bảng 2 &times; 3 (hình thức trả lương &times; 3 phương án bảo hiểm; tổng 500 nhân viên, hàng "Lương cố định" có 340 người, cột "Phương án 1" có 200 người), tần số kỳ vọng E<sub>11</sub> và bậc tự do df là bao nhiêu?',
+    options: ['E11 = 136; df = 2', 'E11 = 136; df = 5', 'E11 = 170; df = 2', 'E11 = 136; df = 3'],
+    answer: 0,
+    explanation: 'E<sub>11</sub> = (tổng hàng 1 &times; tổng cột 1) / n = (340 &times; 200) / 500 = <strong>136</strong>. Bậc tự do df = (2 &minus; 1)(3 &minus; 1) = <strong>2</strong>.'
+  },
+  {
+    id: 'm119', group: 'late', tag: 'Tuần 12 · Slide W12',
+    question: 'Bảng kết quả tiềm năng huyết áp (mmHg) cho 5 cá thể (Y(1), Y(0), Z): (130, 140, 1), (125, 138, 0), (150, 150, 1), (118, 130, 0), (135, 142, 1). Bộ giá trị (ATE, ATT, ATC) là bao nhiêu?',
+    options: [
+      'ATE = -8,4; ATT = -17/3 (&approx; -5,67); ATC = -12,5',
+      'ATE = -8,4; ATT = -12,5; ATC = -17/3',
+      'ATE = -9,1; ATT = -5,67; ATC = -12,5',
+      'ATE = +8,4; ATT = +5,67; ATC = +12,5'
+    ],
+    answer: 0,
+    explanation: '&tau; = [&minus;10, &minus;13, 0, &minus;12, &minus;7]. ATE = &minus;42/5 = <strong>&minus;8,4</strong>; ATT (Z=1) = (&minus;10+0&minus;7)/3 = <strong>&minus;17/3</strong>; ATC (Z=0) = (&minus;13&minus;12)/2 = <strong>&minus;12,5</strong>.'
+  },
+  {
+    id: 'm120', group: 'late', tag: 'Tuần 12 · Slide W12',
+    question: 'Trong nghiên cứu so sánh thuốc mới với thuốc cũ, nhãn "dùng thuốc mới" thực chất gồm nhiều liều rất khác nhau giữa các bệnh nhân (không thống nhất một phiên bản điều trị). Điều này vi phạm trực tiếp giả định nào?',
+    options: ['SUTVA (ổn định xử lý / một phiên bản xử lý duy nhất)', 'Positivity (chồng lấn)', 'Ignorability (không nhiễu ẩn)', 'Xấp xỉ chuẩn theo CLT'],
+    answer: 0,
+    explanation: 'SUTVA đòi hỏi cả hai điều kiện: không giao thoa giữa các cá thể và mỗi mức xử lý chỉ có một phiên bản duy nhất (consistency).'
+  },
+  {
+    id: 'm121', group: 'late', tag: 'Tuần 13 · Slide W13',
+    question: 'Trong thí nghiệm phân khối gồm hai khối kích thước 4 đơn vị và 6 đơn vị, mỗi khối chia đều một nửa vào nhóm can thiệp và một nửa vào đối chứng. Có tổng cộng bao nhiêu cách gán ngẫu nhiên khác nhau?',
+    options: ['120', '210', '26', '60'],
+    answer: 0,
+    explanation: 'Khối 4 có C(4, 2) = 6 cách; khối 6 có C(6, 3) = 20 cách. Tổng số cách = 6 &times; 20 = <strong>120</strong> (ít hơn C(10, 5) = 252 cách của phân bổ hoàn toàn ngẫu nhiên).'
+  },
+  {
+    id: 'm122', group: 'late', tag: 'Tuần 13 · Slide W13',
+    question: 'Một thí nghiệm phân khối có 3 khối với trọng số (n<sub>k</sub>/N) lần lượt là 0,3; 0,5; 0,2 và ước lượng chênh lệch hiệu quả trong từng khối lần lượt là 6; 4; &minus;2. Tác động trung bình phân khối là bao nhiêu?',
+    options: ['3,4', '2,67', '4,2', '3,8'],
+    answer: 0,
+    explanation: 'Trung bình có trọng số: 0,3(6) + 0,5(4) + 0,2(&minus;2) = 1,8 + 2,0 &minus; 0,4 = <strong>3,4</strong>.'
+  },
+  {
+    id: 'm123', group: 'late', tag: 'Tuần 13 · Slide W13',
+    question: 'Một nghiên cứu thuần tập ghi nhận 60/600 người phơi nhiễm mắc bệnh và 30/600 người không phơi nhiễm mắc bệnh. Cặp chỉ số (RR, OR) xấp xỉ là bao nhiêu?',
+    options: ['RR = 2,0; OR &approx; 2,11', 'RR = 2,11; OR = 2,0', 'RR = 2,0; OR = 2,0', 'RR = 0,5; OR &approx; 0,47'],
+    answer: 0,
+    explanation: 'Nguy cơ: 0,10 vs 0,05 &rArr; RR = <strong>2,0</strong>. OR = (60 &times; 570) / (540 &times; 30) = 38/18 &approx; <strong>2,11</strong>.'
+  },
+  {
+    id: 'm124', group: 'late', tag: 'Tuần 14 · Slide W14',
+    question: 'Trong dữ liệu <code class="inline-code">cars</code> (tốc độ chủ yếu 4&ndash;25 dặm/giờ), xuất hiện thêm 1 điểm có tốc độ 45 dặm/giờ (leverage cao). Phát biểu nào đúng?',
+    options: [
+      'Điểm leverage cao chỉ trở thành điểm ảnh hưởng mạnh khi giá trị y của nó lệch xa xu hướng cũ',
+      'Mọi điểm leverage cao đều chắc chắn kéo lệch hệ số góc của đường hồi quy',
+      'Điểm leverage cao luôn làm tăng hệ số xác định R^2 nhưng không bao giờ đổi độ dốc',
+      'Nên xóa ngay điểm này mà không cần kiểm tra phần dư hay xu hướng'
+    ],
+    answer: 0,
+    explanation: 'Nếu điểm x xa vẫn nằm sát đường xu hướng tuyến tính cũ thì nó ít đổi hệ số góc; chỉ khi lệch xa xu hướng mới kéo mạnh đường hồi quy.'
+  },
+  {
+    id: 'm125', group: 'late', tag: 'Tuần 14 · Slide W14',
+    question: 'Hồi quy từng biến dự đoán theo các biến còn lại trên dữ liệu <code class="inline-code">stackloss</code> cho R<sup>2</sup><sub>j</sub>: <code class="inline-code">air_flow = 0,65</code>, <code class="inline-code">water_temp = 0,60</code>, <code class="inline-code">acid_conc = 0,25</code>. Bộ chỉ số VIF = 1/(1 &minus; R<sup>2</sup><sub>j</sub>) và nhận định so với ngưỡng 5 là gì?',
+    options: [
+      '2,86; 2,50; 1,33 (chưa biến nào đáng lo ngại về đa cộng tuyến)',
+      '0,35; 0,40; 0,75 (không có đa cộng tuyến)',
+      '2,86; 2,50; 1,33 (biến air_flow vượt ngưỡng nghiêm trọng)',
+      '1,54; 1,67; 4,00 (biến acid_conc đáng lo ngại nhất)'
+    ],
+    answer: 0,
+    explanation: 'VIF lần lượt: 1/0,35 &approx; <strong>2,86</strong>; 1/0,40 = <strong>2,50</strong>; 1/0,75 &approx; <strong>1,33</strong>. Cả ba đều dưới ngưỡng kinh nghiệm 5.'
+  },
+  {
+    id: 'm126', group: 'late', tag: 'Tuần 14 · Slide W14',
+    question: 'Mô hình A (cộng tính, không tương tác) có R<sup>2</sup> = 0,85. Mô hình B (thêm số hạng tương tác) có R<sup>2</sup> = 0,86 và p-value của hệ số tương tác bằng 0,42. Quyết định hợp lý nhất là gì?',
+    options: [
+      'Không nên giữ số hạng tương tác vì R^2 chỉ tăng 0,01 và p = 0,42 không có ý nghĩa thống kê',
+      'Bắt buộc giữ mô hình B vì R^2 cao hơn 0,01',
+      'Kết luận độ dốc chắc chắn khác nhau giữa các nhóm',
+      'Loại bỏ toàn bộ các biến chính và chỉ giữ số hạng tương tác'
+    ],
+    answer: 0,
+    explanation: 'Mức tăng R<sup>2</sup> nhỏ (0,01) và p-value = 0,42 chưa cho thấy bằng chứng độ dốc khác nhau giữa các nhóm; mô hình đơn giản A hợp lý hơn.'
+  },
+  {
+    id: 'm127', group: 'late', tag: 'Tuần 15 · Slide W15',
+    question: 'Kiểm định chéo 5-fold (chỉ trên 14 điểm huấn luyện) cho RMSE CV trung bình lần lượt với bậc 1 đến 6 là: [0,61; 0,60; 0,28; 0,49; 0,43; 0,63]. Quy trình đúng để chọn mô hình và đánh giá cuối là gì?',
+    options: [
+      'Chọn bậc 3 (RMSE CV thấp nhất 0,28), khớp lại trên cả 14 điểm rồi đánh giá đúng 1 lần trên tập test',
+      'Chọn bậc 6 vì phức tạp nhất và khớp sát dữ liệu huấn luyện nhất',
+      'Thử cả 6 bậc trên tập test rồi chọn bậc cho RMSE test thấp nhất',
+      'Chỉ lấy fold có RMSE thấp nhất (0,09) thay vì trung bình 5 fold'
+    ],
+    answer: 0,
+    explanation: 'Chọn siêu tham số bằng trung bình RMSE CV (bậc 3 thấp nhất: 0,28), sau đó khớp lại trên toàn bộ tập huấn luyện và chỉ đánh giá 1 lần trên tập test.'
+  },
+  {
+    id: 'm128', group: 'late', tag: 'Tuần 15 · Slide W15',
+    question: 'Trên cùng tập validation phát hiện sản phẩm lỗi (lớp 1 = lỗi), Mô hình A có (TP=20, FN=30, FP=2, TN=48), Mô hình B có (TP=42, FN=8, FP=20, TN=30). Nếu chi phí bỏ sót lỗi (FN) cao hơn nhiều so với báo động giả (FP), nên chọn mô hình nào?',
+    options: [
+      'Chọn B vì Recall = 0,84 cao hơn hẳn A (Recall = 0,40)',
+      'Chọn A vì Precision = 0,91 cao hơn B (Precision = 0,68)',
+      'Chọn A vì Accuracy của A luôn bằng 100%',
+      'Hai mô hình tương đương vì cùng có 50 ca lỗi thật'
+    ],
+    answer: 0,
+    explanation: 'A: Precision = 20/22 &approx; 0,91, Recall = 20/50 = 0,40 (sót 30 lỗi). B: Precision = 42/62 &approx; 0,68, Recall = 42/50 = <strong>0,84</strong> (chỉ sót 8 lỗi). Khi FN tốn kém, ưu tiên Recall.'
   }
 ];

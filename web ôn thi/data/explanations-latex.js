@@ -1501,5 +1501,147 @@ Chưa suy rộng được ra toàn trường vì khảo sát tự nguyện khôn
       }
     ],
     note: String.raw`Khi số lượt đo không đều giữa các điều kiện, cần phân biệt rõ trung bình có trọng số bằng nhau theo điều kiện với trung bình gộp.`
+  },
+
+  // ======================= SLIDE TUẦN 9 - 15 (m110 -> m128) =======================
+  m110: {
+    steps: [
+      { label: String.raw`Chọn phân phối và tính sai số chuẩn`, body: String.raw`Vì đã biết độ lệch chuẩn tổng thể $\sigma = 5\text{ cm}$ và tổng thể chuẩn, dùng phân phối chuẩn tắc với $z_{0{,}025} = 1{,}96$: $$\text{SE} = \frac{\sigma}{\sqrt{n}} = \frac{5}{\sqrt{50}} \approx 0{,}707\text{ cm}$$` },
+      { label: String.raw`Lập khoảng tin cậy $95\%$`, body: String.raw`$$\text{ME} = 1{,}96 \times 0{,}707 \approx 1{,}39\text{ cm} \implies 160 \pm 1{,}39 = [158{,}61;\ 161{,}39]\text{ cm}$$` }
+    ],
+    note: String.raw`Khi chưa biết $\sigma$ và phải thay bằng $s$, ta mới dùng phân phối $t$ thay vì $z$.`
+  },
+  m111: {
+    steps: [
+      { label: String.raw`Tính cỡ mẫu hợp lệ tối thiểu`, body: String.raw`$$n \ge \left(\frac{z_{0{,}025}\cdot\sigma}{E}\right)^2 = \left(\frac{1{,}96 \times 12}{3}\right)^2 = 7{,}84^2 = 61{,}47 \implies n_{\min} = 62$$` },
+      { label: String.raw`Dự phòng $10\%$ bản ghi không hợp lệ`, body: String.raw`Chỉ $90\%$ yêu cầu ban đầu cho bản ghi hợp lệ: $$n_{\text{chọn}} = \left\lceil\frac{62}{0{,}9}\right\rceil = \lceil 68{,}89 \rceil = 69$$` }
+    ],
+    note: String.raw`Cỡ mẫu luôn làm tròn lên (ceiling) để đảm bảo biên sai số và lượng bản ghi hợp lệ đạt yêu cầu.`
+  },
+  m112: {
+    steps: [
+      { label: String.raw`Đếm số cách gán thuận lợi cho A ($K_A \ge 5$)`, body: String.raw`Có $7$ cảm biến đạt chuẩn và $5$ cảm biến không đạt; gán $6$ vào nhóm A:
+$$\#(K_A = 5) = \binom{7}{5}\binom{5}{1} = 21 \times 5 = 105, \qquad \#(K_A = 6) = \binom{7}{6}\binom{5}{0} = 7$$` },
+      { label: String.raw`Tính xác suất hoán vị một phía`, body: String.raw`$$P_{H_0}(K_A \ge 5) = \frac{105 + 7}{\binom{12}{6}} = \frac{112}{924} = \frac{4}{33} \approx 0{,}1212$$` }
+    ],
+    note: String.raw`Không kết luận $H_0$ có xác suất đúng $12{,}1\%$; chỉ nói dưới $H_0$, kết quả cực đoan như quan sát xảy ra khoảng $12{,}1\%$ số phép gán.`
+  },
+  m113: {
+    steps: [
+      { label: String.raw`Xác định quan hệ giữa các phép đo`, body: String.raw`Nghiên cứu A so sánh hai nhóm sinh viên tách biệt hoàn toàn (mỗi SV chỉ học $1$ lớp) nên là <strong>hai mẫu độc lập</strong>.
+
+Nghiên cứu B đo hai lần trên cùng $30$ sinh viên nên hai số đo của mỗi SV phụ thuộc nhau, là <strong>dữ liệu ghép cặp</strong>.` }
+    ],
+    note: String.raw`Với dữ liệu ghép cặp, luôn tính $D_i = \text{sau}_i - \text{trước}_i$ và kiểm định một mẫu trên $n = 30$ hiệu số ($df = 29$).`
+  },
+  m114: {
+    steps: [
+      { label: String.raw`Công thức bậc tự do kiểm định $t$ gộp`, body: String.raw`Với hai mẫu độc lập cỡ $n_1, n_2$ dùng phương sai gộp $s_p^2$: $$df = n_1 + n_2 - 2 = 8 + 8 - 2 = 14$$` }
+    ],
+    note: String.raw`Mất $2$ bậc tự do vì phải ước lượng đồng thời hai trung bình mẫu $\bar{x}_1$ và $\bar{x}_2$.`
+  },
+  m115: {
+    steps: [
+      { label: String.raw`Chọn kiểm định phù hợp khi $\sigma_1 \neq \sigma_2$`, body: String.raw`Hai phương sai mẫu khác nhau rõ ($7{,}63^2$ so với $15{,}3^2$). Không giả định phương sai bằng nhau thì dùng <strong>kiểm định $t$ không gộp (Welch)</strong>.` }
+    ],
+    note: String.raw`Trong thực tế, kiểm định Welch thường an toàn hơn kiểm định $t$ gộp khi cỡ mẫu hoặc phương sai hai nhóm lệch nhau.`
+  },
+  m116: {
+    steps: [
+      { label: String.raw`Tính sai số chuẩn và thống kê $t$ ghép cặp`, body: String.raw`Với $n = 9$ cặp dầm thép, bậc tự do $df = 9 - 1 = 8$:
+$$t = \frac{\bar{d}}{s_D / \sqrt{n}} = \frac{0{,}274}{0{,}135 / 3} = \frac{0{,}274}{0{,}045} \approx 6{,}09$$` },
+      { label: String.raw`So sánh với giá trị tới hạn`, body: String.raw`Vì $|t| \approx 6{,}09 > t_{0{,}025;\,8} = 2{,}306$, ta <strong>bác bỏ $H_0: \mu_D = 0$</strong> ở mức ý nghĩa $5\%$.` }
+    ],
+    note: String.raw`Slide dùng số chưa làm tròn cho $t \approx 6{,}08$; tránh dùng nhầm $df = 16$ vì đây là dữ liệu ghép cặp.`
+  },
+  m117: {
+    steps: [
+      { label: String.raw`Tính bậc tự do và kiểm tra miền bác bỏ`, body: String.raw`Phân phối Benford không ước lượng tham số từ dữ liệu trên $k = 9$ chữ số đầu: $$df = k - 1 = 9 - 1 = 8$$` },
+      { label: String.raw`So sánh với ngưỡng $\chi^2_{0{,}05;\,8} \approx 15{,}507$`, body: String.raw`Miền bác bỏ kiểm định $\chi^2$ luôn nằm ở đuôi phải. Vì $q \approx 28{,}083 > 15{,}507$, ta <strong>bác bỏ $H_0$</strong>.` }
+    ],
+    note: String.raw`Thống kê $q = \sum \frac{(O_d - E_d)^2}{E_d}$ càng lớn nghĩa là dữ liệu càng lệch xa mô hình kỳ vọng.`
+  },
+  m118: {
+    steps: [
+      { label: String.raw`Tính tần số kỳ vọng $E_{11}$`, body: String.raw`$$E_{11} = \frac{(\text{tổng hàng 1})(\text{tổng cột 1})}{n} = \frac{340 \times 200}{500} = 136$$` },
+      { label: String.raw`Tính bậc tự do bảng $r \times c$`, body: String.raw`$$df = (r - 1)(c - 1) = (2 - 1)(3 - 1) = 2$$` }
+    ],
+    note: String.raw`Điều kiện xấp xỉ chuẩn/$\chi^2$ yêu cầu mọi ô tần số kỳ vọng $E_{ij} \ge 5$ (trong bài nhỏ nhất là $32$).`
+  },
+  m119: {
+    steps: [
+      { label: String.raw`Tính tác động cá thể $\tau_i = Y_i(1) - Y_i(0)$`, body: String.raw`Lần lượt cho $5$ cá thể: $-10,\ -13,\ 0,\ -12,\ -7$ (mmHg).` },
+      { label: String.raw`Tính ATE, ATT và ATC`, body: String.raw`$$\text{ATE} = \frac{-10 - 13 + 0 - 12 - 7}{5} = \frac{-42}{5} = -8{,}4$$
+$$\text{ATT}\ (Z=1:\ 1,3,5) = \frac{-10 + 0 - 7}{3} = -\frac{17}{3} \approx -5{,}67$$
+$$\text{ATC}\ (Z=0:\ 2,4) = \frac{-13 - 12}{2} = -12{,}5$$` }
+    ],
+    note: String.raw`Kiểm tra: $0{,}6\left(-\frac{17}{3}\right) + 0{,}4(-12{,}5) = -3{,}4 - 5{,}0 = -8{,}4 = \text{ATE}$.`
+  },
+  m120: {
+    steps: [
+      { label: String.raw`Nhận diện thành phần bị vi phạm`, body: String.raw`SUTVA (Stable Unit Treatment Value Assumption) gồm hai ý: không giao thoa giữa các đơn vị và không có nhiều phiên bản ẩn của cùng một mức xử lý.` },
+      { label: String.raw`Áp dụng vào bài`, body: String.raw`Nhãn "dùng thuốc mới" gộp nhiều liều khác nhau khiến kết quả tiềm năng $Y_i(1)$ không được xác định duy nhất, vi phạm trực tiếp <strong>SUTVA / consistency</strong>.` }
+    ],
+    note: String.raw`Nếu muốn phân tích đúng, cần tách rõ các mức liều thành các xử lý riêng biệt.`
+  },
+  m121: {
+    steps: [
+      { label: String.raw`Đếm số cách gán trong từng khối`, body: String.raw`Khối $4$ đơn vị (chọn $2$): $\binom{4}{2} = 6$ cách.
+
+Khối $6$ đơn vị (chọn $3$): $\binom{6}{3} = 20$ cách.` },
+      { label: String.raw`Nhân theo quy tắc nhân`, body: String.raw`Tổng số cách gán $= 6 \times 20 = 120$ cách.` }
+    ],
+    note: String.raw`Ngẫu nhiên hóa phân khối thu hẹp tập các phép gán để loại bỏ các cách chia mất cân bằng biến khối.`
+  },
+  m122: {
+    steps: [
+      { label: String.raw`Áp dụng công thức tác động trung bình phân khối`, body: String.raw`$$\hat{\tau}_{\text{khối}} = \sum_{k=1}^{3} w_k \hat{\tau}_k = 0{,}3(6) + 0{,}5(4) + 0{,}2(-2) = 1{,}8 + 2{,}0 - 0{,}4 = 3{,}4$$` }
+    ],
+    note: String.raw`Khác với trung bình cộng không trọng số $\frac{6 + 4 - 2}{3} \approx 2{,}67$, luôn phải nhân đúng trọng số $w_k = n_k / N$.`
+  },
+  m123: {
+    steps: [
+      { label: String.raw`Tính nguy cơ và RR`, body: String.raw`$$R_1 = \frac{60}{600} = 0{,}10, \qquad R_0 = \frac{30}{600} = 0{,}05 \implies \text{RR} = \frac{0{,}10}{0{,}05} = 2{,}0$$` },
+      { label: String.raw`Tính odds và OR`, body: String.raw`$$\text{OR} = \frac{60 \times 570}{540 \times 30} = \frac{38}{18} \approx 2{,}11$$` }
+    ],
+    note: String.raw`Khi kết cục không hiếm ($10\%$ và $5\%$), OR lệch lên cao hơn một chút so với RR.`
+  },
+  m124: {
+    steps: [
+      { label: String.raw`Phân biệt leverage và ảnh hưởng`, body: String.raw`Leverage chỉ đo khoảng cách của giá trị $x$ tới $\bar{x}$. Nếu giá trị $y$ quan sát vẫn nằm sát đường xu hướng tuyến tính cũ, đường hồi quy gần như không đổi.` },
+      { label: String.raw`Khi nào là điểm ảnh hưởng mạnh?`, body: String.raw`Chỉ khi điểm có leverage cao <strong>đồng thời lệch xa xu hướng cũ</strong> (phần dư lớn nếu khớp bỏ điểm đó) thì nó mới kéo lệch mạnh hệ số góc.` }
+    ],
+    note: String.raw`Cách kiểm tra nhanh trên thực tế: khớp lại mô hình khi tạm bỏ điểm nghi ngờ rồi so sánh hai hệ số góc.`
+  },
+  m125: {
+    steps: [
+      { label: String.raw`Áp dụng $\text{VIF}_j = \frac{1}{1 - R_j^2}$`, body: String.raw`$$\text{VIF}_{\text{air\_flow}} = \frac{1}{1 - 0{,}65} = \frac{1}{0{,}35} \approx 2{,}86$$
+$$\text{VIF}_{\text{water\_temp}} = \frac{1}{1 - 0{,}60} = 2{,}50, \qquad \text{VIF}_{\text{acid\_conc}} = \frac{1}{1 - 0{,}25} \approx 1{,}33$$` },
+      { label: String.raw`So sánh với ngưỡng $5$`, body: String.raw`Cả ba giá trị VIF đều nhỏ hơn $5$, nên chưa có biến nào đáng lo ngại nghiêm trọng về đa cộng tuyến.` }
+    ],
+    note: String.raw`$R_j^2$ càng gần $1$ thì biến $x_j$ càng dễ dự đoán từ các biến khác và VIF càng vọt cao.`
+  },
+  m126: {
+    steps: [
+      { label: String.raw`Đánh giá bằng cả độ phù hợp và kiểm định`, body: String.raw`$R^2$ chỉ nhích nhẹ từ $0{,}85$ lên $0{,}86$ (tăng $0{,}01$), trong khi $p$-value của hệ số tương tác là $0{,}42 \gg 0{,}05$.` },
+      { label: String.raw`Kết luận`, body: String.raw`Không có đủ bằng chứng thống kê cho thấy độ dốc khác nhau giữa các nhóm; nên giữ mô hình cộng tính A đơn giản hơn.` }
+    ],
+    note: String.raw`Thêm biến bất kỳ không bao giờ làm giảm $R^2$ trong mẫu, nên không được chỉ nhìn $R^2$ để giữ số hạng tương tác.`
+  },
+  m127: {
+    steps: [
+      { label: String.raw`Chọn bậc dựa trên RMSE CV trung bình`, body: String.raw`Trong $6$ bậc từ $1$ đến $6$, bậc $3$ có RMSE CV trung bình nhỏ nhất ($0{,}28$).` },
+      { label: String.raw`Đánh giá trung thực trên tập test`, body: String.raw`Sau khi chốt bậc $3$, khớp lại mô hình trên toàn bộ $14$ điểm huấn luyện và chỉ đánh giá đúng <strong>$1$ lần</strong> trên tập test để tránh quá khớp quy trình chọn.` }
+    ],
+    note: String.raw`Tuyệt đối không dùng điểm số trên tập test để quay lại chọn bậc đa thức.`
+  },
+  m128: {
+    steps: [
+      { label: String.raw`Tính Precision và Recall cho từng mô hình`, body: String.raw`Mô hình A: $\text{Precision} = \frac{20}{22} \approx 0{,}91$, $\text{Recall} = \frac{20}{50} = 0{,}40$ (bỏ sót $30/50$ lỗi).
+
+Mô hình B: $\text{Precision} = \frac{42}{62} \approx 0{,}68$, $\text{Recall} = \frac{42}{50} = 0{,}84$ (chỉ bỏ sót $8/50$ lỗi).` },
+      { label: String.raw`Chọn mô hình theo chi phí`, body: String.raw`Vì chi phí bỏ sót (FN) lớn hơn nhiều so với báo động giả (FP), ưu tiên Recall cao $\implies$ <strong>chọn mô hình B</strong>.` }
+    ],
+    note: String.raw`Cẩn thận với Accuracy trên dữ liệu mất cân bằng: nếu chỉ $2\%$ lỗi, mô hình luôn đoán "không lỗi" vẫn đạt Accuracy $98\%$ nhưng Recall $= 0$.`
   }
 };
