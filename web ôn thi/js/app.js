@@ -11,6 +11,8 @@ const EXAM_QUOTAS = [
   { key: 'w9_12', label: 'T9-12', count: 7 },
   { key: 'w13_15', label: 'T13-15', count: 7 }
 ];
+const MCQ_SAMPLE_WEIGHT = 5;
+const MCQ_OTHER_WEIGHT = 1;
 const ESSAY_SAMPLE_WEIGHT = 4;
 const ESSAY_OTHER_WEIGHT = 1;
 
@@ -345,6 +347,14 @@ function pickWithoutImmediateRepeat(pool, count, prevIdsSet) {
   return picked;
 }
 
+function isSampleMcq(q) {
+  return /Mẫu/i.test(String(q && q.tag ? q.tag : ''));
+}
+
+function getMcqWeight(q) {
+  return isSampleMcq(q) ? MCQ_SAMPLE_WEIGHT : MCQ_OTHER_WEIGHT;
+}
+
 function isSampleEssay(e) {
   return /Mẫu\s+\d/i.test(String(e && e.tag ? e.tag : ''));
 }
@@ -440,7 +450,12 @@ function generateNewExam() {
   const pickedMcqs = [];
   const pickedIds = new Set();
   EXAM_QUOTAS.forEach(quota => {
-    const chosen = pickWithoutImmediateRepeat(buckets[quota.key], quota.count, state.lastExamMcqIds);
+    const chosen = pickWeightedWithoutImmediateRepeat(
+      buckets[quota.key],
+      quota.count,
+      state.lastExamMcqIds,
+      getMcqWeight
+    );
     chosen.forEach(q => {
       pickedMcqs.push(q);
       pickedIds.add(q.id);
@@ -451,7 +466,14 @@ function generateNewExam() {
   const targetTotal = Math.min(30, MCQ_BANK.length);
   if (pickedMcqs.length < targetTotal) {
     const remaining = MCQ_BANK.filter(q => !pickedIds.has(q.id));
-    pickedMcqs.push(...pickWithoutImmediateRepeat(remaining, targetTotal - pickedMcqs.length, state.lastExamMcqIds));
+    pickedMcqs.push(
+      ...pickWeightedWithoutImmediateRepeat(
+        remaining,
+        targetTotal - pickedMcqs.length,
+        state.lastExamMcqIds,
+        getMcqWeight
+      )
+    );
   }
 
   state.isRetryMode = false;
