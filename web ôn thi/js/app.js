@@ -12,7 +12,8 @@ const EXAM_QUOTAS = [
   { key: 'w13_15', label: 'T13-15', count: 7 }
 ];
 const MCQ_SAMPLE_WEIGHT = 5;
-const MCQ_OTHER_WEIGHT = 1;
+const MCQ_SLIDE_WEIGHT = 2;
+const MCQ_GK_WEIGHT = 1;
 const ESSAY_SAMPLE_WEIGHT = 4;
 const ESSAY_OTHER_WEIGHT = 1;
 
@@ -351,8 +352,14 @@ function isSampleMcq(q) {
   return /Mẫu/i.test(String(q && q.tag ? q.tag : ''));
 }
 
+function isSlideMcq(q) {
+  return /Slide|Notebook/i.test(String(q && q.tag ? q.tag : ''));
+}
+
 function getMcqWeight(q) {
-  return isSampleMcq(q) ? MCQ_SAMPLE_WEIGHT : MCQ_OTHER_WEIGHT;
+  if (isSampleMcq(q)) return MCQ_SAMPLE_WEIGHT;
+  if (isSlideMcq(q)) return MCQ_SLIDE_WEIGHT;
+  return MCQ_GK_WEIGHT;
 }
 
 function isSampleEssay(e) {
